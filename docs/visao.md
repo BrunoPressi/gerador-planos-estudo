@@ -1,19 +1,17 @@
 # Documento de Visão
 
-> **Instruções:** Preencha todas as seções abaixo. Remova os blocos `> instrução` após preenchê-los. Este documento deve ser entregue ao final da **Sprint 0** e pode ser revisado até a Sprint 1.
-
 ---
 
 ## Identificação
 
-| Campo | Valor |
-|---|---|
-| **Nome do projeto** | _(ex: Sistema de Gestão de Reservas)_ |
-| **Aluno** | |
+| Campo | Valor                          |
+|---|--------------------------------|
+| **Nome do projeto** | Gerador de Planos de Estudo    |
+| **Aluno** | Bruno Pressi                   |
 | **Disciplina** | Desenvolvimento com Jakarta EE |
-| **Data de criação** | |
-| **Última atualização** | |
-| **Versão** | 1.0 |
+| **Data de criação** | 07/05/2026                     |
+| **Última atualização** | 11/05/2026                     |
+| **Versão** | 1.0                            |
 
 ---
 
@@ -21,31 +19,38 @@
 
 ### 1.1 Propósito do documento
 
-> Descreva em 2–3 frases o que este documento cobre e para quem ele é destinado.
-
-_(Exemplo: Este documento descreve a visão do produto X, seu contexto de negócio, os principais usuários e o escopo de alto nível. Destina-se ao professor orientador e serve como base para o PRD.)_
+Este documento descreve a visão do projeto Gerador de Planos de Estudo, seu contexto de negócio, os principais usuários
+e o escopo de alto nível. Destina-se ao professor orientador e serve como base para o PRD.
 
 ### 1.2 Escopo do produto
 
-> Defina o que o sistema faz e o que ele **não** faz. Seja objetivo.
-
 **O sistema irá:**
-- 
-- 
-- 
+- Permitir que o aluno cadastre as suas disciplinas.
+- Permitir que o aluno cadastre tópicos da respectiva disciplina.
+- Permitir que o aluno cadastre datas de provas.
+- Permitir que o aluno cadastre a sua disponibilidade de horas diárias.
+- Organizar automaticamente os tópicos das disciplinas ao longo dos dias até a prova.
+- Implementar lógica de ciclo de revisão de tópicos já estudados anteriormente.
+- Gerar plano dinâmico de estudos.
+- Permitir que o aluno marque sessões de estudo como concluídas.
+- Recalcular o plano de estudos conforme o progresso ou em caso de atraso de sessões.
+- Exibir num dashboard informações como: sessões do dia, dias de estudo consecutivos e % de conclusão por disciplina.
 
 **O sistema não irá (fora do escopo):**
-- 
-- 
+- Permitir que o aluno organize o seu cronograma de estudos manualmente.
+- Permitir que o aluno faça resumos de tópicos de disciplinas.
+- Permitir a edição da estrutura do dashboard.
+- Fornecer dicas de estudo sobre tópicos cadastrados.
+- Cronometrar o tempo de cada sessão de estudo.
+- Avaliar a evolução do aprendizado do aluno.
 
 ### 1.3 Definições e siglas
 
-> Liste termos do domínio que precisam de definição para quem lê o documento.
-
 | Termo | Definição |
 |---|---|
-| | |
-| | |
+| **Sessão de Estudo** | Um bloco de tempo dedicado ao estudo de um tópico específico, gerado pelo sistema. |
+| **Plano Dinâmico** | O cronograma de estudos que se ajusta automaticamente com base no progresso do aluno e em imprevistos. |
+| **Ciclo de Revisão** | Lógica do sistema que agenda novamente tópicos já estudados em intervalos específicos para reforçar o aprendizado. |
 
 ---
 
@@ -53,64 +58,56 @@ _(Exemplo: Este documento descreve a visão do produto X, seu contexto de negóc
 
 ### 2.1 Declaração do problema
 
-> Preencha o quadro abaixo descrevendo o problema que motiva o sistema.
-
-| Campo | Descrição |
-|---|---|
-| **O problema de** | _(qual problema existe)_ |
-| **Afeta** | _(quem sofre com esse problema)_ |
-| **Cujo impacto é** | _(quais consequências esse problema gera)_ |
-| **Uma solução adequada seria** | _(como o sistema proposto resolve isso)_ |
+| Campo | Descrição                                                                                                                             |
+|---|---------------------------------------------------------------------------------------------------------------------------------------|
+| **O problema de** | _Alto tempo gasto criando e organizando manualmente planos de estudo_                                                                 |
+| **Afeta** | _Alunos, professores, estudantes de concurso/vestibulares e autodidatas_                                                              |
+| **Cujo impacto é** | _Desorganização, baixa produtividade e dificuldade para estudar, afetando o desempenho acadêmico do estudante_                        |
+| **Uma solução adequada seria** | _Um sistema que gere e organize automaticamente cronogramas de estudo com base em critérios e disponibilidade definidos pelo usuário_ |
 
 ### 2.2 Declaração de posição do produto
 
-> Complete as lacunas abaixo.
-
-- **Para** _(público-alvo)_
-- **Que** _(necessidade ou oportunidade)_
-- **O** _(nome do produto)_
-- **É** _(categoria do produto)_
-- **Que** _(benefício principal)_
-- **Diferente de** _(alternativa existente ou processo manual atual)_
-- **Nosso produto** _(principal diferencial)_
+- **Para** _Alunos, professores, estudantes de concurso/vestibulares e autodidatas_
+- **Que** _Buscam automatizar o processo de criar e organizar os seus planos de estudos_
+- **O** _Gerador de Planos de Estudos_
+- **É** _Para a área da educação_
+- **Que** _Elimina o alto tempo gasto criando e gerenciando manualmente planos de estudos, permitindo foco maior no aprendizado_
+- **Diferente de** _Métodos manuais (papel/planilhas) e agendas estáticas que não se adaptam a imprevistos_
+- **Nosso produto** _Oferece a criação e organização de planos de estudos personalizados e dinâmicos para cada usuário_
 
 ---
 
 ## 3. Partes interessadas (Stakeholders)
 
-> Liste todos os envolvidos — usuários diretos, gestores, sistemas externos. Pelo menos 2.
-
 | Stakeholder | Papel | Interesse no sistema |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+| **Estudantes** | Usuário Final | Organizar seus estudos de forma eficiente, melhorar o desempenho e reduzir o tempo gasto com planejamento. |
+| **Professor da Disciplina** | Avaliador | Avaliar a aplicação dos conceitos de Jakarta EE e a qualidade do software desenvolvido. |
+| **Bruno Pressi** | Desenvolvedor | Aplicar os conhecimentos da disciplina, construir um portfólio e entregar um projeto funcional e de qualidade. |
 
 ---
 
 ## 4. Descrição dos usuários
 
-> Para cada perfil de usuário, preencha uma subseção. Mínimo de 2 perfis.
-
-### 4.1 Perfil: _(nome do perfil, ex: Atendente)_
+### 4.1 Perfil: Estudante Universitário
 
 | Campo | Descrição |
 |---|---|
-| **Descrição** | |
-| **Responsabilidades** | |
-| **Nível técnico** | _(básico / intermediário / avançado)_ |
-| **Frequência de uso** | _(diário / semanal / eventual)_ |
-| **Principal necessidade** | |
+| **Descrição** | João é um estudante de Engenharia de Software que cursa várias disciplinas complexas simultaneamente. Ele tem uma rotina agitada, com aulas, trabalhos e atividades extracurriculares. |
+| **Responsabilidades** | Precisa ser aprovado em todas as disciplinas, entregar projetos no prazo e se preparar para provas e exames. |
+| **Nível técnico** | Intermediário (confortável com o uso de aplicativos web e mobile). |
+| **Frequência de uso** | Diário (para consultar o plano do dia e marcar tarefas como concluídas). |
+| **Principal necessidade** | Uma ferramenta que organize seus estudos de forma automática, considerando as datas das provas de múltiplas disciplinas e sua pouca disponibilidade de tempo. |
 
-### 4.2 Perfil: _(nome do perfil)_
+### 4.2 Perfil: Concurseiro
 
 | Campo | Descrição |
 |---|---|
-| **Descrição** | |
-| **Responsabilidades** | |
-| **Nível técnico** | |
-| **Frequência de uso** | |
-| **Principal necessidade** | |
+| **Descrição** | Maria decidiu estudar para um concurso público de alta concorrência. Ela não trabalha e pode se dedicar integralmente aos estudos, mas o edital é extenso e ela não sabe por onde começar a organizar o conteúdo. |
+| **Responsabilidades** | Cobrir todo o conteúdo do edital antes da data da prova, realizando revisões periódicas para não esquecer a matéria. |
+| **Nível técnico** | Básico (usa a internet para pesquisa e redes sociais, mas não tem muita familiaridade com ferramentas complexas). |
+| **Frequência de uso** | Diário (o plano de estudos é o guia principal para o seu dia). |
+| **Principal necessidade** | Um plano estruturado que distribua um grande volume de tópicos ao longo do tempo e que inclua uma metodologia de revisão para garantir a fixação do conteúdo. |
 
 ---
 
@@ -118,36 +115,30 @@ _(Exemplo: Este documento descreve a visão do produto X, seu contexto de negóc
 
 ### 5.1 Perspectiva do produto
 
-> Descreva como o sistema se encaixa no contexto mais amplo. É um sistema standalone? Substitui algum processo manual? Integra com algum outro sistema?
+O Gerador de Planos de Estudo é um sistema web standalone, desenvolvido para ser uma solução moderna e automatizada para o planejamento de estudos. Ele substitui processos manuais e ineficientes, como o uso de agendas de papel, planilhas ou calendários estáticos, que não se adaptam dinamicamente às necessidades e imprevistos do estudante. O sistema não depende de integrações com sistemas externos em sua versão inicial.
 
 ### 5.2 Capacidades principais
 
-> Liste as grandes funcionalidades do sistema em alto nível, sem detalhar requisitos. Cada item aqui vira épico no PRD.
-
 | # | Capacidade | Descrição resumida |
 |---|---|---|
-| C01 | | |
-| C02 | | |
-| C03 | | |
-| C04 | | |
+| C01 | **Gerenciamento Acadêmico** | Permite ao usuário cadastrar e gerenciar suas disciplinas, os tópicos de estudo de cada uma e as datas de avaliação. |
+| C02 | **Configuração do Plano** | Permite ao usuário definir sua disponibilidade de horários para estudo em cada dia da semana. |
+| C03 | **Geração e Visualização do Plano** | Gera e exibe um cronograma diário de estudos de forma inteligente, distribuindo os tópicos e incluindo revisões. |
+| C04 | **Acompanhamento de Progresso** | Permite ao usuário marcar sessões como concluídas, recalcular o plano em caso de atrasos e visualizar seu progresso em um dashboard. |
 
 ### 5.3 Suposições e dependências
 
-> O que precisa ser verdade para o sistema funcionar? O que está fora do controle do projeto?
-
 **Suposições:**
-- 
-- 
+- O usuário possui acesso à internet e a um navegador web moderno para utilizar o sistema.
+- O usuário fornecerá informações precisas sobre suas disciplinas, tópicos e disponibilidade, pois a qualidade do plano gerado depende desses dados.
 
 **Dependências:**
-- 
-- 
+- O sistema depende da disponibilidade do servidor de hospedagem (nuvem ou local) para estar acessível.
+- O funcionamento correto do sistema depende das tecnologias do ecossistema Jakarta EE (CDI, JPA, JSF) e do Quarkus.
 
 ---
 
 ## 6. Restrições
-
-> Liste restrições técnicas, de prazo e de escopo que limitam as escolhas do projeto.
 
 | Tipo | Restrição |
 |---|---|
@@ -156,25 +147,22 @@ _(Exemplo: Este documento descreve a visão do produto X, seu contexto de negóc
 | Controle de versão | GitHub Classroom obrigatório |
 | Prazo | 5 sprints de desenvolvimento + apresentação |
 | Documentação | Markdown |
-| _(adicione outras)_ | |
+| UI | Uso obrigatório da biblioteca de componentes PrimeFaces para a construção da interface de usuário. |
 
 ---
 
 ## 7. Qualidade
 
-> Cite pelo menos 3 atributos de qualidade relevantes para o seu sistema e justifique a escolha.
-
-| Atributo | Relevância para este sistema |
-|---|---|
-| _(ex: Usabilidade)_ | |
-| | |
-| | |
+| Atributo | Relevância para este sistema                                                                                                                                                                                     |
+|---|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Usabilidade** | O sistema deve ser intuitivo e fácil de usar. O processo de cadastrar disciplinas, tópicos e disponibilidade deve ser simples, para que o usuário não gaste mais tempo configurando o plano do que estudando.    |
+| **Confiabilidade / Correção** | A lógica de geração do plano é o coração do sistema. Ele deve ser confiável e gerar um cronograma correto e factível, distribuindo os tópicos e as revisões de forma inteligente, sem falhas ou inconsistências. |
+| **Manutenibilidade** | O código deve ser limpo, bem documentado e seguir a arquitetura em camadas definida. Isso facilita futuras manutenções ou evoluções.                                                                             |
 
 ---
 
 ## 8. Histórico de revisões
 
-| Versão | Data | Autor | Descrição da alteração |
-|---|---|---|---|
-| 1.0 | | | Versão inicial |
-| | | | |
+| Versão | Data       | Autor        | Descrição da alteração |
+|---|------------|--------------|---|
+| 1.0 | 11/05/2026 | Bruno Pressi | Versão inicial do documento. |
