@@ -10,8 +10,8 @@
 | **Aluno** | Bruno Pressi                   |
 | **Disciplina** | Desenvolvimento com Jakarta EE |
 | **Data de criação** | 07/05/2026                     |
-| **Última atualização** | 11/05/2026                     |
-| **Versão** | 1.0                            |
+| **Última atualização** | 13/05/2026                     |
+| **Versão** | 1.1                            |
 
 ---
 
@@ -109,6 +109,16 @@ e o escopo de alto nível. Destina-se ao professor orientador e serve como base 
 | **Frequência de uso** | Diário (o plano de estudos é o guia principal para o seu dia). |
 | **Principal necessidade** | Um plano estruturado que distribua um grande volume de tópicos ao longo do tempo e que inclua uma metodologia de revisão para garantir a fixação do conteúdo. |
 
+### 4.3 Perfil: O Autodidata em Transição de Carreira
+
+| Campo | Descrição |
+|---|---|
+| **Descrição** | Carlos trabalha em uma área administrativa, mas deseja migrar para a área de tecnologia como Analista de Dados. Ele se inscreveu em várias plataformas de cursos online (Alura, Coursera) e precisa de um plano para organizar o vasto conteúdo que precisa aprender (SQL, Python, Power BI, Estatística). |
+| **Responsabilidades** | Conciliar o trabalho atual com os estudos, manter a disciplina sem a pressão de um prazo externo e construir um portfólio de projetos para comprovar suas novas habilidades. |
+| **Nível técnico** | Intermediário (acostumado a usar plataformas de e-learning e ferramentas digitais). |
+| **Frequência de uso** | Diário (para manter o ritmo e a motivação, já que não há um professor ou prova cobrando-o). |
+| **Principal necessidade** | Uma ferramenta que transforme uma lista de tópicos e habilidades desejadas em um roteiro de aprendizado de longo prazo. Ele precisa de um sistema que crie uma estrutura e o ajude a medir o progresso em direção a um objetivo de carreira, não a uma data de prova. |
+
 ---
 
 ## 5. Visão geral do produto
@@ -163,6 +173,7 @@ O Gerador de Planos de Estudo é um sistema web standalone, desenvolvido para se
 
 ## 8. Histórico de revisões
 
-| Versão | Data       | Autor        | Descrição da alteração |
-|---|------------|--------------|---|
-| 1.0 | 11/05/2026 | Bruno Pressi | Versão inicial do documento. |
+| Versão | Data       | Autor        | Descrição da alteração               |
+|--------|------------|--------------|--------------------------------------|
+| 1.0    | 11/05/2026 | Bruno Pressi | Versão inicial do documento.         |
+| 1.1    | 13/05/2026 | Bruno Pressi | Adição de um novo perfil de usuário. |
