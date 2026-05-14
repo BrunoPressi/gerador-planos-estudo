@@ -11,7 +11,7 @@
 | **Disciplina** | Desenvolvimento com Jakarta EE |
 | **Data de criação** | 07/05/2026                     |
 | **Última atualização** | 13/05/2026                     |
-| **Versão** | 1.1                            |
+| **Versão** | 1.2                            |
 
 ---
 
@@ -25,6 +25,9 @@ e o escopo de alto nível. Destina-se ao professor orientador e serve como base 
 ### 1.2 Escopo do produto
 
 **O sistema irá:**
+- Permitir o registro de novos usuários com e-mail e senha.
+- Permitir a autenticação (login) de usuários registrados.
+- Garantir que cada usuário só possa ver e gerenciar seus próprios planos de estudo.
 - Permitir que o aluno cadastre as suas disciplinas.
 - Permitir que o aluno cadastre tópicos da respectiva disciplina.
 - Permitir que o aluno cadastre datas de provas.
@@ -37,6 +40,7 @@ e o escopo de alto nível. Destina-se ao professor orientador e serve como base 
 - Exibir num dashboard informações como: sessões do dia, dias de estudo consecutivos e % de conclusão por disciplina.
 
 **O sistema não irá (fora do escopo):**
+- Permitir que um usuário (role `USER`) veja ou edite os planos de estudo de outro usuário.
 - Permitir que o aluno organize o seu cronograma de estudos manualmente.
 - Permitir que o aluno faça resumos de tópicos de disciplinas.
 - Permitir a edição da estrutura do dashboard.
@@ -49,6 +53,9 @@ e o escopo de alto nível. Destina-se ao professor orientador e serve como base 
 | Termo | Definição |
 |---|---|
 | **Sessão de Estudo** | Um bloco de tempo dedicado ao estudo de um tópico específico, gerado pelo sistema. |
+| **Role** | Perfil de permissão de um usuário no sistema, definindo o que ele pode acessar e fazer. |
+| **USER** | Role padrão para usuários que gerenciam seus próprios planos de estudo. |
+| **ADMIN** | Role com permissões elevadas para gerenciamento e monitoramento do sistema. |
 | **Plano Dinâmico** | O cronograma de estudos que se ajusta automaticamente com base no progresso do aluno e em imprevistos. |
 | **Ciclo de Revisão** | Lógica do sistema que agenda novamente tópicos já estudados em intervalos específicos para reforçar o aprendizado. |
 
@@ -84,6 +91,7 @@ e o escopo de alto nível. Destina-se ao professor orientador e serve como base 
 | **Estudantes** | Usuário Final | Organizar seus estudos de forma eficiente, melhorar o desempenho e reduzir o tempo gasto com planejamento. |
 | **Professor da Disciplina** | Avaliador | Avaliar a aplicação dos conceitos de Jakarta EE e a qualidade do software desenvolvido. |
 | **Bruno Pressi** | Desenvolvedor | Aplicar os conhecimentos da disciplina, construir um portfólio e entregar um projeto funcional e de qualidade. |
+| **Administrador do Sistema** | Gestor do Sistema | Monitorar o uso do sistema, gerenciar usuários (se necessário) e garantir a integridade dos dados. |
 
 ---
 
@@ -119,22 +127,33 @@ e o escopo de alto nível. Destina-se ao professor orientador e serve como base 
 | **Frequência de uso** | Diário (para manter o ritmo e a motivação, já que não há um professor ou prova cobrando-o). |
 | **Principal necessidade** | Uma ferramenta que transforme uma lista de tópicos e habilidades desejadas em um roteiro de aprendizado de longo prazo. Ele precisa de um sistema que crie uma estrutura e o ajude a medir o progresso em direção a um objetivo de carreira, não a uma data de prova. |
 
+### 4.4 Perfil: Administrador
+
+| Campo | Descrição |
+|---|---|
+| **Descrição** | Ana é a desenvolvedora e mantenedora do sistema. Ela precisa de acesso para monitorar a saúde da aplicação e gerenciar dados em casos excepcionais (ex: um usuário que perdeu acesso à sua conta). |
+| **Responsabilidades** | Garantir o bom funcionamento do sistema, visualizar estatísticas de uso agregado (sem ver dados privados) e, eventualmente, desativar contas problemáticas. |
+| **Nível técnico** | Avançado. |
+| **Frequência de uso** | Eventual (para tarefas de manutenção ou suporte). |
+| **Principal necessidade** | Uma visão geral do sistema e ferramentas para gerenciar usuários e configurações globais, sem interferir na privacidade dos usuários comuns. |
+
 ---
 
 ## 5. Visão geral do produto
 
 ### 5.1 Perspectiva do produto
 
-O Gerador de Planos de Estudo é um sistema web standalone, desenvolvido para ser uma solução moderna e automatizada para o planejamento de estudos. Ele substitui processos manuais e ineficientes, como o uso de agendas de papel, planilhas ou calendários estáticos, que não se adaptam dinamicamente às necessidades e imprevistos do estudante. O sistema não depende de integrações com sistemas externos em sua versão inicial.
+O Gerador de Planos de Estudo é um sistema web **multi-usuário**, desenvolvido para ser uma solução moderna e automatizada para o planejamento de estudos. Cada usuário possui uma área isolada, garantindo a privacidade e a segregação de seus dados. Ele substitui processos manuais e ineficientes, como o uso de agendas de papel ou planilhas, que não se adaptam dinamicamente às necessidades do estudante. O sistema não depende de integrações com sistemas externos em sua versão inicial.
 
 ### 5.2 Capacidades principais
 
-| # | Capacidade | Descrição resumida |
-|---|---|---|
-| C01 | **Gerenciamento Acadêmico** | Permite ao usuário cadastrar e gerenciar suas disciplinas, os tópicos de estudo de cada uma e as datas de avaliação. |
-| C02 | **Configuração do Plano** | Permite ao usuário definir sua disponibilidade de horários para estudo em cada dia da semana. |
-| C03 | **Geração e Visualização do Plano** | Gera e exibe um cronograma diário de estudos de forma inteligente, distribuindo os tópicos e incluindo revisões. |
-| C04 | **Acompanhamento de Progresso** | Permite ao usuário marcar sessões como concluídas, recalcular o plano em caso de atrasos e visualizar seu progresso em um dashboard. |
+| #   | Capacidade | Descrição resumida |
+|-----|---|---|
+| C01 | **Gerenciamento de Acesso** | Permite o registro, login e gerenciamento de perfis de usuário (USER, ADMIN), garantindo que os dados sejam acessados apenas por usuários autorizados. |
+| C02 | **Gerenciamento Acadêmico** | Permite ao usuário cadastrar e gerenciar suas disciplinas, os tópicos de estudo de cada uma e as datas de avaliação. |
+| C03 | **Configuração do Plano** | Permite ao usuário definir sua disponibilidade de horários para estudo em cada dia da semana. |
+| C04 | **Geração e Visualização do Plano** | Gera e exibe um cronograma diário de estudos de forma inteligente, distribuindo os tópicos e incluindo revisões. |
+| C05 | **Acompanhamento de Progresso** | Permite ao usuário marcar sessões como concluídas, recalcular o plano em caso de atrasos e visualizar seu progresso em um dashboard. |
 
 ### 5.3 Suposições e dependências
 
@@ -158,6 +177,7 @@ O Gerador de Planos de Estudo é um sistema web standalone, desenvolvido para se
 | Prazo | 5 sprints de desenvolvimento + apresentação |
 | Documentação | Markdown |
 | UI | Uso obrigatório da biblioteca de componentes PrimeFaces para a construção da interface de usuário. |
+| Segurança | Autenticação e autorização devem ser gerenciadas com `quarkus-elytron-security-jpa`, garantindo o controle de acesso baseado em roles. |
 
 ---
 
@@ -165,6 +185,7 @@ O Gerador de Planos de Estudo é um sistema web standalone, desenvolvido para se
 
 | Atributo | Relevância para este sistema                                                                                                                                                                                     |
 |---|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Segurança** | Como o sistema armazenará dados pessoais de planejamento, é fundamental garantir que apenas o usuário autenticado possa acessar suas próprias informações. A segurança protege a privacidade do usuário e a integridade dos dados contra acessos não autorizados. |
 | **Usabilidade** | O sistema deve ser intuitivo e fácil de usar. O processo de cadastrar disciplinas, tópicos e disponibilidade deve ser simples, para que o usuário não gaste mais tempo configurando o plano do que estudando.    |
 | **Confiabilidade / Correção** | A lógica de geração do plano é o coração do sistema. Ele deve ser confiável e gerar um cronograma correto e factível, distribuindo os tópicos e as revisões de forma inteligente, sem falhas ou inconsistências. |
 | **Manutenibilidade** | O código deve ser limpo, bem documentado e seguir a arquitetura em camadas definida. Isso facilita futuras manutenções ou evoluções.                                                                             |
@@ -177,3 +198,4 @@ O Gerador de Planos de Estudo é um sistema web standalone, desenvolvido para se
 |--------|------------|--------------|--------------------------------------|
 | 1.0    | 11/05/2026 | Bruno Pressi | Versão inicial do documento.         |
 | 1.1    | 13/05/2026 | Bruno Pressi | Adição de um novo perfil de usuário. |
+| 1.2    | 13/05/2026 | Bruno Pressi | Adição de requisitos de segurança (login, registro, roles) e transformação para sistema multi-usuário. |
