@@ -227,15 +227,16 @@ src/main/
 
 ### 7.3 Tecnologias e versões
 
-| Tecnologia | Versão    | Papel |
-|---|-----------|---|
-| Quarkus | 3.35.3    | Servidor / runtime |
-| Jakarta EE | 10        | Plataforma |
-| JSF / Faces | 4.0       | Camada de visão (via MyFaces 4.1.3) |
-| JPA + Hibernate | 3.1 / 6.x | Persistência |
-| CDI | 4.0       | Injeção de dependência |
-| PostgreSQL | 16.x      | Banco de dados |
-| Maven | 3.9.x     | Build |
+| Tecnologia      | Versão  | Papel                               |
+|-----------------|---------|-------------------------------------|
+| Quarkus         | 3.35.3  | Servidor / runtime                  |
+| Jakarta EE      | 10      | Plataforma                          |
+| JSF / Faces     | 4.15.15 | Camada de visão (via MyFaces 4.1.3) |
+| JPA + Hibernate | 7.1     | Persistência                        |
+| CDI             | 4.1     | Injeção de dependência              |
+| Mapstruct       | 1.1.0   | Mapeamento de DTOs                  |
+| PostgreSQL      | 18.3    | Banco de dados                      |
+| Maven           | 3.9.16  | Build                               |
 
 ---
 
