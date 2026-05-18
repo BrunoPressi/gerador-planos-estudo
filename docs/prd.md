@@ -1,75 +1,96 @@
 # PRD — Product Requirements Document
 
-> **Instruções:** Este documento detalha os requisitos do sistema definido no Documento de Visão. Deve ser entregue ao final da **Sprint 1** e atualizado conforme o projeto evolui. Remova os blocos `> instrução` após preenchê-los.
-
 ---
 
 ## Identificação
 
-| Campo | Valor |
-|---|---|
-| **Nome do projeto** | |
-| **Aluno** | |
-| **Versão do documento** | 1.0 |
-| **Data de criação** | |
-| **Última atualização** | |
-| **Documento de Visão (ref.)** | `docs/visao.md` |
+| Campo | Valor                       |
+|---|-----------------------------|
+| **Nome do projeto** | Gerador de Planos de Estudo |
+| **Aluno** | Bruno Pressi                |
+| **Versão do documento** | 1.0                         |
+| **Data de criação** | 14/05/2026                  |
+| **Última atualização** | 18/05/2026                  |
+| **Documento de Visão (ref.)** | `docs/visao.md`             |
 
 ---
 
 ## 1. Objetivo do produto
 
-> Em no máximo 4 linhas, descreva o que o produto faz, para quem e qual problema resolve. Deve ser consistente com a seção 2.1 do Documento de Visão.
+O Gerador de Planos de Estudo gera e organiza automaticamente cronogramas de estudo com base em
+critérios e disponibilidade definidas por alunos, professores e estudantes autodidatas a fim de
+eliminar o alto tempo gasto criando e organizando manualmente planos de estudos.
 
 ---
 
 ## 2. Personas
 
-> Transforme os perfis de usuário da Visão em personas com mais detalhe. Ao menos 2.
+### Persona 1 — _(João, 19 anos, estudante de Engenharia de Software)_
 
-### Persona 1 — _(nome fictício)_
+- **Contexto: João é um estudante de Engenharia de Software que cursa várias disciplinas simultaneamente. Ele tem uma rotina agitada, com aulas, trabalhos e atividades extracurriculares**
+- **Objetivo principal no sistema: Criar planos de estudo para suas disciplinas**
+- **Maior frustração atual (sem o sistema): Dificuldade, falta de organização e tempo para criar manualmente seus planos de estudo**
+- **Critério de sucesso: Auxiliar João na criação do seu cronograma de estudos e no aumento de sua produtividade**
 
-> _(ex: Ana, 34 anos, coordenadora de eventos)_
+### Persona 2 — _(Maria, 28 anos, estudante de concurso público)_
 
-- **Contexto:** 
-- **Objetivo principal no sistema:** 
-- **Maior frustração atual (sem o sistema):** 
-- **Critério de sucesso:** 
+- **Contexto: Maria decidiu estudar para um concurso público de alta concorrência e com edital bastante extenso. Ela não trabalha e pode se dedicar integralmente aos estudos.**
+- **Objetivo principal no sistema: Criar um cronograma de estudos para cobrir todo o edital antes da data da prova, com revisões periódicas.**
+- **Maior frustração atual (sem o sistema): Não tem ideia por onde começar organizar um plano de estudos para um edital tão extenso**
+- **Critério de sucesso: Organizar um cronograma de estudos correto, dinâmico e com revisões periódicas para facilitar a jornada de estudos de Maria.**
 
-### Persona 2 — _(nome fictício)_
+### Persona 3 — _(Carlos, 42 anos, autodidata em transição de carreira)_
 
-- **Contexto:** 
-- **Objetivo principal no sistema:** 
-- **Maior frustração atual (sem o sistema):** 
-- **Critério de sucesso:** 
+- **Contexto: Carlos trabalha em uma área administrativa e deseja migrar para a área de tecnologia como Analista e Dados, ele se inscreveu em várias plataformas de cursos online de precisa de um plano para organizar o vasto conteúdo.**
+- **Objetivo principal no sistema: Criar um roteiro de aprendizado de longo prazo em direção a seu objetivo de carreira.**
+- **Maior frustração atual (sem o sistema): Concilia trabalho com estudos e tem pouca disponibilidade de horários para gastar com o planejamento de seu cronograma de estudos.**
+- **Critérios de sucesso: Auxiliar Carlos em sua transição de carreira e fazer com que ele consiga um cronograma de estudos de longo prazo e com revisões periódicas para não esquecer o conteúdo estudado.**
+
+### Persona 4 — _(Ana, 30 anos, Administradora do Sistema)_
+
+- **Contexto: Ana é a desenvolvedora e mantenedora do sistema. Ela precisa de acesso para monitorar a saúde da aplicação e gerenciar dados em casos excepcionais (ex: um usuário que perdeu acesso à sua conta).**
+- **Objetivo principal no sistema: Garantir o bom funcionamento do sistema e ter uma visão geral de uso.**
+- **Maior frustração atual (sem o sistema): Falta de ferramentas para monitorar a aplicação e gerenciar usuários em um ambiente de produção.**
+- **Critérios de sucesso: Ter acesso a uma área administrativa que permita visualizar estatísticas de uso e gerenciar contas de usuários sem violar a privacidade dos dados de planejamento.**
 
 ---
 
 ## 3. Requisitos funcionais
 
-> Liste todos os requisitos funcionais organizados por módulo/épico. Use o identificador RF-XXX. Prioridade: **Alta** (MVP), **Média** (importante mas não bloqueia), **Baixa** (desejável).
+### 3.1 Gerenciamento de Acesso
 
-### 3.1 _(Nome do módulo, ex: Autenticação)_
+| ID     | Descrição                                                                          | Prioridade | Personas      |
+|--------|--------------------------------------------------------------------------------------|------------|---------------|
+| RF-001 | O usuário deve poder se registrar no sistema fornecendo nome, e-mail e senha.        | Baixa      | Todas         |
+| RF-002 | O sistema deve permitir que um usuário registrado faça login (autenticação).         | Baixa      | Todas         |
+| RF-003 | O sistema deve garantir que um usuário com a role 'USER' só possa acessar seus próprios dados. | Baixa      | Todas         |
+| RF-004 | Um usuário com a role 'ADMIN' deve poder visualizar uma lista de todos os usuários cadastrados. | Baixa      | Ana           |
 
-| ID | Descrição | Prioridade | Persona |
-|---|---|---|---|
-| RF-001 | | Alta | |
-| RF-002 | | | |
+### 3.2 Gerenciamento Acadêmico
 
-### 3.2 _(Nome do módulo)_
+| ID     | Descrição                                                                          | Prioridade | Personas      |
+|--------|--------------------------------------------------------------------------------------|------------|---------------|
+| RF-005 | O usuário deve poder criar, visualizar, editar e excluir suas disciplinas.           | Alta       | Todas         |
+| RF-006 | O usuário deve poder criar, visualizar, editar e excluir tópicos de estudo para cada disciplina. | Alta       | Todas         |
 
-| ID | Descrição | Prioridade | Persona |
-|---|---|---|---|
-| RF-010 | | | |
-| RF-011 | | | |
+### 3.3 Configuração, Geração e Visualização do Plano
 
-### 3.3 _(Nome do módulo)_
+| ID     | Descrição                                                                                            | Prioridade | Personas      |
+|--------|------------------------------------------------------------------------------------------------------|------------|---------------|
+| RF-007 | O usuário deve poder configurar sua disponibilidade de horas de estudo para cada dia da semana. | Alta       | Todas         |
+| RF-008 | O sistema deve gerar um plano de estudos distribuindo os tópicos nos dias e horários disponíveis até a data da prova. | Alta       | Todas         |
+| RF-009 | O sistema deve incluir sessões de revisão para tópicos já estudados em seu algoritmo de geração.     | Alta       | Todas         |
+| RF-010 | O usuário deve poder visualizar o plano de estudos gerado, com as sessões do dia e dos dias seguintes. | Alta       | Todas         |
 
-| ID | Descrição | Prioridade | Persona |
-|---|---|---|---|
-| RF-020 | | | |
+### 3.4 Acompanhamento de Progresso e Dashboard
 
-> Adicione quantos módulos forem necessários. Renomeie os números conforme o projeto.
+| ID     | Descrição                                                                                     | Prioridade | Personas      |
+|--------|-------------------------------------------------------------------------------------------------|------------|---------------|
+| RF-011 | O usuário deve poder marcar uma sessão de estudo como "concluída".                              | Alta       | Todas         |
+| RF-012 | O sistema deve recalcular o plano dinamicamente caso o usuário atrase uma ou mais sessões.      | Alta       | Todas         |
+| RF-013 | O sistema deve apresentar um dashboard com as sessões de estudo agendadas para o dia.           | Alta       | Todas         |
+| RF-014 | O dashboard deve exibir o percentual de conclusão para cada disciplina.                         | Média      | Todas         |
+| RF-015 | O dashboard deve exibir a contagem de dias de estudo consecutivos (streak).                     | Média      | Todas         |
 
 ---
 
@@ -77,63 +98,99 @@
 
 | ID | Categoria | Descrição | Critério de aceitação |
 |---|---|---|---|
-| RNF-001 | Desempenho | | |
-| RNF-002 | Segurança | | |
-| RNF-003 | Usabilidade | | |
-| RNF-004 | Manutenibilidade | | |
-| RNF-005 | _(outro)_ | | |
+| RNF-001 | Desempenho | A geração do plano de estudos deve ser concluída em tempo hábil. | A geração de um plano para 10 disciplinas com 20 tópicos cada deve levar menos de 5 segundos. |
+| RNF-002 | Segurança | Os dados de cada usuário devem ser isolados. Apenas o usuário autenticado pode acessar seus próprios dados. Senhas devem ser armazenadas de forma segura. | - Testes de API devem falhar com status 403 (Forbidden) ao tentar acessar recursos de outro usuário. <br>- As senhas no banco de dados devem estar em formato hash (ex: bcrypt). |
+| RNF-003 | Usabilidade | O fluxo de cadastro de disciplinas e tópicos deve ser intuitivo, minimizando o número de cliques. | Um novo usuário deve ser capaz de cadastrar 3 disciplinas e gerar seu primeiro plano em menos de 10 minutos sem precisar de um tutorial. |
+| RNF-004 | Manutenibilidade | O código deve seguir a arquitetura em camadas e ter nomes claros para classes e métodos. | O código deve ser organizado nos pacotes definidos na arquitetura. A complexidade ciclomática dos métodos de serviço deve ser mantida baixa. |
 
 ---
 
 ## 5. Regras de negócio
 
-> Liste as regras que governam o comportamento do sistema. Regras de negócio são diferentes de requisitos — elas descrevem restrições e políticas do domínio.
-
-| ID | Regra |
-|---|---|
-| RN-001 | _(ex: Um cliente só pode ter uma reserva ativa por vez.)_ |
-| RN-002 | |
-| RN-003 | |
-
+| ID     | Regra                                                                                                                                                                         |
+|--------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| RN-001 | Cada e-mail pode ser usado para registrar apenas uma conta de usuário.                                                                                                        |
+| RN-002 | Um usuário com a role 'USER' não pode visualizar, editar ou excluir dados de outros usuários.                                                                                 |
+| RN-003 | A lógica de revisão espaçada deve agendar a primeira revisão de um tópico em D+1, a segunda em D+7, a terceira em D+15 e a quarta em D+30, onde D é o dia do estudo original. |
 ---
 
 ## 6. Modelo de dados
-
-> Descreva as principais entidades do sistema, seus atributos e relacionamentos. Use texto e/ou diagrama ER em Mermaid.
 
 ### 6.1 Diagrama ER
 
 ```mermaid
 erDiagram
-  ENTIDADE_A {
-    uuid id PK
+  Usuario {
+    long id PK
     string nome
+    string email
+    string role
+    string senha_hash
     timestamp criado_em
+    timestamp atualizado_em
   }
-  ENTIDADE_B {
-    uuid id PK
-    uuid entidade_a_id FK
+  PlanoEstudo {
+    long id PK
+    long usuario_id FK
+    string nome
+    timestamp data_inicio
+    integer porcentagem_conclusao
+    timestamp[] dias_horas_disponiveis
+    timestamp criado_em
+    timestamp atualizado_em
+  }
+  Disciplina {
+    long id PK
+    long usuario_id FK
+    string nome
+    timestamp data_prova
+    string professor
+    integer creditos
+    string curso
+    timestamp criado_em
+    timestamp atualizado_em
+  }
+  Topico {
+    long id PK
+    long disciplina_id FK
+    string nome
     string descricao
+    timestamp criado_em
+    timestamp atualizado_em
   }
-  ENTIDADE_A ||--o{ ENTIDADE_B : "possui"
+  SessaoEstudo {
+    long id PK
+    long topico_id FK
+    long plano_estudo_id FK
+    timestamp data_inicio
+    timestamp data_fim
+    boolean is_concluido
+    boolean is_atrasada
+    boolean is_revisao
+  }
+  Usuario ||--o{ Disciplina : "cadastra"
+  Usuario ||--o{ PlanoEstudo : "cria"
+  PlanoEstudo }o--o{ Disciplina : "inclui"
+  Disciplina ||--o{ Topico : "possui"
+  Topico ||--o{ SessaoEstudo : "agendado_em"
+  PlanoEstudo ||--|{ SessaoEstudo : "contém"
 ```
-
-> Substitua pelas entidades reais do seu domínio.
 
 ### 6.2 Descrição das entidades
 
-| Entidade | Responsabilidade | Principais atributos |
-|---|---|---|
-| | | |
-| | | |
+| Entidade   | Responsabilidade                                                                      | Principais atributos                                             |
+|------------|---------------------------------------------------------------------------------------|------------------------------------------------------------------|
+| Usuario    | Representar um usuario no sistema                                                     | nome, email, senha e role                                        |
+| Disciplina | Representar uma disciplina no sistema, com sua data de avaliação final.               | nome, data_prova, professor, créditos, curso                     |
+| Topico      | Representar um tópico de estudo para uma disciplina                                   | nome e descrição                                                 |
+| PlanoEstudo | Representar uma "campanha" de estudos que agrupa uma ou mais disciplinas.             | nome, data_inicio, porcentagem_conclusao, dias_horas_disponiveis |
+| SessaoEstudo | Representar uma sessão de estudo agendada para um tópico dentro de um plano de estudo | data_inicio, data_fim, is_concluido, is_atrasada e is_revisao    |
 
 ---
 
 ## 7. Arquitetura da solução
 
 ### 7.1 Visão em camadas
-
-> Descreva como o projeto está organizado em camadas. Adapte se usar arquitetura diferente (justifique no Relatório Técnico).
 
 ```mermaid
 flowchart TD
@@ -147,17 +204,19 @@ flowchart TD
 
 ### 7.2 Estrutura de pacotes
 
-> Descreva a organização de pacotes do projeto Maven.
-
 ```
 src/main/
 ├── java/
-│   └── br/edu/<projeto>/
-│       ├── entity/        # Entidades JPA
-│       ├── repository/    # Repositórios (acesso a dados)
-│       ├── service/       # Regras de negócio (CDI)
-│       ├── controller/    # Managed Beans (JSF)
-│       └── rest/          # Endpoints REST (opcional)
+│     ├── model/
+│         └── entity/    # Entidades JPA
+│         └── dto/       # Data Transfer Objects
+│         └── mapper/    # MapStruct
+│     ├── exception/     # Classes de exceção personalizadas
+│     ├── security/      # Configurações de segurança
+│     ├── repository/    # Repositórios (acesso a dados)
+│     ├── service/       # Regras de negócio (CDI)
+│     ├── controller/    # Managed Beans (JSF)
+│     └── rest/          # Endpoints REST 
 ├── resources/
 │   └── META-INF/
 │       └── persistence.xml
@@ -168,55 +227,48 @@ src/main/
 
 ### 7.3 Tecnologias e versões
 
-| Tecnologia | Versão | Papel |
-|---|---|---|
-| Quarkus | | Servidor / runtime |
-| Jakarta EE | | Plataforma |
-| JSF / Faces | | Camada de visão |
-| JPA + Hibernate | | Persistência |
-| CDI | | Injeção de dependência |
-| PostgreSQL | | Banco de dados |
-| Maven | | Build |
+| Tecnologia | Versão    | Papel |
+|---|-----------|---|
+| Quarkus | 3.35.3    | Servidor / runtime |
+| Jakarta EE | 10        | Plataforma |
+| JSF / Faces | 4.0       | Camada de visão (via MyFaces 4.1.3) |
+| JPA + Hibernate | 3.1 / 6.x | Persistência |
+| CDI | 4.0       | Injeção de dependência |
+| PostgreSQL | 16.x      | Banco de dados |
+| Maven | 3.9.x     | Build |
 
 ---
 
 ## 8. Planejamento de sprints
 
-> Distribua os requisitos funcionais entre as 5 sprints de desenvolvimento. Atualize esta seção conforme o projeto avança.
-
-| Sprint | Tema | Requisitos previstos | Entregáveis |
-|---|---|---|---|
-| Sprint 1 | | | |
-| Sprint 2 | | | |
-| Sprint 3 | | | |
-| Sprint 4 | | | |
-| Sprint 5 | | |  |
+| Sprint | Tema                    | Requisitos previstos | Entregáveis |
+|---|-------------------------|-----------------|--|
+| Sprint 1 | Gerenciamento Acadêmico | RF-005 e RF-006 | |
+| Sprint 2 | Configuração, Geração e Visualização do Plano                       | RF-007 e RF-008 | |
+| Sprint 3 | Configuração, Geração e Visualização do Plano                       | RF-009 e RF-010 | |
+| Sprint 4 | Acompanhamento de Progresso e Dashboard                        | RF-011 e RF-012 | |
+| Sprint 5 | Acompanhamento de Progresso e Dashboard                        | RF-013, RF-014 e RF-015 | |
 
 ---
 
 ## 9. Critérios de aceite (MVP)
 
-> Quais são as condições mínimas para considerar o projeto concluído? Liste os cenários principais.
-
-- [ ] 
-- [ ] 
-- [ ] 
-- [ ] 
+- [ ] O usuário deve ser capaz de criar um plano de estudos para uma ou mais disciplinas com pelo menos 3 tópicos e uma data de prova definida, e visualizar o cronograma gerado.
+- [ ] O usuário deve ser capaz de atualizar o status de conclusão de uma sessão de estudo.
+- [ ] O usuário deve ser capaz de visualizar o progresso de um plano de estudos.
+- [ ] O usuário deve ser capaz de acessar o dashboard para acompanhar seu progresso e visualizar seus demais planos de estudos.
 
 ---
 
 ## 10. Fora do escopo (explícito)
 
-> Liste o que foi deliberadamente excluído para manter o escopo viável dentro do prazo.
-
-- 
-- 
+- A seção de gerenciamento de acesso (cadastro, login e roles) inicialmente não será implementada, o sistema terá um usuário pré-configurado para fins de demonstração.
 
 ---
 
 ## 11. Histórico de revisões
 
-| Versão | Data | Descrição |
-|---|---|---|
-| 1.0 | | Versão inicial |
-| | | |
+| Versão | Data       | Descrição |
+|---|------------|---|
+| 1.0 | 18/05/2026 | Versão inicial |
+| |            | |
