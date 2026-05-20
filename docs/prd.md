@@ -8,9 +8,9 @@
 |---|-----------------------------|
 | **Nome do projeto** | Gerador de Planos de Estudo |
 | **Aluno** | Bruno Pressi                |
-| **Versão do documento** | 1.0                         |
+| **Versão do documento** | 1.1                         |
 | **Data de criação** | 14/05/2026                  |
-| **Última atualização** | 18/05/2026                  |
+| **Última atualização** | 20/05/2026                  |
 | **Documento de Visão (ref.)** | `docs/visao.md`             |
 
 ---
@@ -216,7 +216,6 @@ src/main/
 │     ├── repository/    # Repositórios (acesso a dados)
 │     ├── service/       # Regras de negócio (CDI)
 │     ├── controller/    # Managed Beans (JSF)
-│     └── rest/          # Endpoints REST 
 ├── resources/
 │   └── META-INF/
 │       └── persistence.xml
@@ -269,7 +268,7 @@ src/main/
 
 ## 11. Histórico de revisões
 
-| Versão | Data       | Descrição |
-|---|------------|---|
-| 1.0 | 18/05/2026 | Versão inicial |
-| |            | |
+| Versão | Data       | Descrição                           |
+|--------|------------|-------------------------------------|
+| 1.0    | 18/05/2026 | Versão inicial                      |
+| 1.1    | 20/05/2026 | Atualização da estrutura de pacotes |
