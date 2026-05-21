@@ -6,111 +6,128 @@
 
 ## Identificação
 
-| Campo | Valor |
-|---|---|
-| **Nome do projeto** | |
-| **Aluno** | |
-| **Repositório** | `https://github.com/classroom/...` |
-| **Período** | |
-| **Vídeo de apresentação** | _(link após entrega)_ |
+| Campo | Valor                                                                        |
+|---|------------------------------------------------------------------------------|
+| **Nome do projeto** | Gerador de Planos de Estudo                                                  |
+| **Aluno** | Bruno Pressi                                                                 |
+| **Repositório** | `https://github.com/profdiegoinacio/ads175-26pl1-trabalho-final-BrunoPressi` |
+| **Período** | Maio/2026 - Julho/2026                                                       |
+| **Vídeo de apresentação** | _(link após entrega)_                                                        |
 
 ---
 
 ## 1. Ambiente de desenvolvimento
 
-> Documente o setup completo do seu ambiente. Outra pessoa deve conseguir reproduzir o ambiente lendo esta seção.
-
 ### 1.1 Hardware e sistema operacional
 
-| Item | Descrição |
-|---|---|
-| Sistema operacional | |
-| Memória RAM | |
-| Outros (relevante) | |
+| Item | Descrição  |
+|---|------------|
+| Sistema operacional | Win11 25H2 |
+| Memória RAM | 16GB       |
 
 ### 1.2 Ferramentas e versões
 
-| Ferramenta | Versão | Finalidade |
-|---|---|---|
-| IDE | | |
-| JDK | | |
-| Maven | | |
-| Quarkus CLI | | |
-| PostgreSQL | | |
-| Git | | |
-| Docker (se usado) | | |
-| _(outras)_ | | |
+| Ferramenta        | Versão   | Finalidade                          |
+|-------------------|----------|-------------------------------------|
+| IntelliJ          | 2024.1.2 | Ambiente de desenvolvimento         |
+| JDK               | 21       | Kit de desenvolvimento              |
+| Maven             | 3.9.16   | Gerenciador do projeto/dependências |
+| Quarkus CLI       | 3.35.3   | Ferramenta de linha de comando      |
+| PostgreSQL        | 18.3     | Persistência de dados               |
+| Git               | 2.54.0   | Versionar o código do projeto       |
 
 ### 1.3 Extensões e plugins relevantes
 
-> Liste extensões da IDE, plugins Maven ou qualquer ferramenta auxiliar que impactou o desenvolvimento.
-
-- 
-- 
+- Gemini Code Assist
+- GitHub Copilot
+- Spec-Kit 
+- Maven
 
 ### 1.4 Configuração do banco de dados
-
-> Descreva como o banco foi configurado localmente (porta, nome do banco, usuário). Não inclua senhas.
 
 ```
 Host: localhost
 Porta: 5432
-Banco: 
-Usuário: 
+Banco: geradorplanoestudos
+Usuário: postgres
 ```
-
 ---
 
 ## 2. Uso de Inteligência Artificial
 
-> Esta seção é **obrigatória e avaliada**. Seja honesto — o uso de IA é encorajado, desde que consciente e documentado. Para cada sprint em que IA foi utilizada, preencha o bloco abaixo. Evidências incompletas (sem prompt, sem análise crítica ou sem registro de correções) impactam diretamente a nota deste critério.
-
 ### 2.1 Ferramentas de IA utilizadas
 
-| Ferramenta | Versão / Plano | Como foi usada |
-|---|---|---|
-| _(ex: Claude Sonnet)_ | | |
-| _(ex: GitHub Copilot)_ | | |
-| _(ex: ChatGPT)_ | | |
+| Ferramenta             | Versão / Plano | Como foi usada                                 |
+|------------------------|----------------|------------------------------------------------|
+| _(GitHub Copilot)_     | Education      | Agente de IA para o Spec-Kit                   |
+| _(Gemini Code Assist)_ | PRO            | Para perguntas e dúvidas gerais sobre o projeto |
 
 ---
 
 ### 2.2 Registro de uso por sprint
 
-> Preencha um bloco para **cada sprint** em que a IA foi utilizada de forma relevante. Se não usou IA em uma sprint, registre "Não utilizado nesta sprint" e prossiga.
+---
 
+#### Sprint 0
+
+**1. Contexto da tarefa**
+- Objetivo da tarefa: Implementar a primeira versão do Documento de Visão, definindo o escopo, stakeholders, perfis de usuário e atributos de qualidade do projeto.
+- Arquivos / artefatos impactados: docs/visao.md
+
+**2. Evidência de prompt**
+- Ferramenta: Gemini Code Assist
+- Data: 13/05/2026
+- Prompt utilizado:
+  ```
+  Gostaria de dicas de como preencher o documento de visao: visao.md
+  ```
+- Trecho da resposta aproveitado:
+  ```
+  A resposta da IA forneceu uma estrutura clara para o documento de visão, sugerindo seções como "Visão Geral do Projeto", "Stakeholders", "Perfis de Usuário" e "Atributos de Qualidade". Além disso, a IA sugeriu exemplos específicos para cada seção, como a criação de personas detalhadas para os usuários-alvo e a definição de atributos de qualidade relevantes para o projeto.
+  ```
+
+**3. Análise crítica da resposta**
+- O que a IA acertou tecnicamente: A IA compreendeu perfeitamente a estrutura do `visao.md` e forneceu exemplos de preenchimento muito relevantes para cada seção, como a criação de 'personas' detalhadas e a definição de atributos de qualidade.
+- O que estava incorreto ou incompleto: A resposta inicial continha uma pequena inconsistência nas datas do documento (ano passado), que foi facilmente identificada e corrigida manualmente.
+- Riscos identificados (arquitetura, segurança, manutenção, performance): Nenhum risco técnico foi identificado, pois a interação se concentrou na elaboração de documentação e planejamento de alto nível.
+- Decisão final e justificativa: Decidi aceitar a grande maioria das sugestões, pois elas estruturaram o documento de forma clara e profissional. As personas sugeridas, em particular, foram fundamentais para aprofundar a compreensão dos usuários-alvo.
+
+**4. Correções e adaptações realizadas**
+- Mudanças feitas manualmente: O ajuste das datas para refletir o ano atual e a revisão final do texto para garantir que a linguagem estivesse alinhada com o tom desejado.
+- Porque foram necessárias: A correção das datas era essencial para manter a credibilidade do documento, e a revisão final foi importante para garantir que o texto estivesse coeso e adequado ao público-alvo.
+- Evidência no repositório (commit ou arquivo): Commit `f89c72f` - docs: adicionado documento de visão do projeto.
+- Como validou (teste, execução, revisão de código): Revisão e aprimoramento das sugestões sugeridas e geradas pela IA.
 ---
 
 #### Sprint 1
 
 **1. Contexto da tarefa**
-- Objetivo da tarefa:
-- Arquivos / artefatos impactados:
+- Objetivo da tarefa: Preencher o Product Requirements Document (PRD) do projeto e adicionar o projeto quarkus compilando.
+- Arquivos / artefatos impactados: docs/prd.md e adição do diretório src/ com o código inicial do projeto Quarkus.
 
 **2. Evidência de prompt**
-- Ferramenta:
-- Data:
+- Ferramenta: Gemini CodeAssist
+- Data: 18/05/2026
 - Prompt utilizado:
   ```
-  (cole aqui o prompt principal)
+  Me ajude a preencher a seção de requisitos funcionais do @prd.md com base no meu documento de visão @visao.md
   ```
 - Trecho da resposta aproveitado:
   ```
-  (cole o trecho de código ou texto gerado que foi usado)
+  Foi utilizado da resposta trechos que forneciam sugestões para a seção de requisitos funcionais do prd.md.
   ```
 
 **3. Análise crítica da resposta**
-- O que a IA acertou tecnicamente:
-- O que estava incorreto ou incompleto:
-- Riscos identificados (arquitetura, segurança, manutenção, performance):
-- Decisão final e justificativa:
+- O que a IA acertou tecnicamente: A IA conseguiu extrair informações relevantes do `visao.md` e estruturá-las de forma coerente na seção de requisitos funcionais do `prd.md`, criando uma lista clara e organizada de funcionalidades esperadas para o sistema.
+- O que estava incorreto ou incompleto: Algumas funcionalidades sugeridas estavam fora do escopo definido no documento de visão.
+- Riscos identificados (arquitetura, segurança, manutenção, performance): Certas funcionalidades sugeridas estavam fora do escopo do projeto.
+- Decisão final e justificativa: Decidi aceitar as sugestões relacionadas aos requisitos funcionais, pois elas estavam alinhadas com o escopo do projeto, mas rejeitei as sugestões de funcionalidades fora do escopo.
 
 **4. Correções e adaptações realizadas**
-- Mudanças feitas manualmente:
-- Por que foram necessárias:
-- Evidência no repositório (commit ou arquivo):
-- Como validou (teste, execução, revisão de código):
-
+- Mudanças feitas manualmente: Remoção de funcionalidades sugeridas que estavam fora do escopo do projeto e revisão geral do documento para garantir que os requisitos fossem claros, completos e alinhados com a visão definida.
+- Porque foram necessárias: Para garantir que o documento de requisitos fosse completo e realista, abrangendo as funcionalidades importantes para o projeto.
+- Evidência no repositório (commit ou arquivo): Commit `c0844d4` - docs: adicionado documento PRD(Product Requirements Document) do projeto.
+- Como validou (teste, execução, revisão de código): Revisão do documento para garantir que os requisitos estivessem completos e alinhados com o escopo definido no documento de visão, além de garantir que as funcionalidades sugeridas fossem relevantes e viáveis para o projeto.
 ---
 
 #### Sprint 2
