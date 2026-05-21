@@ -17,11 +17,11 @@
 
 **Purpose**: Inicialização do projeto e estrutura básica Quarkus/Maven.
 
-- [ ] T001 Criar estrutura de pacotes base `bruno.pressi.[presentation,service,repository,entity,security,util]`
-- [ ] T002 Configurar `pom.xml` com dependências de MyFaces, PrimeFaces, Hibernate e Security JPA (verificado em `pom.xml` atual)
-- [ ] T003 [P] Configurar `application.properties` com dados de conexão PostgreSQL e tema PrimeFaces em `src/main/resources/application.properties`
-- [ ] T004 Criar `beans.xml` vazio para habilitar CDI em `src/main/resources/META-INF/beans.xml`
-- [ ] T005 [P] Criar template JSF base (layout) em `src/main/resources/META-INF/resources/templates/layout.xhtml`
+- [x] T001 Criar estrutura de pacotes base `bruno.pressi.[presentation,service,repository,entity,security,util]`
+- [x] T002 Configurar pom.xml com dependências de MyFaces, PrimeFaces, Hibernate e Security JPA (verificado em pom.xml atual)
+- [x] T003 [P] Configurar `application.properties` com dados de conexão PostgreSQL e tema PrimeFaces em `src/main/resources/application.properties`
+- [x] T004 Criar `beans.xml` vazio para habilitar CDI em `src/main/resources/META-INF/beans.xml`
+- [x] T005 [P] Criar template JSF base (layout) em `src/main/resources/META-INF/resources/templates/layout.xhtml`
 
 ---
 
