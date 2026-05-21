@@ -113,6 +113,9 @@ Justificativa: Este é um projeto acadêmico em uma disciplina de Jakarta EE. O 
 - Backing beans delegam para serviços — nunca acessam repositório ou EntityManager diretamente
 - Serviços contêm toda a lógica de negócio — nunca expõem entidades JPA diretamente para as views
 - Repositórios só executam queries — nenhuma lógica de negócio
+- Serviços devem retornar DTOs para as views, não entidades JPA
+- A criação de DTOs deve ser feita usando records Java para imutabilidade e simplicidade
+- O mapeamento de entidades JPA para DTOs é responsabilidade exclusiva da camada de serviços
 - Entidades são POJOs JPA — nenhum import de CDI ou de serviços
 
 ---
