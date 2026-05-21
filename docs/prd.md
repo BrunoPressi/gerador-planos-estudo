@@ -135,9 +135,14 @@ erDiagram
     string nome
     timestamp data_inicio
     integer porcentagem_conclusao
-    timestamp[] dias_horas_disponiveis
     timestamp criado_em
     timestamp atualizado_em
+  }
+  Disponibilidade {
+    long id PK
+    long usuario_id FK
+    enum dia_semana
+    double horas_disponiveis
   }
   Disciplina {
     long id PK
@@ -169,6 +174,7 @@ erDiagram
     boolean is_revisao
   }
   Usuario ||--o{ Disciplina : "cadastra"
+  Usuario ||--o{ Disponibilidade : "define"
   Usuario ||--o{ PlanoEstudo : "cria"
   PlanoEstudo }o--o{ Disciplina : "inclui"
   Disciplina ||--o{ Topico : "possui"
@@ -274,4 +280,6 @@ src/main/
 | 1.0    | 18/05/2026 | Versão inicial                         |
 | 1.1    | 20/05/2026 | Atualização da estrutura de pacotes    |
 | 1.2    | 20/05/2026 | Atualização do planejamento de sprints |
+| 1.3    | 21/05/2026 | Atualização do diagrama ER             |
+
 
