@@ -1,0 +1,199 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/layout.xhtml">
+
+    <ui:param name="viewTitle" value="Gestão de Disciplinas" />
+
+    <ui:define name="head">
+        <style type="text/css">
+            body {
+                overflow-y: hidden;
+            }
+        </style>
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form id="form">
+            <div class="card">
+                <p:toolbar>
+                    <p:toolbarGroup>
+                        <p:commandButton value="Nova Disciplina" icon="pi pi-plus" actionListener="#{disciplinaBean.nova}"
+                                         update=":dialogs:manage-disciplina-content" oncomplete="PF('manageDisciplinaDialog').show()"
+                                         styleClass="ui-button-success" style="margin-right: .5rem">
+                            <p:resetInput target=":dialogs:manage-disciplina-content" />
+                        </p:commandButton>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="dt-disciplinas" widgetVar="dtDisciplinas" var="disciplina" value="#{disciplinaBean.disciplinas}"
+                             reflow="true" styleClass="products-table" rowKey="#{disciplina.id}" paginator="true" rows="3" paginatorPosition="bottom">
+                    
+                    <p:column headerText="Nome" sortBy="#{disciplina.nome}" filterBy="#{disciplina.nome}">
+                        <h:outputText value="#{disciplina.nome}" />
+                    </p:column>
+                    <p:column headerText="Data da Prova" sortBy="#{disciplina.dataProva}">
+                        <h:outputText value="#{disciplina.dataProva}">
+                            <f:convertDateTime type="localDate" pattern="dd/MM/yyyy" />
+                        </h:outputText>
+                    </p:column>
+                    <p:column headerText="Professor">
+                        <h:outputText value="#{disciplina.professor}" />
+                    </p:column>
+                    <p:column headerText="Curso">
+                        <h:outputText value="#{disciplina.curso}" />
+                    </p:column>
+                    <p:column exportable="false">
+                        <p:commandButton icon="pi pi-eye" update=":dialogs:view-topicos-content"
+                                         oncomplete="PF('viewTopicosDialog').show()"
+                                         action="#{disciplinaBean.prepararListagemTopicos(disciplina)}"
+                                         styleClass="edit-button rounded-button ui-button-info" process="@this">
+                        </p:commandButton>
+                        <p:commandButton icon="pi pi-plus" update=":dialogs:manage-topico-content"
+                                         oncomplete="PF('manageTopicoDialog').show()"
+                                         action="#{disciplinaBean.prepararNovoTopico(disciplina)}"
+                                         styleClass="edit-button rounded-button ui-button-primary" process="@this">
+                            <p:resetInput target=":dialogs:manage-topico-content" />
+                        </p:commandButton>
+                        <p:commandButton icon="pi pi-pencil" update=":dialogs:manage-disciplina-content"
+                                         oncomplete="PF('manageDisciplinaDialog').show()"
+                                         action="#{disciplinaBean.editar(disciplina)}"
+                                         styleClass="edit-button rounded-button ui-button-success" process="@this">
+                            <f:setPropertyActionListener value="#{disciplina}" target="#{disciplinaBean.selecionada}" />
+                            <p:resetInput target=":dialogs:manage-disciplina-content" />
+                        </p:commandButton>
+                        <p:commandButton class="ui-button-warning rounded-button" icon="pi pi-trash"
+                                         process="@this" oncomplete="PF('deleteDisciplinaDialog').show()">
+                            <f:setPropertyActionListener value="#{disciplina}" target="#{disciplinaBean.selecionada}" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+            </div>
+        </h:form>
+
+        <h:form id="dialogs">
+            <p:dialog header="Detalhes da Disciplina" showEffect="fade" modal="true" widgetVar="manageDisciplinaDialog"
+                      responsive="true" width="600">
+                <p:outputPanel id="manage-disciplina-content" class="ui-fluid">
+                    <p:outputPanel rendered="#{not empty disciplinaBean.nome or disciplinaBean.id eq null}">
+                        <div class="field">
+                            <p:outputLabel for="nome">Nome</p:outputLabel>
+                            <p:inputText id="nome" value="#{disciplinaBean.nome}" required="true" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="dataProva">Data da Prova</p:outputLabel>
+                            <p:datePicker id="dataProva" value="#{disciplinaBean.dataProva}" showIcon="true" required="true"
+                                          widgetVar="dataProvaWidget" onchange="PF('dataProvaWidget').hide()" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="professor">Professor</p:outputLabel>
+                            <p:inputText id="professor" value="#{disciplinaBean.professor}" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="creditos">Créditos</p:outputLabel>
+                            <p:inputText id="creditos" value="#{disciplinaBean.creditos}" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="curso">Curso</p:outputLabel>
+                            <p:inputText id="curso" value="#{disciplinaBean.curso}" />
+                        </div>
+
+                    </p:outputPanel>
+                </p:outputPanel>
+
+                <f:facet name="footer">
+                    <p:commandButton value="Salvar" icon="pi pi-check" actionListener="#{disciplinaBean.salvar}"
+                                     update="manage-disciplina-content :form:dt-disciplinas"
+                                     oncomplete="if (!args.validationFailed) PF('manageDisciplinaDialog').hide();"
+                                     process="manage-disciplina-content @this" />
+                    <p:commandButton value="Cancelar" icon="pi pi-times" onclick="PF('manageDisciplinaDialog').hide()"
+                                     class="ui-button-secondary" type="button" />
+                </f:facet>
+            </p:dialog>
+
+            <p:confirmDialog widgetVar="deleteDisciplinaDialog" showEffect="fade" width="300"
+                             message="Excluir esta disciplina?" header="Confirmação" severity="warn">
+                <p:commandButton value="Sim" icon="pi pi-check" actionListener="#{disciplinaBean.excluir(disciplinaBean.selecionada.id)}"
+                                 process="@this" update=":form:dt-disciplinas" oncomplete="PF('deleteDisciplinaDialog').hide()" />
+                <p:commandButton value="Não" type="button" styleClass="ui-button-secondary" icon="pi pi-times"
+                                 onclick="PF('deleteDisciplinaDialog').hide()" />
+            </p:confirmDialog>
+
+            <p:dialog header="Adicionar Tópico - #{disciplinaBean.selecionada.nome}" showEffect="fade" modal="true" widgetVar="manageTopicoDialog"
+                      responsive="true" width="400">
+                <p:outputPanel id="manage-topico-content" class="ui-fluid">
+                    <div class="field">
+                        <p:outputLabel for="nomeTopico">Nome do Tópico</p:outputLabel>
+                        <p:inputText id="nomeTopico" value="#{disciplinaBean.nomeTopico}" required="true" />
+                    </div>
+                    <div class="field">
+                        <p:outputLabel for="descricaoTopico">Descrição</p:outputLabel>
+                        <p:inputTextarea id="descricaoTopico" value="#{disciplinaBean.descricaoTopico}" />
+                    </div>
+                </p:outputPanel>
+
+                <f:facet name="footer">
+                    <p:commandButton value="Salvar" icon="pi pi-check" actionListener="#{disciplinaBean.adicionarTopico}"
+                                     update="manage-topico-content :dialogs:view-topicos-content"
+                                     oncomplete="if (!args.validationFailed) PF('manageTopicoDialog').hide();"
+                                     process="manage-topico-content @this" />
+                    <p:commandButton value="Cancelar" icon="pi pi-times" onclick="PF('manageTopicoDialog').hide()"
+                                     class="ui-button-secondary" type="button" />
+                </f:facet>
+            </p:dialog>
+
+            <p:dialog header="Tópicos da Disciplina - #{disciplinaBean.selecionada.nome}" showEffect="fade" modal="true" widgetVar="viewTopicosDialog"
+                      responsive="true" width="800">
+                <p:outputPanel id="view-topicos-content" class="ui-fluid">
+                    <p:dataTable id="topicos-list" widgetVar="topicosTable" var="topico" value="#{disciplinaBean.topicosSelecionados}" 
+                                 emptyMessage="Nenhum tópico cadastrado."
+                                 paginator="true" rows="3" paginatorPosition="bottom">
+                        
+                        <f:facet name="header">
+                            <div class="flex justify-content-end">
+                                <span class="ui-input-icon-left">
+                                    <i class="pi pi-search" />
+                                    <p:inputText id="globalFilter" onkeyup="PF('topicosTable').filter()" placeholder="Buscar por nome" />
+                                </span>
+                            </div>
+                        </f:facet>
+
+                        <p:column headerText="Ordem" width="60">
+                            <h:outputText value="#{topico.ordem}" />
+                        </p:column>
+                        <p:column headerText="Nome" filterBy="#{topico.nome}" filterMatchMode="contains" filterStyle="display:none">
+                            <h:outputText value="#{topico.nome}" />
+                        </p:column>
+                        <p:column headerText="Descrição">
+                            <h:outputText value="#{topico.descricao}" />
+                        </p:column>
+                        <p:column width="100">
+                            <p:commandButton icon="pi pi-pencil" update=":dialogs:manage-topico-content"
+                                             oncomplete="PF('manageTopicoDialog').show()"
+                                             action="#{disciplinaBean.editarTopico(topico)}"
+                                             styleClass="edit-button rounded-button ui-button-success" process="@this">
+                            </p:commandButton>
+                            <p:commandButton class="ui-button-warning rounded-button" icon="pi pi-trash"
+                                             process="@this" actionListener="#{disciplinaBean.excluirTopico(topico.id)}"
+                                             update="topicos-list">
+                                <p:confirm header="Confirmação" message="Excluir este tópico?" icon="pi pi-exclamation-triangle" />
+                            </p:commandButton>
+                        </p:column>
+                    </p:dataTable>
+                </p:outputPanel>
+
+                <f:facet name="footer">
+                    <p:commandButton value="Fechar" icon="pi pi-times" onclick="PF('viewTopicosDialog').hide()"
+                                     class="ui-button-secondary" type="button" />
+                </f:facet>
+            </p:dialog>
+
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350">
+                <p:commandButton value="Não" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+                <p:commandButton value="Sim" type="button" styleClass="ui-confirmdialog-yes" />
+            </p:confirmDialog>
+        </h:form>
+    </ui:define>
+</ui:composition>
