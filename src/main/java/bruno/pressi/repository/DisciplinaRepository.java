@@ -17,7 +17,10 @@ public class DisciplinaRepository {
     }
 
     public Disciplina findById(Long id) {
-        return em.find(Disciplina.class, id);
+        List<Disciplina> list = em.createQuery("SELECT d FROM Disciplina d WHERE d.id = :id", Disciplina.class)
+                .setParameter("id", id)
+                .getResultList();
+        return list.isEmpty() ? null : list.get(0);
     }
 
     public List<Disciplina> listAll() {
@@ -26,6 +29,7 @@ public class DisciplinaRepository {
 
     public void delete(Disciplina disciplina) {
         em.remove(em.contains(disciplina) ? disciplina : em.merge(disciplina));
+        em.flush();
     }
 
     public Disciplina update(Disciplina disciplina) {
