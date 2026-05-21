@@ -1,0 +1,60 @@
+package bruno.pressi.integration;
+
+import bruno.pressi.model.dto.DisciplinaDTO;
+import bruno.pressi.model.dto.TopicoDTO;
+import bruno.pressi.service.DisciplinaService;
+import bruno.pressi.service.TopicoService;
+import io.quarkus.test.junit.QuarkusTest;
+import jakarta.inject.Inject;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import java.time.LocalDate;
+import java.util.List;
+
+@QuarkusTest
+public class DisciplinaServiceTest {
+
+    @Inject
+    DisciplinaService disciplinaService;
+
+    @Inject
+    TopicoService topicoService;
+
+    @Test
+    public void testCriarEDeletarDisciplinaComTopicos() {
+        // 1. Criar Disciplina
+        DisciplinaDTO nova = new DisciplinaDTO(null, "Cálculo I", LocalDate.now().plusMonths(2), "Prof. Gauss", 4, "Engenharia", null);
+        DisciplinaDTO salva = disciplinaService.salvar(nova);
+
+        Assertions.assertNotNull(salva.id());
+        Assertions.assertEquals("Cálculo I", salva.nome());
+
+        // 2. Adicionar Tópicos
+        TopicoDTO t1 = new TopicoDTO(null, "Derivadas", "Regras de derivação", 1);
+        TopicoDTO t2 = new TopicoDTO(null, "Integrais", "Integrais definidas", 2);
+
+        topicoService.salvar(salva.id(), t1);
+        topicoService.salvar(salva.id(), t2);
+
+        // 3. Verificar Tópicos
+        List<TopicoDTO> topicos = topicoService.listarPorDisciplina(salva.id());
+        Assertions.assertEquals(2, topicos.size());
+        Assertions.assertTrue(topicos.stream().anyMatch(t -> t.nome().equals("Derivadas")));
+
+        // 4. Excluir Disciplina (Deve excluir tópicos por cascade)
+        disciplinaService.excluir(salva.id());
+
+        Assertions.assertNull(disciplinaService.buscarPorId(salva.id()));
+        Assertions.assertTrue(topicoService.listarPorDisciplina(salva.id()).isEmpty());
+    }
+
+    @Test
+    public void testListarDisciplinas() {
+        DisciplinaDTO d1 = new DisciplinaDTO(null, "Física I", LocalDate.now().plusMonths(1), null, null, null, null);
+        disciplinaService.salvar(d1);
+
+        List<DisciplinaDTO> lista = disciplinaService.listarTodas();
+        Assertions.assertFalse(lista.isEmpty());
+        Assertions.assertTrue(lista.stream().anyMatch(d -> d.nome().equals("Física I")));
+    }
+}
