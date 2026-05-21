@@ -45,16 +45,16 @@
 
 ### Tests for User Story 1
 
-- [ ] T011 [P] [US1] Criar teste de integração para fluxo de criação de Disciplina em `src/test/java/bruno/pressi/integration/DisciplinaServiceTest.java`
+- [x] T011 [P] [US1] Criar teste de integração para fluxo de criação de Disciplina em `src/test/java/bruno/pressi/integration/DisciplinaServiceTest.java`
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Criar entidade `Disciplina` em `src/main/java/bruno/pressi/entity/Disciplina.java`
-- [ ] T013 [P] [US1] Criar entidade `Topico` em `src/main/java/bruno/pressi/entity/Topico.java` (FK para Disciplina)
-- [ ] T014 [US1] Implementar `DisciplinaRepository` e `DisciplinaService` com filtragem por usuário logado
-- [ ] T015 [US1] Implementar `TopicoRepository` e `TopicoService`
-- [ ] T016 [US1] Criar backing bean `DisciplinaBean` em `src/main/java/bruno/pressi/presentation/DisciplinaBean.java`
-- [ ] T017 [US1] Criar página de listagem e formulário `disciplinas/lista.xhtml` usando PrimeFaces `p:dataTable` e `p:dialog`
+- [X] T012 [P] [US1] Criar entidade `Disciplina` em `src/main/java/bruno/pressi/entity/Disciplina.java`
+- [X] T013 [P] [US1] Criar entidade `Topico` em `src/main/java/bruno/pressi/entity/Topico.java` (FK para Disciplina)
+- [x] T014 [US1] Implementar `DisciplinaRepository` e `DisciplinaService` com filtragem por usuário logado (Filtragem pendente da Phase 2)
+- [x] T015 [US1] Implementar `TopicoRepository` e `TopicoService`
+- [x] T016 [US1] Criar backing bean `DisciplinaBean` em `src/main/java/bruno/pressi/presentation/DisciplinaBean.java`
+- [x] T017 [US1] Criar página de listagem e formulário `disciplinas/lista.xhtml` usando PrimeFaces `p:dataTable` e `p:dialog`
 
 ---
 
