@@ -1,0 +1,19 @@
+# DataSource Configuration
+quarkus.datasource.db-kind=
+quarkus.datasource.username=
+quarkus.datasource.password=
+quarkus.datasource.jdbc.url=jdbc:postgresql://localhost:5432/nome_do_banco
+quarkus.hibernate-orm.database.generation=update
+quarkus.hibernate-orm.log.sql=true
+
+# Test Profile Configuration (H2)
+%test.quarkus.datasource.db-kind=h2
+%test.quarkus.datasource.jdbc.url=jdbc:h2:mem:testdb
+%test.quarkus.hibernate-orm.database.generation=drop-and-create
+
+# PrimeFaces Configuration
+quarkus.primefaces.theme=lara-light-blue
+
+# Jakarta Faces / MyFaces settings
+# Needed for some modern JSF features in Quarkus
+myfaces.PRIMITIVE_MENU_ITEM=true
