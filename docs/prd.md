@@ -8,7 +8,7 @@
 |---|-----------------------------|
 | **Nome do projeto** | Gerador de Planos de Estudo |
 | **Aluno** | Bruno Pressi                |
-| **Versão do documento** | 1.1                         |
+| **Versão do documento** | 1.2                         |
 | **Data de criação** | 14/05/2026                  |
 | **Última atualização** | 20/05/2026                  |
 | **Documento de Visão (ref.)** | `docs/visao.md`             |
@@ -241,13 +241,14 @@ src/main/
 
 ## 8. Planejamento de sprints
 
-| Sprint | Tema                    | Requisitos previstos | Entregáveis |
-|---|-------------------------|-----------------|--|
-| Sprint 1 | Gerenciamento Acadêmico | RF-005 e RF-006 | |
-| Sprint 2 | Configuração, Geração e Visualização do Plano                       | RF-007 e RF-008 | |
-| Sprint 3 | Configuração, Geração e Visualização do Plano                       | RF-009 e RF-010 | |
-| Sprint 4 | Acompanhamento de Progresso e Dashboard                        | RF-011 e RF-012 | |
-| Sprint 5 | Acompanhamento de Progresso e Dashboard                        | RF-013, RF-014 e RF-015 | |
+| Sprint   | Tema                                                               | Requisitos previstos                   | Entregáveis                      |
+|----------|--------------------------------------------------------------------|----------------------------------------|----------------------------------|
+| Sprint 0 | Escolher o tema, entender o domínio, escrever o Documento de Visão | Nenhum                                 | docs/visao.md                    |
+| Sprint 1 | Escrever o PRD, definir arquitetura, inicializar o projeto Maven   | Nenhum                                 | docs/prd.md + projeto compilando |
+| Sprint 2 | Gerenciamento Acadêmico                                            | RF-005 e RF-006                        | Checkpoint - código commitado    |
+| Sprint 3 | Configuração, Geração e Visualização do Plano                      | RF-007, RF-008, RF-009 e RF-010        | Checkpoint - código commitado    |
+| Sprint 4 | Acompanhamento de Progresso e Dashboard                            | RF-011, RF-012, RF-013, RF-014, RF-015 | Checkpoint - código commitado    |
+| Sprint 5 | Finalizar o sistema, completar o relatório, gravar o vídeo         | Nenhum                                 | Entrega final completa           |
 
 ---
 
@@ -268,7 +269,9 @@ src/main/
 
 ## 11. Histórico de revisões
 
-| Versão | Data       | Descrição                           |
-|--------|------------|-------------------------------------|
-| 1.0    | 18/05/2026 | Versão inicial                      |
-| 1.1    | 20/05/2026 | Atualização da estrutura de pacotes |
+| Versão | Data       | Descrição                              |
+|--------|------------|----------------------------------------|
+| 1.0    | 18/05/2026 | Versão inicial                         |
+| 1.1    | 20/05/2026 | Atualização da estrutura de pacotes    |
+| 1.2    | 20/05/2026 | Atualização do planejamento de sprints |
+
