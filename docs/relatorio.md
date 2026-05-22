@@ -29,7 +29,7 @@
 
 | Ferramenta        | Versão   | Finalidade                          |
 |-------------------|----------|-------------------------------------|
-| IntelliJ          | 2024.1.2 | Ambiente de desenvolvimento         |
+| IntelliJ          | 2026.1.2 | Ambiente de desenvolvimento         |
 | JDK               | 21       | Kit de desenvolvimento              |
 | Maven             | 3.9.16   | Gerenciador do projeto/dependências |
 | Quarkus CLI       | 3.35.3   | Ferramenta de linha de comando      |
@@ -155,7 +155,7 @@ Usuário: postgres
 **4. Correções e adaptações realizadas**
 - Mudanças feitas manualmente: Nenhuma. As correções foram aplicadas via comandos de substituição (replace) após análise e aprovação.
 - Por que foram necessárias: Para elevar o código ao padrão de qualidade exigido pelo projeto acadêmico.
-- Evidência no repositório (commit ou arquivo): Mudanças em todas as camadas do pacote `bruno.pressi.model` e `bruno.pressi.service`.
+- Evidência no repositório (commit ou arquivo): Mudanças em todas as camadas do pacote `br.edu.geradorplanoestudos.model` e `br.edu.geradorplanoestudos.service`.
 - Como validou: Compilação via `mvn compile` e execução de testes de integração com sucesso.
 
 ---
@@ -363,11 +363,11 @@ Usuário: postgres
 
 ## 8. Histórico de revisões do documento
 
-| Versão | Data | Descrição                       |
-|--------|---|---------------------------------|
-| 0.1    | | Criação do documento (Sprint 0) |
-| 0.2    | | Criação do documento (Sprint 1) |
-| 0.3    | | Atualizado após Sprint 2        |
-| 0.4    | | Atualizado após Sprint 3        |
-| 0.5    | | Atualizado após Sprint 4        |
-| 1.0    | | Versão final                    |
+| Versão | Data  | Descrição                       |
+|--------|-------|---------------------------------|
+| 0.1    | 06/05 | Criação do documento (Sprint 0) |
+| 0.2    | 13/05 | Criação do documento (Sprint 1) |
+| 0.3    | 20/05 | Atualizado após Sprint 2        |
+| 0.4    |       | Atualizado após Sprint 3        |
+| 0.5    |       | Atualizado após Sprint 4        |
+| 1.0    |       | Versão final                    |
