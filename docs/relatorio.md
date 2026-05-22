@@ -59,7 +59,7 @@ Usuário: postgres
 
 | Ferramenta             | Versão / Plano | Como foi usada                                 |
 |------------------------|----------------|------------------------------------------------|
-| _(GitHub Copilot)_     | Education      | Agente de IA para o Spec-Kit                   |
+| _(Gemini CLI)_         | PRO            | Agente de IA para o Spec-Kit                   |
 | _(Gemini Code Assist)_ | PRO            | Para perguntas e dúvidas gerais sobre o projeto |
 
 ---
@@ -133,128 +133,30 @@ Usuário: postgres
 #### Sprint 2
 
 **1. Contexto da tarefa**
-- Objetivo da tarefa:
-- Arquivos / artefatos impactados:
+- Objetivo da tarefa: Revisão completa e refinamento da Phase 3 (Gerenciamento Acadêmico), garantindo conformidade com a Constituição e Especificação Técnica.
+- Arquivos / artefatos impactados: `Disciplina.java`, `Topico.java`, `DisciplinaRepository.java`, `TopicoRepository.java`, `DisciplinaService.java`, `TopicoService.java`, `DisciplinaBean.java`, `lista.xhtml` e `DisciplinaServiceTest.java`.
 
 **2. Evidência de prompt**
-- Ferramenta:
-- Data:
+- Ferramenta: Gemini CLI Agent
+- Data: 21/05/2026
 - Prompt utilizado:
   ```
-  (cole aqui o prompt principal)
+  Eu gostaria que fosse feita uma revisão da implementação "T012 [P] [US1] Criar entidade Disciplina..."; "...T014 [US1] Implementar DisciplinaRepository e DisciplinaService"; "...T016 [US1] Criar backing bean DisciplinaBean"; "...T011 [P] [US1] Criar teste de integração..."
   ```
 - Trecho da resposta aproveitado:
-  ```
-  (cole o trecho de código ou texto gerado que foi usado)
-  ```
+  Foram aproveitados trechos para a padronização das entidades JPA (inclusão de equals/hashCode e construtores padrão), lógica de persistência idiomática nos repositórios (uso de em.find), adição de campos de suporte a segurança (usuarioId) e a implementação de limpeza de cache L1 (em.clear) para garantir a integridade dos testes de integração.
 
 **3. Análise crítica da resposta**
-- O que a IA acertou tecnicamente:
-- O que estava incorreto ou incompleto:
-- Riscos identificados:
-- Decisão final e justificativa:
+- O que a IA acertou tecnicamente: Identificou violações da Constituição (falta de `equals/hashCode` e construtores JPA), detectou a ausência do campo de segurança `usuario_id` exigido no modelo de dados, e diagnosticou corretamente uma falha intermitente nos testes de integração causada pelo cache de primeiro nível do Hibernate, sugerindo o uso de `em.clear()`.
+- O que estava incorreto ou incompleto: As implementações iniciais das entidades não contemplavam todos os campos do modelo de dados (como o `usuarioId`), exigindo revisões iterativas.
+- Riscos identificados: A decisão de manter o `usuarioId` como `Long` com um TODO (em vez de um relacionamento `@ManyToOne`) é um débito técnico necessário enquanto a entidade `Usuario` não existe, mas deve ser monitorado.
+- Decisão final e justificativa: Aceitar todas as refatorações propostas, pois garantiram a integridade dos dados e a confiabilidade dos testes automáticos.
 
 **4. Correções e adaptações realizadas**
-- Mudanças feitas manualmente:
-- Por que foram necessárias:
-- Evidência no repositório (commit ou arquivo):
-- Como validou:
-
----
-
-#### Sprint 3
-
-**1. Contexto da tarefa**
-- Objetivo da tarefa:
-- Arquivos / artefatos impactados:
-
-**2. Evidência de prompt**
-- Ferramenta:
-- Data:
-- Prompt utilizado:
-  ```
-  (cole aqui o prompt principal)
-  ```
-- Trecho da resposta aproveitado:
-  ```
-  (cole o trecho de código ou texto gerado que foi usado)
-  ```
-
-**3. Análise crítica da resposta**
-- O que a IA acertou tecnicamente:
-- O que estava incorreto ou incompleto:
-- Riscos identificados:
-- Decisão final e justificativa:
-
-**4. Correções e adaptações realizadas**
-- Mudanças feitas manualmente:
-- Por que foram necessárias:
-- Evidência no repositório (commit ou arquivo):
-- Como validou:
-
----
-
-#### Sprint 4
-
-**1. Contexto da tarefa**
-- Objetivo da tarefa:
-- Arquivos / artefatos impactados:
-
-**2. Evidência de prompt**
-- Ferramenta:
-- Data:
-- Prompt utilizado:
-  ```
-  (cole aqui o prompt principal)
-  ```
-- Trecho da resposta aproveitado:
-  ```
-  (cole o trecho de código ou texto gerado que foi usado)
-  ```
-
-**3. Análise crítica da resposta**
-- O que a IA acertou tecnicamente:
-- O que estava incorreto ou incompleto:
-- Riscos identificados:
-- Decisão final e justificativa:
-
-**4. Correções e adaptações realizadas**
-- Mudanças feitas manualmente:
-- Por que foram necessárias:
-- Evidência no repositório (commit ou arquivo):
-- Como validou:
-
----
-
-#### Sprint 5
-
-**1. Contexto da tarefa**
-- Objetivo da tarefa:
-- Arquivos / artefatos impactados:
-
-**2. Evidência de prompt**
-- Ferramenta:
-- Data:
-- Prompt utilizado:
-  ```
-  (cole aqui o prompt principal)
-  ```
-- Trecho da resposta aproveitado:
-  ```
-  (cole o trecho de código ou texto gerado que foi usado)
-  ```
-
-**3. Análise crítica da resposta**
-- O que a IA acertou tecnicamente:
-- O que estava incorreto ou incompleto:
-- Riscos identificados:
-- Decisão final e justificativa:
-
-**4. Correções e adaptações realizadas**
-- Mudanças feitas manualmente:
-- Por que foram necessárias:
-- Evidência no repositório (commit ou arquivo):
-- Como validou:
+- Mudanças feitas manualmente: Nenhuma. As correções foram aplicadas via comandos de substituição (replace) após análise e aprovação.
+- Por que foram necessárias: Para elevar o código ao padrão de qualidade exigido pelo projeto acadêmico.
+- Evidência no repositório (commit ou arquivo): Mudanças em todas as camadas do pacote `bruno.pressi.model` e `bruno.pressi.service`.
+- Como validou: Compilação via `mvn compile` e execução de testes de integração com sucesso.
 
 ---
 
@@ -266,153 +168,97 @@ Usuário: postgres
 
 ## 3. Diário de desenvolvimento por sprint
 
-> Para cada sprint, registre o que foi feito, as decisões tomadas e os problemas enfrentados. Seja específico — evite entradas genéricas como "trabalhei no sistema".
-
 ---
 
-### Sprint 1
+### Sprint 0
 
-**Período:** de ___ a ___  
-**Objetivo da sprint:**
+**Período:** de 06/05/2026 a 13/05/2026  
+**Objetivo da sprint:** Escolher o tema, entender o domínio, escrever o Documento de Visão.
 
 #### 3.1.1 O que foi desenvolvido
 
-> Liste as tarefas concluídas com uma breve descrição do que cada uma envolveu.
-
-- 
-- 
+- Elaboração do Documento de Visão e entendimento do domínio do projeto escolhido. 
+- Análise do documento projetos-sugeridos.md e escolha do tema "Gerador de Planos de Estudo".
+- Elaboração da primeira versão do docs/visao.md, definindo o problema, escopo, stakeholders, perfis de usuário e restrições. 
+- Utilização do assistente de IA para refinar as seções do Documento de Visão, especialmente na criação de personas detalhadas e na definição de um escopo negativo claro.
 
 #### 3.1.2 Decisões técnicas tomadas
 
-> Para cada decisão relevante, registre o que foi decidido e **por quê**. Se a decisão desviou do padrão de aula, justifique com argumento técnico.
-
-| Decisão | Alternativas consideradas | Justificativa | Risco ou consequência |
-|---|---|---|---|
-| | | | |
+| Decisão                                                                    | Alternativas consideradas                                                            | Justificativa | Risco ou consequência |
+|----------------------------------------------------------------------------|--------------------------------------------------------------------------------------|---|-----------------------|
+| Escolha do projeto "Gerador de Planos de Estudo"                           | Outros 7 projetos sugeridos, como "Central de Suporte" ou "Plataforma de Flashcards" | Interesse no domínio de educação, complexidade de lógica de negócio (algoritmo de agendamento) além do CRUD e escopo viável para 5 sprints. | A lógica de agendamento e recálculo dinâmico é o núcleo do projeto e apresenta o maior risco técnico, exigindo um bom design na camada de serviço.                      |
+| Definir o sistema como multi-usuário desde o início, incluindo segurança. |  Começar como um sistema de usuário único e adicionar segurança depois. |Modelar o relacionamento das entidades com o Usuario desde o início evita refatorações complexas no futuro e alinha o projeto com práticas de mercado. |Aumenta a complexidade inicial, pois exige a criação de entidades de segurança (Usuario) e a configuração do quarkus-elytron-security-jpa antes mesmo da lógica principal. |
 
 #### 3.1.3 Dificuldades encontradas
 
-> Descreva os problemas técnicos enfrentados. Para cada um, registre também a solução adotada.
-
-| Problema | Como foi resolvido |
-|---|---|
-| | |
+| Problema | Como foi resolvido                                 |
+|----------|----------------------------------------------------|
+| Dificuldade em criar perfis de usuário (personas) que fossem distintos e representassem necessidades diferentes.| Sugestões da IA e pesquisa de projetos semelhantes |
 
 #### 3.1.4 O que ficou para a próxima sprint
 
-- 
-- 
+- Preencher o PRD com base na visão definida.
+- Configurar o projeto Quarkus com as dependências necessárias para iniciar a implementação.
+
+### Sprint 1
+
+**Período:** de 13/05/2026 a 20/05/2026  
+**Objetivo da sprint:** Detalhar os requisitos no PRD, definir a arquitetura e inicializar o projeto Quarkus.
+
+#### 3.1.1 O que foi desenvolvido
+
+- Elaboração completa do `docs/prd.md`, incluindo a definição detalhada das personas, requisitos funcionais (RFs), requisitos não funcionais (RNFs) e o modelo de dados inicial.
+- Criação do projeto Maven/Quarkus (`geradorplanoestudos`) com a estrutura de pacotes e configuração do `pom.xml`, incluindo as dependências para JSF (MyFaces), PrimeFaces, JPA e Segurança.
+- Definição do Diagrama de Entidade-Relacionamento.
+
+#### 3.1.2 Decisões técnicas tomadas
+
+| Decisão | Alternativas consideradas | Justificativa | Risco ou consequência |
+|---|---|---|---|
+| Modelar a relação entre `PlanoEstudo` e `Disciplina` como Muitos-para-Muitos (N-N). | Relação 1-N (um plano por disciplina). | Permite que um único plano (ex: "Semestre 2024.1") englobe múltiplas disciplinas, que é o caso de uso principal. A alternativa 1-N limitaria o sistema e forçaria o usuário a gerenciar múltiplos planos independentes, perdendo a inteligência de agendamento unificado. | A implementação da tabela associativa é um pouco mais complexa, mas o benefício na flexibilidade do sistema é muito maior. |
+| Unificar `SessaoEstudo` e `SessaoRevisao` em uma única entidade `SessaoEstudo` com um campo booleano `isRevisao`. | Manter duas entidades separadas com a mesma estrutura. | Evita redundância de dados, simplifica as consultas (um `SELECT` em vez de dois) e torna a camada de serviço mais limpa e fácil de manter, alinhado com as boas práticas de modelagem. | Nenhum risco significativo. É uma prática de modelagem de dados padrão e recomendada. |
+#### 3.1.3 Dificuldades encontradas
+
+| Problema | Como foi resolvido |
+|---|---|
+| Erros de `BUILD FAILURE` ao tentar adicionar extensões do Quarkus (`mvn quarkus:add-extension`). | A análise do `pom.xml` revelou que as versões do Quarkus, plugins e dependências estavam incorretas (erros de digitação/versões inexistentes). A solução foi corrigir todas as versões para um conjunto estável e compatível, o que resolveu os erros de build. |
+| Dificuldade em modelar a disponibilidade de horários do usuário. | Após análise, foi criada a entidade `Disponibilidade` para armazenar as horas disponíveis por dia da semana, separando essa configuração do `PlanoEstudo` para maior flexibilidade e reutilização. |
+
+#### 3.1.4 O que ficou para a próxima sprint
+
+- Desenvolvimento dos requisitos funcionais relacionados ao Gerenciamento Acadêmico (US1 e US2), incluindo a implementação das entidades, repositórios, serviços e testes de integração para as disciplinas.
 
 ---
 
 ### Sprint 2
 
-**Período:** de ___ a ___  
-**Objetivo da sprint:**
+**Período:** de 20/05/2026 a 27/05/2026  
+**Objetivo da sprint:** Implementação do Gerenciamento Acadêmico (US1 e US2).
 
 #### 3.2.1 O que foi desenvolvido
 
-- 
-- 
+- Implementação das entidades `Disciplina`, `Topico`.
+- Desenvolvimento dos Repositórios e Serviços com MapStruct para conversão de DTOs.
+- Criação do `DisciplinaBean` e página `lista.xhtml` para gestão de conteúdos.
+- Implementação e correção de testes de integração para o fluxo de disciplinas.
 
 #### 3.2.2 Decisões técnicas tomadas
 
 | Decisão | Alternativas consideradas | Justificativa | Risco ou consequência |
 |---|---|---|---|
-| | | | |
+| Inclusão de `usuarioId` (Long) nas entidades | Aguardar a Phase 2 | Necessário para garantir que a estrutura de dados já suporte o RBAC futuro | Refatoração para `@ManyToOne` será necessária depois |
+| Uso de `em.clear()` nos testes | `em.flush()` apenas | O flush sincroniza com o banco, mas o clear garante que o `buscarPorId` ignore o cache L1 | Testes um pouco mais lentos, mas muito mais confiáveis |
 
 #### 3.2.3 Dificuldades encontradas
 
 | Problema | Como foi resolvido |
 |---|---|
-| | |
+| Teste de integração retornando objeto deletado | Identificado cache do EntityManager (L1); resolvido chamando `em.clear()` após exclusões nos testes |
+| Construtores JPA ausentes em entidades com construtores customizados | Adicionados construtores `protected` sem argumentos para satisfazer o Hibernate |
 
 #### 3.2.4 O que ficou para a próxima sprint
 
-- 
-- 
-
----
-
-### Sprint 3
-
-**Período:** de ___ a ___  
-**Objetivo da sprint:**
-
-#### 3.3.1 O que foi desenvolvido
-
-- 
-- 
-
-#### 3.3.2 Decisões técnicas tomadas
-
-| Decisão | Alternativas consideradas | Justificativa | Risco ou consequência |
-|---|---|---|---|
-| | | | |
-
-#### 3.3.3 Dificuldades encontradas
-
-| Problema | Como foi resolvido |
-|---|---|
-| | |
-
-#### 3.3.4 O que ficou para a próxima sprint
-
-- 
-- 
-
----
-
-### Sprint 4
-
-**Período:** de ___ a ___  
-**Objetivo da sprint:**
-
-#### 3.4.1 O que foi desenvolvido
-
-- 
-- 
-
-#### 3.4.2 Decisões técnicas tomadas
-
-| Decisão | Alternativas consideradas | Justificativa | Risco ou consequência |
-|---|---|---|---|
-| | | | |
-
-#### 3.4.3 Dificuldades encontradas
-
-| Problema | Como foi resolvido |
-|---|---|
-| | |
-
-#### 3.4.4 O que ficou para a próxima sprint
-
-- 
-- 
-
----
-
-### Sprint 5
-
-**Período:** de ___ a ___  
-**Objetivo da sprint:**
-
-#### 3.5.1 O que foi desenvolvido
-
-- 
-- 
-
-#### 3.5.2 Decisões técnicas tomadas
-
-| Decisão | Alternativas consideradas | Justificativa | Risco ou consequência |
-|---|---|---|---|
-| | | | |
-
-#### 3.5.3 Dificuldades encontradas
-
-| Problema | Como foi resolvido |
-|---|---|
-| | |
+- Configuração e geração automática do plano de estudos (US3).
 
 ## 4. Arquitetura — decisões e evolução
 
@@ -517,10 +363,11 @@ Usuário: postgres
 
 ## 8. Histórico de revisões do documento
 
-| Versão | Data | Descrição |
-|---|---|---|
-| 0.1 | | Criação do documento (Sprint 1) |
-| 0.2 | | Atualizado após Sprint 2 |
-| 0.3 | | Atualizado após Sprint 3 |
-| 0.4 | | Atualizado após Sprint 4 |
-| 1.0 | | Versão final |
+| Versão | Data | Descrição                       |
+|--------|---|---------------------------------|
+| 0.1    | | Criação do documento (Sprint 0) |
+| 0.2    | | Criação do documento (Sprint 1) |
+| 0.3    | | Atualizado após Sprint 2        |
+| 0.4    | | Atualizado após Sprint 3        |
+| 0.5    | | Atualizado após Sprint 4        |
+| 1.0    | | Versão final                    |
