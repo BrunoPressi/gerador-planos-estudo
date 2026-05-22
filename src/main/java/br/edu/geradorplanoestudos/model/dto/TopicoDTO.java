@@ -1,4 +1,4 @@
-package bruno.pressi.model.dto;
+package br.edu.geradorplanoestudos.model.dto;
 
 public record TopicoDTO(
     Long id,

@@ -1,11 +1,11 @@
-package bruno.pressi.service;
+package br.edu.geradorplanoestudos.service;
 
-import bruno.pressi.model.dto.TopicoDTO;
-import bruno.pressi.model.entity.Topico;
-import bruno.pressi.model.mapper.TopicoMapper;
-import bruno.pressi.repository.TopicoRepository;
-import bruno.pressi.repository.DisciplinaRepository;
-import bruno.pressi.model.entity.Disciplina;
+import br.edu.geradorplanoestudos.model.dto.TopicoDTO;
+import br.edu.geradorplanoestudos.model.entity.Topico;
+import br.edu.geradorplanoestudos.model.mapper.TopicoMapper;
+import br.edu.geradorplanoestudos.repository.TopicoRepository;
+import br.edu.geradorplanoestudos.repository.DisciplinaRepository;
+import br.edu.geradorplanoestudos.model.entity.Disciplina;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;

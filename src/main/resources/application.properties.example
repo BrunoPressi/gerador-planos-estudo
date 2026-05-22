@@ -2,8 +2,9 @@
 quarkus.datasource.db-kind=
 quarkus.datasource.username=
 quarkus.datasource.password=
-quarkus.datasource.jdbc.url=jdbc:postgresql://localhost:5432/nome_do_banco
+quarkus.datasource.jdbc.url=jdbc:postgresql://localhost:host/nome_banco
 quarkus.hibernate-orm.database.generation=update
+quarkus.hibernate-orm.persistence-xml.ignore = true
 quarkus.hibernate-orm.log.sql=true
 
 # Test Profile Configuration (H2)

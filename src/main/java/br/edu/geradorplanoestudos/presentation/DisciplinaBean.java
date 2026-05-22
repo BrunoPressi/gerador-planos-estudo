@@ -1,9 +1,9 @@
-package bruno.pressi.presentation;
+package br.edu.geradorplanoestudos.presentation;
 
-import bruno.pressi.model.dto.DisciplinaDTO;
-import bruno.pressi.model.dto.TopicoDTO;
-import bruno.pressi.service.DisciplinaService;
-import bruno.pressi.service.TopicoService;
+import br.edu.geradorplanoestudos.model.dto.DisciplinaDTO;
+import br.edu.geradorplanoestudos.model.dto.TopicoDTO;
+import br.edu.geradorplanoestudos.service.DisciplinaService;
+import br.edu.geradorplanoestudos.service.TopicoService;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;

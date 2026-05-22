@@ -1,4 +1,4 @@
-package bruno.pressi.model.dto;
+package br.edu.geradorplanoestudos.model.dto;
 
 import java.time.LocalDate;
 import java.util.List;

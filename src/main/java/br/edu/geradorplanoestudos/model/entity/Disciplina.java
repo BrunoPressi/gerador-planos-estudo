@@ -1,4 +1,4 @@
-package bruno.pressi.model.entity;
+package br.edu.geradorplanoestudos.model.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;

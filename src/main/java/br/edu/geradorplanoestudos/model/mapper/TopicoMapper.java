@@ -1,7 +1,7 @@
-package bruno.pressi.model.mapper;
+package br.edu.geradorplanoestudos.model.mapper;
 
-import bruno.pressi.model.dto.TopicoDTO;
-import bruno.pressi.model.entity.Topico;
+import br.edu.geradorplanoestudos.model.dto.TopicoDTO;
+import br.edu.geradorplanoestudos.model.entity.Topico;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

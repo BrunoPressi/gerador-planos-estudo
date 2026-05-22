@@ -1,6 +1,6 @@
-package bruno.pressi.repository;
+package br.edu.geradorplanoestudos.repository;
 
-import bruno.pressi.model.entity.Disciplina;
+import br.edu.geradorplanoestudos.model.entity.Disciplina;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;

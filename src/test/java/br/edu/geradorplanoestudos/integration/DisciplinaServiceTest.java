@@ -1,9 +1,9 @@
-package bruno.pressi.integration;
+package br.edu.geradorplanoestudos.integration;
 
-import bruno.pressi.model.dto.DisciplinaDTO;
-import bruno.pressi.model.dto.TopicoDTO;
-import bruno.pressi.service.DisciplinaService;
-import bruno.pressi.service.TopicoService;
+import br.edu.geradorplanoestudos.model.dto.DisciplinaDTO;
+import br.edu.geradorplanoestudos.model.dto.TopicoDTO;
+import br.edu.geradorplanoestudos.service.DisciplinaService;
+import br.edu.geradorplanoestudos.service.TopicoService;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.Assertions;
