@@ -10,7 +10,7 @@
 | **Aluno** | Bruno Pressi                |
 | **Versão do documento** | 1.2                         |
 | **Data de criação** | 14/05/2026                  |
-| **Última atualização** | 20/05/2026                  |
+| **Última atualização** | 22/05/2026                  |
 | **Documento de Visão (ref.)** | `docs/visao.md`             |
 
 ---
@@ -191,7 +191,7 @@ erDiagram
 | Topico      | Representar um tópico de estudo para uma disciplina                                   | nome e descrição                                                 |
 | PlanoEstudo | Representar uma "campanha" de estudos que agrupa uma ou mais disciplinas.             | nome, data_inicio, porcentagem_conclusao, dias_horas_disponiveis |
 | SessaoEstudo | Representar uma sessão de estudo agendada para um tópico dentro de um plano de estudo | data_inicio, data_fim, is_concluido, is_atrasada e is_revisao    |
-
+ | Disponibilidade | Representar a disponibilidade de um usuário para estudos em cada dia da semana. | dia_semana e horas_disponiveis |
 ---
 
 ## 7. Arquitetura da solução
@@ -213,21 +213,29 @@ flowchart TD
 ```
 src/main/
 ├── java/
-│     ├── model/
-│         └── entity/    # Entidades JPA
-│         └── dto/       # Data Transfer Objects
-│         └── mapper/    # MapStruct
-│     ├── exception/     # Classes de exceção personalizadas
-│     ├── security/      # Configurações de segurança
-│     ├── repository/    # Repositórios (acesso a dados)
-│     ├── service/       # Regras de negócio (CDI)
-│     ├── controller/    # Managed Beans (JSF)
+│   └── br/edu/<geradorplanoestudos>/
+│       ├── model/
+│           └── entity/    # Entidades JPA (@Entity)
+│           └── dto/       # Data Transfer Objects
+│           └── mapper/    # MapStruct
+│       ├── repository/    # Repositórios (acesso a dados)
+│       ├── service/       # Regras de negócio (CDI)
+│       ├── presentation/  # Managed Beans (JSF)
+│       ├── util/          # Métodos utilitários
+│       ├── security/      # Configuração de segurança (Elytron/RBAC)
 ├── resources/
 │   └── META-INF/
 │       └── persistence.xml
+│   └── application.properties.example # Exemplo de configuração para o banco de dados, primefaces e segurança
 └── webapp/
     ├── WEB-INF/
-    └── pages/             # Arquivos XHTML
+    └── pages/   # Arquivos XHTML
+    
+src/test/
+├── java/
+│   └── br/edu/<geradorplanoestudos>/
+│       ├── integration/     # Testes de fluxo completo
+│       └── validation/      # Testes de regras de negócio
 ```
 
 ### 7.3 Tecnologias e versões
@@ -281,5 +289,6 @@ src/main/
 | 1.1    | 20/05/2026 | Atualização da estrutura de pacotes    |
 | 1.2    | 20/05/2026 | Atualização do planejamento de sprints |
 | 1.3    | 21/05/2026 | Atualização do diagrama ER             |
+| 1.4    | 22/05/2026 | Atualização da estrutura de pacotes    |
 
 
