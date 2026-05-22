@@ -28,6 +28,7 @@ public class TopicoRepository {
 
     public void delete(Topico topico) {
         em.remove(em.contains(topico) ? topico : em.merge(topico));
+        em.flush();
     }
 
     public Topico update(Topico topico) {

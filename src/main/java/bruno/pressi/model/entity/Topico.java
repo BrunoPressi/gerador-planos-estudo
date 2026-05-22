@@ -25,6 +25,13 @@ public class Topico {
     @Column(name = "ordem")
     private Integer ordem;
 
+    protected Topico() {}
+
+    public Topico(String nome, Disciplina disciplina) {
+        this.nome = nome;
+        this.disciplina = disciplina;
+    }
+
     // Getters and Setters
     public Long getId() {
         return id;
@@ -64,5 +71,18 @@ public class Topico {
 
     public void setOrdem(Integer ordem) {
         this.ordem = ordem;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Topico topico = (Topico) o;
+        return java.util.Objects.equals(id, topico.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(id);
     }
 }

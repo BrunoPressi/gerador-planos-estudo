@@ -59,7 +59,12 @@ public class DisciplinaBean implements Serializable {
         this.professor = null;
         this.creditos = null;
         this.curso = null;
+        this.selecionada = null;
         this.topicosSelecionados = new ArrayList<>();
+        this.topicoId = null;
+        this.nomeTopico = null;
+        this.descricaoTopico = null;
+        this.ordemTopico = null;
     }
 
     public void editar(DisciplinaDTO dto) {
@@ -90,7 +95,7 @@ public class DisciplinaBean implements Serializable {
 
     public void salvar() {
         try {
-            DisciplinaDTO dto = new DisciplinaDTO(id, nome, dataProva, professor, creditos, curso, null);
+            DisciplinaDTO dto = new DisciplinaDTO(id, nome, dataProva, professor, creditos, curso, null, null);
             disciplinaService.salvar(dto);
             listar();
             FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Disciplina salva com sucesso"));
@@ -167,4 +172,8 @@ public class DisciplinaBean implements Serializable {
     public String getDescricaoTopico() { return descricaoTopico; }
     public void setDescricaoTopico(String descricaoTopico) { this.descricaoTopico = descricaoTopico; }
     public List<TopicoDTO> getTopicosSelecionados() { return topicosSelecionados; }
+    public Long getTopicoId() { return topicoId; }
+    public void setTopicoId(Long topicoId) { this.topicoId = topicoId; }
+    public Integer getOrdemTopico() { return ordemTopico; }
+    public void setOrdemTopico(Integer ordemTopico) { this.ordemTopico = ordemTopico; }
 }

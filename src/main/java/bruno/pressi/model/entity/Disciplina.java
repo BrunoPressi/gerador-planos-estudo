@@ -39,6 +39,17 @@ public class Disciplina {
     @Column(name = "data_atualizacao")
     private LocalDateTime dataAtualizacao;
 
+    // TODO: Adicionar relacionamento com Usuario quando a entidade Usuario for implementada (T006)
+    @Column(name = "usuario_id")
+    private Long usuarioId;
+
+    protected Disciplina() {}
+
+    public Disciplina(String nome, LocalDate dataProva) {
+        this.nome = nome;
+        this.dataProva = dataProva;
+    }
+
     @PrePersist
     protected void onCreate() {
         dataCriacao = LocalDateTime.now();
@@ -122,6 +133,14 @@ public class Disciplina {
         this.dataAtualizacao = dataAtualizacao;
     }
 
+    public Long getUsuarioId() {
+        return usuarioId;
+    }
+
+    public void setUsuarioId(Long usuarioId) {
+        this.usuarioId = usuarioId;
+    }
+
     public void addTopico(Topico topico) {
         topicos.add(topico);
         topico.setDisciplina(this);
@@ -130,5 +149,18 @@ public class Disciplina {
     public void removeTopico(Topico topico) {
         topicos.remove(topico);
         topico.setDisciplina(null);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Disciplina that = (Disciplina) o;
+        return java.util.Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(id);
     }
 }

@@ -17,10 +17,7 @@ public class DisciplinaRepository {
     }
 
     public Disciplina findById(Long id) {
-        List<Disciplina> list = em.createQuery("SELECT d FROM Disciplina d WHERE d.id = :id", Disciplina.class)
-                .setParameter("id", id)
-                .getResultList();
-        return list.isEmpty() ? null : list.get(0);
+        return em.find(Disciplina.class, id);
     }
 
     public List<Disciplina> listAll() {

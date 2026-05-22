@@ -10,5 +10,6 @@ public record DisciplinaDTO(
     String professor,
     Integer creditos,
     String curso,
+    Long usuarioId,
     List<TopicoDTO> topicos
 ) {}
