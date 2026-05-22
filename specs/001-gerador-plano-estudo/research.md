@@ -33,7 +33,7 @@ Para o MVP, utilizaremos um algoritmo determinístico ganancioso:
 ### Configuração
 - **Namespace**: `xmlns:h="jakarta.faces.html"`, `xmlns:p="http://primefaces.org/ui"`.
 - **Escopos**: Utilizar `@jakarta.faces.view.ViewScoped` para beans que mantêm estado na página (formulários de CRUD) e `@RequestScoped` para ações simples.
-- **Recursos Estáticos**: Localizados em `src/main/resources/META-INF/resources/`.
+- **Recursos Estáticos**: Localizados em `src/resources/META-INF/resources/`.
 - **Tema**: Utilizar o tema padrão `saga` ou `lara-light-blue` via `application.properties`.
 
 ### Padrão de Componentes PrimeFaces

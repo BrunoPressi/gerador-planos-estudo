@@ -17,7 +17,7 @@
 
 **Purpose**: Inicialização do projeto e estrutura básica Quarkus/Maven.
 
-- [x] T001 Criar estrutura de pacotes base `bruno.pressi.[presentation,service,repository,entity,security,util]`
+- [x] T001 Criar estrutura de pacotes base `br.edu.geradorplanoestudos.[presentation,service,repository,entity,security,util]`
 - [x] T002 Configurar pom.xml com dependências de MyFaces, PrimeFaces, Hibernate e Security JPA (verificado em pom.xml atual)
 - [x] T003 [P] Configurar `application.properties` com dados de conexão PostgreSQL e tema PrimeFaces em `src/main/resources/application.properties`
 - [x] T004 Criar `beans.xml` vazio para habilitar CDI em `src/main/resources/META-INF/beans.xml`
@@ -29,11 +29,11 @@
 
 **Purpose**: Infraestrutura de segurança (RBAC) e persistência base.
 
-- [ ] T006 Criar entidade `Usuario` para RBAC em `src/main/java/bruno/pressi/entity/Usuario.java`
+- [ ] T006 Criar entidade `Usuario` para RBAC em `src/main/java/br/edu/geradorplanoestudos/model/entity/Usuario.java`
 - [ ] T007 Configurar Quarkus Security JPA (Elytron) para autenticação baseada em banco de dados
 - [ ] T008 [P] Implementar `UsuarioRepository` e `UsuarioService` para carga inicial de usuários (Seed)
 - [ ] T009 [P] Criar tela de login `login.xhtml` e configurar filtros de segurança em `application.properties`
-- [ ] T010 Implementar utilitário de log para conformidade com a Constituição em `src/main/java/bruno/pressi/util/LoggerProducer.java`
+- [ ] T010 Implementar utilitário de log para conformidade com a Constituição em `src/main/java/br/edu/geradorplanoestudos/util/LoggerProducer.java`
 
 ---
 
@@ -45,15 +45,15 @@
 
 ### Tests for User Story 1
 
-- [x] T011 [P] [US1] Criar teste de integração para fluxo de criação de Disciplina em `src/test/java/bruno/pressi/integration/DisciplinaServiceTest.java`
+- [x] T011 [P] [US1] Criar teste de integração para fluxo de criação de Disciplina em `src/test/java/br/edu/geradorplanoestudos/integration/DisciplinaServiceTest.java`
 
 ### Implementation for User Story 1
 
-- [X] T012 [P] [US1] Criar entidade `Disciplina` em `src/main/java/bruno/pressi/entity/Disciplina.java`
-- [X] T013 [P] [US1] Criar entidade `Topico` em `src/main/java/bruno/pressi/entity/Topico.java` (FK para Disciplina)
+- [X] T012 [P] [US1] Criar entidade `Disciplina` em `src/main/java/br/edu/geradorplanoestudos/model/entity/Disciplina.java`
+- [X] T013 [P] [US1] Criar entidade `Topico` em `src/main/java/br/edu/geradorplanoestudos/model/entity/Topico.java` (FK para Disciplina)
 - [x] T014 [US1] Implementar `DisciplinaRepository` e `DisciplinaService` com filtragem por usuário logado (Filtragem pendente da Phase 2)
 - [x] T015 [US1] Implementar `TopicoRepository` e `TopicoService`
-- [x] T016 [US1] Criar backing bean `DisciplinaBean` em `src/main/java/bruno/pressi/presentation/DisciplinaBean.java`
+- [x] T016 [US1] Criar backing bean `DisciplinaBean` em `src/main/java/br/edu/geradorplanoestudos/presentation/DisciplinaBean.java`
 - [x] T017 [US1] Criar página de listagem e formulário `disciplinas/lista.xhtml` usando PrimeFaces `p:dataTable` e `p:dialog`
 
 ---
@@ -66,11 +66,11 @@
 
 ### Tests for User Story 2
 
-- [ ] T018 [P] [US2] Criar teste de validação para regra de "uma entrada por dia da semana" em `src/test/java/bruno/pressi/validation/DisponibilidadeTest.java`
+- [ ] T018 [P] [US2] Criar teste de validação para regra de "uma entrada por dia da semana" em `src/test/java/br/edu/geradorplanoestudos/validation/DisponibilidadeTest.java`
 
 ### Implementation for User Story 2
 
-- [ ] T019 [P] [US2] Criar entidade `Disponibilidade` com Enum `DayOfWeek` em `src/main/java/bruno/pressi/entity/Disponibilidade.java`
+- [ ] T019 [P] [US2] Criar entidade `Disponibilidade` com Enum `DayOfWeek` em `src/main/java/br/edu/geradorplanoestudos/model/entity/Disponibilidade.java`
 - [ ] T020 [US2] Implementar `DisponibilidadeService` para salvar o perfil semanal do usuário
 - [ ] T021 [US2] Criar página `configuracao/disponibilidade.xhtml` com grid de edição PrimeFaces
 
@@ -84,7 +84,7 @@
 
 ### Tests for User Story 3
 
-- [ ] T022 [P] [US3] Criar teste de integração para o algoritmo de Spaced Repetition em `src/test/java/bruno/pressi/integration/GeradorPlanoServiceTest.java`
+- [ ] T022 [P] [US3] Criar teste de integração para o algoritmo de Spaced Repetition em `src/test/java/br/edu/geradorplanoestudos/integration/GeradorPlanoServiceTest.java`
 
 ### Implementation for User Story 3
 

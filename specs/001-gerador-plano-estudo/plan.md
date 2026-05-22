@@ -32,7 +32,7 @@ O sistema automatiza a geração de cronogramas de estudo personalizados utiliza
 
 | Rule | Status | Notes |
 |------|--------|-------|
-| Arquitetura em 4 Camadas | ✅ | Estrutura bruno.pressi.[presentation,service,repository,entity] |
+| Arquitetura em 4 Camadas | ✅ | Estrutura br.edu.geradorplanoestudos.[presentation,service,repository,entity] |
 | Segurança (RBAC) | ⚠️ | PRD sugere usuário único, mas Constituição exige RBAC. Será implementado com um usuário mockado inicial, mas seguindo a arquitetura de segurança. |
 | Testes de Integração | ✅ | Obrigatórios para a lógica de geração de plano e serviços |
 | Documentação Contínua | ✅ | Diário técnico em docs/relatorio.md e log de IA |
@@ -55,31 +55,37 @@ specs/001-gerador-plano-estudo/
 ### Source Code (repository root)
 
 ```text
-src/main/java/
-├── model/
-│    └── entity/    # Entidades JPA (@Entity)
-│    └── dto/       # Data Transfer Objects
-│    └── mapper/    # MapStruct
-├── presentation/  # Beans JSF (@Named, @ViewScoped)
-├── service/       # Lógica de Negócio (@ApplicationScoped)
-├── repository/    # Acesso a Dados (EntityManager)
-├── security/      # Configuração Elytron/RBAC
-└── util/          # Helpers e Conversores
+src/main/
+├── java/
+│   └── br/edu/<geradorplanoestudos>/
+│       ├── model/
+│           └── entity/    # Entidades JPA (@Entity)
+│           └── dto/       # Data Transfer Objects
+│           └── mapper/    # MapStruct
+│       ├── repository/    # Repositórios (acesso a dados)
+│       ├── service/       # Regras de negócio (CDI)
+│       ├── presentation/  # Managed Beans (JSF)
+│       ├── util/          # Métodos utilitários
+│       ├── security/      # Configuração de segurança (Elytron/RBAC)
+├── resources/
+│   └── META-INF/
+│       └── resources/
+│           └── css/        # Arquivos CSS
+│           └── pages/      # Arquivos XHTML
+│           └── templates/  # Templates JSF (ex: layout comum)
+│       └── persistence.xml
+│       └── web.xml 
+│       └── beans.xml
+│   └── application.properties.example # Exemplo de configuração para o banco de dados, primefaces e segurança
 
-src/main/resources/
-├── META-INF/
-│    └── persistence.xml
-├── webapp/
-│    └── WEB-INF/
-│    └── pages/     # Arquivos XHTML
-└── application.properties
-
-src/test/java/
-├── integration/         # Testes de fluxo completo
-└── validation/          # Testes de regras de negócio
+src/test/
+├── java/
+│   └── br/edu/<geradorplanoestudos>/
+│       ├── integration/     # Testes de fluxo completo
+│       └── validation/      # Testes de regras de negócio
 ```
 
-**Structure Decision**: Utilizada a arquitetura em camadas definida na Constituição, adaptada para o pacote base `bruno.pressi`.
+**Structure Decision**: Utilizada a arquitetura em camadas definida na Constituição, adaptada para o pacote base `br.edu.geradorplanoestudos`.
 
 ## Complexity Tracking
 
