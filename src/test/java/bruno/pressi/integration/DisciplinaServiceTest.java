@@ -20,10 +20,13 @@ public class DisciplinaServiceTest {
     @Inject
     TopicoService topicoService;
 
+    @Inject
+    jakarta.persistence.EntityManager em;
+
     @Test
     public void testCriarEDeletarDisciplinaComTopicos() {
         // 1. Criar Disciplina
-        DisciplinaDTO nova = new DisciplinaDTO(null, "Cálculo I", LocalDate.now().plusMonths(2), "Prof. Gauss", 4, "Engenharia", null);
+        DisciplinaDTO nova = new DisciplinaDTO(null, "Cálculo I", LocalDate.now().plusMonths(2), "Prof. Gauss", 4, "Engenharia", null, null);
         DisciplinaDTO salva = disciplinaService.salvar(nova);
 
         Assertions.assertNotNull(salva.id());
@@ -43,6 +46,9 @@ public class DisciplinaServiceTest {
 
         // 4. Excluir Disciplina (Deve excluir tópicos por cascade)
         disciplinaService.excluir(salva.id());
+        
+        // Limpar o cache do EntityManager para forçar busca no banco
+        em.clear();
 
         Assertions.assertNull(disciplinaService.buscarPorId(salva.id()));
         Assertions.assertTrue(topicoService.listarPorDisciplina(salva.id()).isEmpty());
@@ -50,7 +56,7 @@ public class DisciplinaServiceTest {
 
     @Test
     public void testListarDisciplinas() {
-        DisciplinaDTO d1 = new DisciplinaDTO(null, "Física I", LocalDate.now().plusMonths(1), null, null, null, null);
+        DisciplinaDTO d1 = new DisciplinaDTO(null, "Física I", LocalDate.now().plusMonths(1), null, null, null, null, null);
         disciplinaService.salvar(d1);
 
         List<DisciplinaDTO> lista = disciplinaService.listarTodas();
