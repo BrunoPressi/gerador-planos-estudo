@@ -225,12 +225,15 @@ src/main/
 │       ├── security/      # Configuração de segurança (Elytron/RBAC)
 ├── resources/
 │   └── META-INF/
+│       └── resources/
+│           └── css/        # Arquivos CSS
+│           └── pages/      # Arquivos XHTML
+│           └── templates/  # Templates JSF (ex: layout comum)
 │       └── persistence.xml
+│       └── web.xml 
+│       └── beans.xml
 │   └── application.properties.example # Exemplo de configuração para o banco de dados, primefaces e segurança
-└── webapp/
-    ├── WEB-INF/
-    └── pages/   # Arquivos XHTML
-    
+
 src/test/
 ├── java/
 │   └── br/edu/<geradorplanoestudos>/
