@@ -80,12 +80,14 @@
                     <p:outputPanel rendered="#{not empty disciplinaBean.nome or disciplinaBean.id eq null}">
                         <div class="field">
                             <p:outputLabel for="nome">Nome</p:outputLabel>
-                            <p:inputText id="nome" value="#{disciplinaBean.nome}" required="true" />
+                            <p:inputText id="nome" value="#{disciplinaBean.nome}" required="true" requiredMessage="O campo Nome é obrigatório." />
+                            <h:message for="nome" style="color: red;" />
                         </div>
                         <div class="field">
                             <p:outputLabel for="dataProva">Data da Prova</p:outputLabel>
                             <p:datePicker id="dataProva" value="#{disciplinaBean.dataProva}" showIcon="true" required="true"
-                                          widgetVar="dataProvaWidget" onchange="PF('dataProvaWidget').hide()" />
+                                          requiredMessage="O campo Data da Prova é obrigatório." widgetVar="dataProvaWidget" onchange="PF('dataProvaWidget').hide()" />
+                            <h:message for="dataProva" style="color: red;" />
                         </div>
                         <div class="field">
                             <p:outputLabel for="professor">Professor</p:outputLabel>
@@ -126,7 +128,8 @@
                 <p:outputPanel id="manage-topico-content" class="ui-fluid">
                     <div class="field">
                         <p:outputLabel for="nomeTopico">Nome do Tópico</p:outputLabel>
-                        <p:inputText id="nomeTopico" value="#{disciplinaBean.nomeTopico}" required="true" />
+                        <p:inputText id="nomeTopico" value="#{disciplinaBean.nomeTopico}" required="true" requiredMessage="O campo Nome do Tópico é obrigatório." />
+                        <h:message for="nomeTopico" style="color: red;" />
                     </div>
                     <div class="field">
                         <p:outputLabel for="descricaoTopico">Descrição</p:outputLabel>
