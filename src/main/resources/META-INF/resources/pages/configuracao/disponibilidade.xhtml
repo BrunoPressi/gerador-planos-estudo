@@ -1,0 +1,94 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/layout.xhtml">
+
+    <ui:param name="viewTitle" value="Configuração de Disponibilidade" />
+
+    <ui:define name="content">
+        <h:form id="form">
+            <div class="card">
+                <p:toolbar>
+                    <p:toolbarGroup>
+                        <p:commandButton value="Nova Disponibilidade" icon="pi pi-plus" actionListener="#{disponibilidadeBean.nova}"
+                                         update=":dialogs:manage-disponibilidade-content" oncomplete="PF('manageDisponibilidadeDialog').show()"
+                                         styleClass="ui-button-success" style="margin-right: .5rem">
+                            <p:resetInput target=":dialogs:manage-disponibilidade-content" />
+                        </p:commandButton>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="dt-disponibilidades" widgetVar="dtDisponibilidades" var="disp" value="#{disponibilidadeBean.disponibilidades}"
+                             reflow="true" styleClass="products-table" rowKey="#{disp.id}" paginator="true" rows="7" paginatorPosition="bottom"
+                             emptyMessage="Nenhuma disponibilidade configurada.">
+                    
+                    <p:column headerText="Dia da Semana" sortBy="#{disp.diaSemana}">
+                        <h:outputText value="#{disponibilidadeBean.traduzirDia(disp.diaSemana)}" style="text-transform: capitalize;" />
+                    </p:column>
+                    <p:column headerText="Horas Disponíveis" sortBy="#{disp.horasDisponiveis}">
+                        <h:outputText value="#{disp.horasDisponiveis} horas" />
+                    </p:column>
+                    <p:column exportable="false" width="150">
+                        <p:commandButton icon="pi pi-pencil" update=":dialogs:manage-disponibilidade-content"
+                                         oncomplete="PF('manageDisponibilidadeDialog').show()"
+                                         action="#{disponibilidadeBean.editar(disp)}"
+                                         styleClass="edit-button rounded-button ui-button-success" process="@this"
+                                         style="margin-right: .5rem">
+                            <f:setPropertyActionListener value="#{disp}" target="#{disponibilidadeBean.selecionada}" />
+                            <p:resetInput target=":dialogs:manage-disponibilidade-content" />
+                        </p:commandButton>
+                        <p:commandButton class="ui-button-warning rounded-button" icon="pi pi-trash"
+                                         process="@this" oncomplete="PF('deleteDisponibilidadeDialog').show()">
+                            <f:setPropertyActionListener value="#{disp}" target="#{disponibilidadeBean.selecionada}" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+            </div>
+        </h:form>
+
+        <h:form id="dialogs">
+            <p:dialog header="Detalhes da Disponibilidade" showEffect="fade" modal="true" widgetVar="manageDisponibilidadeDialog"
+                      responsive="true" width="450">
+                <p:outputPanel id="manage-disponibilidade-content" class="ui-fluid">
+                    <p:outputPanel rendered="#{not empty disponibilidadeBean.selecionada or disponibilidadeBean.id eq null}">
+                        <div class="field">
+                            <p:outputLabel for="diaSemana">Dia da Semana</p:outputLabel>
+                            <p:selectOneMenu id="diaSemana" value="#{disponibilidadeBean.diaSemana}" required="true" requiredMessage="Selecione um dia da semana.">
+                                <f:selectItem itemLabel="Selecione..." itemValue="" noSelectionOption="true"/>
+                                <f:selectItems value="#{disponibilidadeBean.diasSemana}" var="dia" 
+                                               itemLabel="#{disponibilidadeBean.traduzirDia(dia)}" itemValue="#{dia}"/>
+                            </p:selectOneMenu>
+                            <h:message for="diaSemana" style="color: red;" />
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="horasDisponiveis">Horas Disponíveis</p:outputLabel>
+                            <p:inputNumber id="horasDisponiveis" value="#{disponibilidadeBean.horasDisponiveis}" 
+                                           required="true" requiredMessage="Informe a quantidade de horas." 
+                                           minValue="0.5" maxValue="24.0" decimalPlaces="1" />
+                            <h:message for="horasDisponiveis" style="color: red;" />
+                        </div>
+                    </p:outputPanel>
+                </p:outputPanel>
+
+                <f:facet name="footer">
+                    <p:commandButton value="Salvar" icon="pi pi-check" actionListener="#{disponibilidadeBean.salvar}"
+                                     update="manage-disponibilidade-content :form:dt-disponibilidades :messages"
+                                     oncomplete="if (!args.validationFailed &amp;&amp; !args.validationError) PF('manageDisponibilidadeDialog').hide();"
+                                     process="manage-disponibilidade-content @this" />
+                    <p:commandButton value="Cancelar" icon="pi pi-times" onclick="PF('manageDisponibilidadeDialog').hide()"
+                                     class="ui-button-secondary" type="button" />
+                </f:facet>
+            </p:dialog>
+
+            <p:confirmDialog widgetVar="deleteDisponibilidadeDialog" showEffect="fade" width="300"
+                             message="Excluir esta disponibilidade?" header="Confirmação" severity="warn">
+                <p:commandButton value="Sim" icon="pi pi-check" actionListener="#{disponibilidadeBean.excluir(disponibilidadeBean.selecionada.id)}"
+                                 process="@this" update=":form:dt-disponibilidades :messages" oncomplete="PF('deleteDisponibilidadeDialog').hide()" />
+                <p:commandButton value="Não" type="button" styleClass="ui-button-secondary" icon="pi pi-times"
+                                 onclick="PF('deleteDisponibilidadeDialog').hide()" />
+            </p:confirmDialog>
+        </h:form>
+    </ui:define>
+</ui:composition>
