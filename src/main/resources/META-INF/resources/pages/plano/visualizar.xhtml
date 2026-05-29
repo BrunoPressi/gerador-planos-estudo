@@ -1,0 +1,27 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/templates/layout.xhtml">
+
+    <ui:define name="content">
+        <div class="card">
+            <h2>Cronograma de Estudos</h2>
+
+            <h:form id="formVisualizarPlano">
+                <p:messages id="messages" showDetail="true" closable="true">
+                    <p:autoUpdate/>
+                </p:messages>
+
+                <p:schedule id="schedule" value="#{visualizarPlanoBean.scheduleModel}" 
+                            widgetVar="myschedule" timeZone="America/Sao_Paulo" clientTimeZone="local"
+                            tooltip="true" displayEventTime="false"
+                            rightHeaderTemplate="dayGridMonth,dayGridWeek,dayGridDay">
+                </p:schedule>
+
+            </h:form>
+        </div>
+    </ui:define>
+
+</ui:composition>
