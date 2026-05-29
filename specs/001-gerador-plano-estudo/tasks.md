@@ -66,13 +66,13 @@
 
 ### Tests for User Story 2
 
-- [ ] T018 [P] [US2] Criar teste de validação para regra de "uma entrada por dia da semana" em `src/test/java/br/edu/geradorplanoestudos/validation/DisponibilidadeTest.java`
+- [x] T018 [P] [US2] Criar teste de validação para regra de "uma entrada por dia da semana" em `src/test/java/br/edu/geradorplanoestudos/validation/DisponibilidadeTest.java`
 
 ### Implementation for User Story 2
 
-- [ ] T019 [P] [US2] Criar entidade `Disponibilidade` com Enum `DayOfWeek` em `src/main/java/br/edu/geradorplanoestudos/model/entity/Disponibilidade.java`
-- [ ] T020 [US2] Implementar `DisponibilidadeService` para salvar o perfil semanal do usuário
-- [ ] T021 [US2] Criar página `configuracao/disponibilidade.xhtml` com grid de edição PrimeFaces
+- [x] T019 [P] [US2] Criar entidade `Disponibilidade` com Enum `DayOfWeek` em `src/main/java/br/edu/geradorplanoestudos/model/entity/Disponibilidade.java`
+- [x] T020 [US2] Implementar `DisponibilidadeService` para salvar o perfil semanal do usuário
+- [x] T021 [US2] Criar página `configuracao/disponibilidade.xhtml` com grid de edição PrimeFaces
 
 ---
 
@@ -84,13 +84,13 @@
 
 ### Tests for User Story 3
 
-- [ ] T022 [P] [US3] Criar teste de integração para o algoritmo de Spaced Repetition em `src/test/java/br/edu/geradorplanoestudos/integration/GeradorPlanoServiceTest.java`
+- [x] T022 [P] [US3] Criar teste de integração para o algoritmo de Spaced Repetition em `src/test/java/br/edu/geradorplanoestudos/integration/GeradorPlanoServiceTest.java`
 
 ### Implementation for User Story 3
 
-- [ ] T023 [P] [US3] Criar entidades `PlanoEstudo` e `SessaoEstudo`
-- [ ] T024 [US3] Implementar algoritmo de agendamento (Greedy Approach) em `GeradorPlanoService`
-- [ ] T025 [US3] Criar página de gatilho `plano/gerar.xhtml` com resumo das disciplinas e botão de ação
+- [x] T023 [P] [US3] Criar entidades `PlanoEstudo` e `SessaoEstudo`
+- [x] T024 [US3] Implementar algoritmo de agendamento (Greedy Approach) em `GeradorPlanoService`
+- [x] T025 [US3] Criar página de gatilho `plano/gerar.xhtml` com resumo das disciplinas e botão de ação
 
 ---
 
@@ -102,8 +102,8 @@
 
 ### Implementation for User Story 4
 
-- [ ] T026 [US4] Implementar consulta de sessões por data no `SessaoEstudoService`
-- [ ] T027 [US4] Criar página `plano/visualizar.xhtml` com componentes de navegação de data (PrimeFaces `p:schedule` ou custom)
+- [x] T026 [US4] Implementar consulta de sessões por data no `SessaoEstudoService`
+- [x] T027 [US4] Criar página `plano/visualizar.xhtml` com componentes de navegação de data (PrimeFaces `p:schedule` ou custom)
 
 ---
 
