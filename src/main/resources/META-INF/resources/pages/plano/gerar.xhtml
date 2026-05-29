@@ -1,0 +1,57 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/templates/layout.xhtml">
+
+    <ui:define name="content">
+        <div class="card">
+            <h2>Gerar Novo Plano de Estudos</h2>
+            
+            <h:form id="formGerarPlano">
+                <p:messages id="messages" showDetail="true" closable="true">
+                    <p:autoUpdate/>
+                </p:messages>
+                
+                <p:panel header="Configurações do Plano">
+                    <h:panelGrid columns="2" cellpadding="5">
+                        
+                        <p:outputLabel for="nomePlano" value="Nome do Plano:" />
+                        <p:inputText id="nomePlano" value="#{gerarPlanoBean.nomePlano}" required="true" requiredMessage="O nome do plano é obrigatório." />
+                        
+                        <p:outputLabel for="dataInicio" value="Data de Início:" />
+                        <p:datePicker id="dataInicio" value="#{gerarPlanoBean.dataInicio}" required="true" requiredMessage="A data de início é obrigatória." />
+                        
+                    </h:panelGrid>
+                </p:panel>
+                
+                <br/>
+                
+                <p:panel header="Disciplinas a Incluir">
+                    <p:dataTable id="dtDisciplinas" value="#{gerarPlanoBean.disciplinasDisponiveis}" var="disciplina"
+                                 rowKey="#{disciplina.id}" selection="#{gerarPlanoBean.disciplinasSelecionadas}"
+                                 emptyMessage="Nenhuma disciplina cadastrada.">
+                        
+                        <p:column selectionMode="multiple" style="width:16px;text-align:center"/>
+                        
+                        <p:column headerText="Nome">
+                            <h:outputText value="#{disciplina.nome}" />
+                        </p:column>
+                        
+                        <p:column headerText="Data da Prova">
+                            <h:outputText value="#{disciplina.dataProva}" />
+                        </p:column>
+                        
+                    </p:dataTable>
+                </p:panel>
+                
+                <br/>
+                
+                <p:commandButton value="Gerar Plano" action="#{gerarPlanoBean.gerarPlano}" update="@form" styleClass="ui-button-primary" icon="pi pi-check" />
+                
+            </h:form>
+        </div>
+    </ui:define>
+
+</ui:composition>
