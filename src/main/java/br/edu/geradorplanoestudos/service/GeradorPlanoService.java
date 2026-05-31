@@ -7,6 +7,7 @@ import br.edu.geradorplanoestudos.model.mapper.PlanoEstudoMapper;
 import br.edu.geradorplanoestudos.repository.DisciplinaRepository;
 import br.edu.geradorplanoestudos.repository.DisponibilidadeRepository;
 import br.edu.geradorplanoestudos.repository.PlanoEstudoRepository;
+import br.edu.geradorplanoestudos.repository.SessaoEstudoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -26,6 +27,9 @@ public class GeradorPlanoService {
 
     @Inject
     DisponibilidadeRepository disponibilidadeRepository;
+
+    @Inject
+    SessaoEstudoRepository sessaoEstudoRepository;
 
     @Inject
     PlanoEstudoMapper mapper;
@@ -76,6 +80,7 @@ public class GeradorPlanoService {
         plano.setDisciplinas(new ArrayList<>(disciplinas));
 
         Map<LocalDate, Integer> minutosOcupados = new HashMap<>();
+        preencherHorariosComSessoesExistentes(minutosOcupados, usuarioId);
 
         // 1. Order disciplinas por Data de Prova (as provas mais próximas ganham prioridade)
         disciplinas.sort(Comparator.comparing(Disciplina::getDataProva));
@@ -176,5 +181,12 @@ public class GeradorPlanoService {
 
     private void alocarTempo(LocalDate data, int duracao, Map<LocalDate, Integer> minutosOcupados) {
         minutosOcupados.put(data, minutosOcupados.getOrDefault(data, 0) + duracao);
+    }
+
+    private void preencherHorariosComSessoesExistentes(Map<LocalDate, Integer> minutosOcupados, Long usuarioId) {
+        List<SessaoEstudo> sessoesExistentes = sessaoEstudoRepository.findAllByUsuarioId(usuarioId);
+        for (SessaoEstudo sessao : sessoesExistentes) {
+            alocarTempo(sessao.getDataAgendada(), sessao.getDuracaoMinutos(), minutosOcupados);
+        }
     }
 }
