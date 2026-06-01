@@ -12,9 +12,38 @@ quarkus.hibernate-orm.log.sql=true
 %test.quarkus.datasource.jdbc.url=jdbc:h2:mem:testdb
 %test.quarkus.hibernate-orm.database.generation=drop-and-create
 
-# PrimeFaces Configuration
-quarkus.primefaces.theme=lara-light-blue
+# Ativar Autenticação por Formulário
+quarkus.http.auth.form.enabled=true
+quarkus.http.auth.form.login-page=/login.xhtml
+quarkus.http.auth.form.error-page=/login-error.xhtml
+quarkus.http.auth.form.landing-page=/pages/disciplinas/lista.xhtml
 
-# Jakarta Faces / MyFaces settings
-# Needed for some modern JSF features in Quarkus
-myfaces.PRIMITIVE_MENU_ITEM=true
+# Proteger a pasta de views seguras
+quarkus.http.auth.permission.restrita.paths=/pages/*
+quarkus.http.auth.permission.restrita.policy=authenticated
+
+# Recursos públicos: páginas abertas + recursos estáticos do Jakarta Faces 4.x.
+# ATENÇÃO: o caminho correto para Jakarta Faces 4.x é "jakarta.faces.resource"
+# (não "javax.faces.resource", que era o padrão do JSF 2.x / Jakarta EE 8).
+# Sem essa permissão, o browser não carrega CSS/JS do PrimeFaces em páginas
+# públicas, pois o Quarkus redirecionaria os recursos para /login.xhtml.
+quarkus.http.auth.permission.public.paths=\
+  /public/*,\
+  /login.xhtml,\
+  /login-error.xhtml,\
+  /logout.xhtml,\
+  /logout-success.xhtml,\
+  /jakarta.faces.resource/*
+quarkus.http.auth.permission.public.policy=permit
+
+# Política customizada: restringe acesso somente ao papel "admin"
+quarkus.http.auth.policy.admin-policy.roles-allowed=admin
+
+# Área administrativa: exige papel "admin" (definido por admin-policy acima)
+# quarkus.http.auth.permission.admin.paths=/private/admin/*
+# quarkus.http.auth.permission.admin.policy=admin-policy
+
+# (Opcional) Restringir por Role específica
+# quarkus.http.auth.permission.admin.paths=/admin/*
+# quarkus.http.auth.permission.admin.policy=role-requirement
+# quarkus.http.auth.permission.admin.roles=ADMIN
