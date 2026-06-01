@@ -11,7 +11,7 @@ import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "Usuários")
+@Table(name = "usuarios")
 @UserDefinition
 public class Usuario {
 
@@ -20,7 +20,7 @@ public class Usuario {
     private Long id;
 
     @NotBlank
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String nome;
 
     @Email
@@ -31,22 +31,24 @@ public class Usuario {
     @Roles
     private String roles;
 
-    @Column(nullable = false)
+    @Column(nullable = false, name = "senha_hash")
     @Password
     private String senhaHash;
 
-    @Column(updatable = false)
-    private LocalDateTime data_criação;
-    private LocalDateTime data_atualização;
+    @Column(updatable = false, name = "data_criacao")
+    private LocalDateTime dataCriacao;
+
+    @Column(name = "data_atualizacao")
+    private LocalDateTime dataAtualizacao;
 
     @PrePersist()
     public void onCreate(){
-        this.data_criação = LocalDateTime.now();
+        this.dataCriacao = LocalDateTime.now();
     }
 
     @PreUpdate()
     public void onUpdate(){
-        this.data_atualização = LocalDateTime.now();
+        this.dataAtualizacao = LocalDateTime.now();
     }
 
     public Usuario() {}
@@ -100,19 +102,19 @@ public class Usuario {
     }
 
     public LocalDateTime getData_criação() {
-        return data_criação;
+        return dataCriacao;
     }
 
     public void setData_criação(LocalDateTime data_criação) {
-        this.data_criação = data_criação;
+        this.dataCriacao = data_criação;
     }
 
     public LocalDateTime getData_atualização() {
-        return data_atualização;
+        return dataAtualizacao;
     }
 
     public void setData_atualização(LocalDateTime data_atualização) {
-        this.data_atualização = data_atualização;
+        this.dataAtualizacao = data_atualização;
     }
 
     @Override
@@ -122,9 +124,8 @@ public class Usuario {
         Usuario that = (Usuario) o;
         return id != null && id.equals(that.id);
     }
-
     @Override
     public int hashCode() {
-        return getClass().hashCode();
+        return id != null ? id.hashCode() : 0;
     }
 }
