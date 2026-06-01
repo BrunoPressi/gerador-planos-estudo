@@ -20,21 +20,24 @@
       xmlns:h="jakarta.faces.html">
 <h:head>
     <title>Login do Sistema</title>
+    <h:outputStylesheet library="css" name="style.css" />
 </h:head>
 <h:body>
-    <h2>Acesso Restrito</h2>
+    <div class="login-container">
+        <h2>Bem Vindo!</h2>
+        <form action="j_security_check" method="post" class="login-form">
+            <div class="form-group">
+                <label for="j_username">Usuário:</label>
+                <input type="text" id="j_username" name="j_username" required="required" class="form-control" />
+            </div>
 
-    <form action="j_security_check" method="post">
-        <h:panelGrid columns="2">
-            <h:outputLabel for="j_username" value="Usuário:" />
-            <input type="text" id="j_username" name="j_username" required="required" />
+            <div class="form-group">
+                <label for="j_password">Senha:</label>
+                <input type="password" id="j_password" name="j_password" required="required" class="form-control" />
+            </div>
 
-            <h:outputLabel for="j_password" value="Senha:" />
-            <input type="password" id="j_password" name="j_password" required="required" />
-
-            <h:outputText value="" />
-            <button type="submit">Entrar</button>
-        </h:panelGrid>
-    </form>
+            <button type="submit" class="btn btn-primary">Entrar</button>
+        </form>
+    </div>
 </h:body>
 </html>
