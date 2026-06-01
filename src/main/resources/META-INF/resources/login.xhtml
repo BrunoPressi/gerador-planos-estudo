@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  PÁGINA DE LOGIN — Form Authentication (Jakarta EE / Quarkus)
+
+  Esta página é carregada automaticamente pelo Quarkus quando um usuário
+  não autenticado tenta acessar uma rota protegida (configurado em
+  application.properties: quarkus.http.auth.form.login-page).
+
+  IMPORTANTE: o formulário usa <form> HTML nativo, NÃO <h:form> do JSF.
+  Isso é necessário porque o POST deve ir diretamente para /j_security_check
+  sem que o JSF adicione o ViewState ou processe a requisição como um
+  ciclo de vida Faces — o Quarkus precisa interceptar este POST antes do JSF.
+
+  Parâmetros esperados pelo Quarkus (configurados em application.properties):
+    j_username  →  quarkus.http.auth.form.username-parameter
+    j_password  →  quarkus.http.auth.form.password-parameter
+    POST para   →  quarkus.http.auth.form.post-location (/j_security_check)
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>Login do Sistema</title>
+</h:head>
+<h:body>
+    <h2>Acesso Restrito</h2>
+
+    <form action="j_security_check" method="post">
+        <h:panelGrid columns="2">
+            <h:outputLabel for="j_username" value="Usuário:" />
+            <input type="text" id="j_username" name="j_username" required="required" />
+
+            <h:outputLabel for="j_password" value="Senha:" />
+            <input type="password" id="j_password" name="j_password" required="required" />
+
+            <h:outputText value="" />
+            <button type="submit">Entrar</button>
+        </h:panelGrid>
+    </form>
+</h:body>
+</html>
