@@ -20,8 +20,10 @@ public class DisciplinaRepository {
         return em.find(Disciplina.class, id);
     }
 
-    public List<Disciplina> listAll() {
-        return em.createQuery("SELECT d FROM Disciplina d", Disciplina.class).getResultList();
+    public List<Disciplina> listAllByUserId(Long id) {
+        return em.createQuery("SELECT d FROM Disciplina d WHERE d.usuario.id = :id", Disciplina.class)
+                .setParameter("id", id)
+                .getResultList();
     }
 
     public void delete(Disciplina disciplina) {

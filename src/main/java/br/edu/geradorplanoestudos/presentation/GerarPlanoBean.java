@@ -1,8 +1,12 @@
 package br.edu.geradorplanoestudos.presentation;
 
 import br.edu.geradorplanoestudos.model.dto.DisciplinaDTO;
+import br.edu.geradorplanoestudos.model.entity.Usuario;
 import br.edu.geradorplanoestudos.service.DisciplinaService;
 import br.edu.geradorplanoestudos.service.GeradorPlanoService;
+import br.edu.geradorplanoestudos.service.LoginService;
+import br.edu.geradorplanoestudos.service.UsuarioService;
+import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
@@ -24,6 +28,11 @@ public class GerarPlanoBean {
     @Inject
     DisciplinaService disciplinaService;
 
+    @Inject
+    LoginService loginService;
+
+    private Usuario usuario;
+
     private String nomePlano;
     private LocalDate dataInicio;
     private List<DisciplinaDTO> disciplinasDisponiveis;
@@ -31,8 +40,9 @@ public class GerarPlanoBean {
 
     @PostConstruct
     public void init() {
+        this.usuario = loginService.getUsuarioLogado();
         this.dataInicio = LocalDate.now();
-        this.disciplinasDisponiveis = disciplinaService.listarTodas();
+        this.disciplinasDisponiveis = disciplinaService.listarTodasPorUsuarioId(usuario.getId());
         this.disciplinasSelecionadas = new ArrayList<>();
         // Pre-select all by default
         if (this.disciplinasDisponiveis != null) {
@@ -53,7 +63,7 @@ public class GerarPlanoBean {
             List<Long> disciplinasIds = disciplinasSelecionadas.stream()
                 .map(DisciplinaDTO::id)
                 .collect(Collectors.toList());
-            geradorPlanoService.gerarPlano(nomePlano, dataInicio, disciplinasIds, usuarioId);
+            geradorPlanoService.gerarPlano(nomePlano, dataInicio, disciplinasIds, usuario);
             
             FacesContext.getCurrentInstance().addMessage(null, 
                 new FacesMessage(FacesMessage.SEVERITY_INFO, "Sucesso", "Plano de estudo gerado com sucesso!"));

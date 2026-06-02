@@ -1,9 +1,6 @@
 package br.edu.geradorplanoestudos.integration;
 
-import br.edu.geradorplanoestudos.model.entity.Disciplina;
-import br.edu.geradorplanoestudos.model.entity.Disponibilidade;
-import br.edu.geradorplanoestudos.model.entity.SessaoEstudo;
-import br.edu.geradorplanoestudos.model.entity.Topico;
+import br.edu.geradorplanoestudos.model.entity.*;
 import br.edu.geradorplanoestudos.repository.DisciplinaRepository;
 import br.edu.geradorplanoestudos.repository.DisponibilidadeRepository;
 import br.edu.geradorplanoestudos.repository.PlanoEstudoRepository;
@@ -41,7 +38,7 @@ public class GeradorPlanoServiceTest {
     EntityManager em;
 
     // --- Test Setup ---
-    private static final Long USUARIO_ID = 1L;
+    private static final Usuario USUARIO = new Usuario(1L, "test", "test@email.com", "test", "hash123");
     private static final LocalDate DATA_INICIO = LocalDate.of(2026, 6, 1);
 
     @BeforeEach
@@ -82,7 +79,7 @@ public class GeradorPlanoServiceTest {
         // 1. Criar disponibilidade: 2h por dia (120 min)
         final double horasPorDia = 2.0;
         Stream.of(DayOfWeek.values()).forEach(dia -> {
-            disponibilidadeRepository.persist(new Disponibilidade(dia, horasPorDia, USUARIO_ID));
+            disponibilidadeRepository.persist(new Disponibilidade(dia, horasPorDia, USUARIO));
         });
 
         // 2. Criar disciplina e tópicos
@@ -102,15 +99,15 @@ public class GeradorPlanoServiceTest {
         // Act
 
         // 3. Gerar o primeiro plano
-        geradorPlanoService.gerarPlano("Plano de Estudos A", DATA_INICIO, disciplinaIds, USUARIO_ID);
+        geradorPlanoService.gerarPlano("Plano de Estudos A", DATA_INICIO, disciplinaIds, USUARIO);
 
         // 4. Gerar o segundo plano
-        geradorPlanoService.gerarPlano("Plano de Estudos B", DATA_INICIO, disciplinaIds, USUARIO_ID);
+        geradorPlanoService.gerarPlano("Plano de Estudos B", DATA_INICIO, disciplinaIds, USUARIO);
 
         // Assert
 
         // 5. Verificar se a capacidade diária não foi excedida
-        List<SessaoEstudo> todasAsSessoes = sessaoEstudoRepository.findAllByUsuarioId(USUARIO_ID);
+        List<SessaoEstudo> todasAsSessoes = sessaoEstudoRepository.findAllByUsuarioId(USUARIO.getId());
         Assertions.assertFalse(todasAsSessoes.isEmpty(), "Deveriam existir sessões de estudo para o usuário.");
 
         // Agrupar sessoes por data e somar as durações

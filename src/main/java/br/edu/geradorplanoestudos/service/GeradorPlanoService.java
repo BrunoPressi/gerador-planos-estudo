@@ -57,7 +57,7 @@ public class GeradorPlanoService {
      * Spaced Repetition nas janelas livres.
      */
     @Transactional
-    public PlanoEstudoDTO gerarPlano(String nome, LocalDate dataInicio, List<Long> disciplinasIds, Long usuarioId) {
+    public PlanoEstudoDTO gerarPlano(String nome, LocalDate dataInicio, List<Long> disciplinasIds, Usuario usuario) {
         List<Disciplina> disciplinas = disciplinasIds.stream()
                 .map(disciplinaRepository::findById)
                 .filter(Objects::nonNull)
@@ -67,7 +67,7 @@ public class GeradorPlanoService {
             throw new IllegalArgumentException("Nenhuma disciplina selecionada para o plano.");
         }
 
-        List<Disponibilidade> disponibilidades = disponibilidadeRepository.findByUsuarioId(usuarioId);
+        List<Disponibilidade> disponibilidades = disponibilidadeRepository.findByUsuarioId(usuario.getId());
         if (disponibilidades.isEmpty()) {
             throw new IllegalArgumentException("A disponibilidade de horários não foi configurada para o usuário.");
         }
@@ -76,11 +76,11 @@ public class GeradorPlanoService {
         Map<DayOfWeek, Integer> capacidadePorDia = disponibilidades.stream()
                 .collect(Collectors.toMap(Disponibilidade::getDiaSemana, d -> (int) (d.getHorasDisponiveis() * 60)));
 
-        PlanoEstudo plano = new PlanoEstudo(nome, dataInicio, usuarioId);
+        PlanoEstudo plano = new PlanoEstudo(nome, dataInicio, usuario);
         plano.setDisciplinas(new ArrayList<>(disciplinas));
 
         Map<LocalDate, Integer> minutosOcupados = new HashMap<>();
-        preencherHorariosComSessoesExistentes(minutosOcupados, usuarioId);
+        preencherHorariosComSessoesExistentes(minutosOcupados, usuario.getId());
 
         // 1. Order disciplinas por Data de Prova (as provas mais próximas ganham prioridade)
         disciplinas.sort(Comparator.comparing(Disciplina::getDataProva));

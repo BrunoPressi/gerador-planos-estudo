@@ -21,17 +21,17 @@ public class Disponibilidade {
     @Column(name = "horas_disponiveis", nullable = false)
     private Double horasDisponiveis;
 
-    // TODO: Adicionar relacionamento real (@ManyToOne) quando a entidade Usuario for implementada (T006)
-    @Column(name = "usuario_id")
-    private Long usuarioId;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
 
     public Disponibilidade() {
     }
 
-    public Disponibilidade(DayOfWeek diaSemana, Double horasDisponiveis, Long usuarioId) {
+    public Disponibilidade(DayOfWeek diaSemana, Double horasDisponiveis, Usuario usuario) {
         this.diaSemana = diaSemana;
         this.horasDisponiveis = horasDisponiveis;
-        this.usuarioId = usuarioId;
+        this.usuario = usuario;
     }
 
     public Long getId() {
@@ -58,12 +58,12 @@ public class Disponibilidade {
         this.horasDisponiveis = horasDisponiveis;
     }
 
-    public Long getUsuarioId() {
-        return usuarioId;
+    public Usuario getUsuario() {
+        return usuario;
     }
 
-    public void setUsuarioId(Long usuarioId) {
-        this.usuarioId = usuarioId;
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 
     @Override

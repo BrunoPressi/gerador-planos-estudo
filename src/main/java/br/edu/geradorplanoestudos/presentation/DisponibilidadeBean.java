@@ -1,7 +1,11 @@
 package br.edu.geradorplanoestudos.presentation;
 
 import br.edu.geradorplanoestudos.model.dto.DisponibilidadeDTO;
+import br.edu.geradorplanoestudos.model.entity.Usuario;
 import br.edu.geradorplanoestudos.service.DisponibilidadeService;
+import br.edu.geradorplanoestudos.service.LoginService;
+import br.edu.geradorplanoestudos.service.UsuarioService;
+import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -22,6 +26,11 @@ public class DisponibilidadeBean implements Serializable {
     @Inject
     DisponibilidadeService disponibilidadeService;
 
+    @Inject
+    LoginService loginService;
+
+    private Usuario usuario;
+
     private List<DisponibilidadeDTO> disponibilidades = new ArrayList<>();
     private DisponibilidadeDTO selecionada;
     
@@ -33,12 +42,12 @@ public class DisponibilidadeBean implements Serializable {
 
     @PostConstruct
     public void init() {
+        this.usuario = loginService.getUsuarioLogado();
         listar();
     }
 
     public void listar() {
-        // Mock do usuárioId para o MVP (Fase 2 ignorada)
-        disponibilidades = disponibilidadeService.buscarPorUsuarioId(1L);
+        disponibilidades = disponibilidadeService.buscarPorUsuarioId(usuario.getId());
     }
 
     public void nova() {
@@ -53,13 +62,12 @@ public class DisponibilidadeBean implements Serializable {
         this.id = dto.id();
         this.diaSemana = dto.diaSemana();
         this.horasDisponiveis = dto.horasDisponiveis();
-        this.usuarioId = dto.usuarioId();
+        this.usuario = dto.usuario();
     }
 
     public void salvar() {
         try {
-            // usuarioId passamos null para que o Service aplique o Mock (1L) caso necessário
-            DisponibilidadeDTO dto = new DisponibilidadeDTO(id, diaSemana, horasDisponiveis, usuarioId);
+            DisponibilidadeDTO dto = new DisponibilidadeDTO(id, diaSemana, horasDisponiveis, usuario);
             disponibilidadeService.salvar(dto);
             listar();
             FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Disponibilidade salva com sucesso"));

@@ -2,6 +2,7 @@ package br.edu.geradorplanoestudos.integration;
 
 import br.edu.geradorplanoestudos.model.dto.DisciplinaDTO;
 import br.edu.geradorplanoestudos.model.dto.TopicoDTO;
+import br.edu.geradorplanoestudos.model.entity.Usuario;
 import br.edu.geradorplanoestudos.service.DisciplinaService;
 import br.edu.geradorplanoestudos.service.TopicoService;
 import io.quarkus.test.junit.QuarkusTest;
@@ -22,6 +23,8 @@ public class DisciplinaServiceTest {
 
     @Inject
     jakarta.persistence.EntityManager em;
+
+    private static final Usuario USUARIO = new Usuario(1L, "test", "test@email.com", "test", "hash123");
 
     @Test
     public void testCriarEDeletarDisciplinaComTopicos() {
@@ -59,7 +62,7 @@ public class DisciplinaServiceTest {
         DisciplinaDTO d1 = new DisciplinaDTO(null, "Física I", LocalDate.now().plusMonths(1), null, null, null, null, null);
         disciplinaService.salvar(d1);
 
-        List<DisciplinaDTO> lista = disciplinaService.listarTodas();
+        List<DisciplinaDTO> lista = disciplinaService.listarTodasPorUsuarioId(USUARIO.getId());
         Assertions.assertFalse(lista.isEmpty());
         Assertions.assertTrue(lista.stream().anyMatch(d -> d.nome().equals("Física I")));
     }

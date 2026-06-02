@@ -21,7 +21,7 @@ public class PlanoEstudoRepository {
     }
 
     public List<PlanoEstudo> findByUsuarioId(Long usuarioId) {
-        return em.createQuery("SELECT p FROM PlanoEstudo p WHERE p.usuarioId = :usuarioId OR (p.usuarioId IS NULL AND :usuarioId IS NULL)", PlanoEstudo.class)
+        return em.createQuery("SELECT p FROM PlanoEstudo p WHERE p.usuario.id = :usuarioId", PlanoEstudo.class)
                  .setParameter("usuarioId", usuarioId)
                  .getResultList();
     }

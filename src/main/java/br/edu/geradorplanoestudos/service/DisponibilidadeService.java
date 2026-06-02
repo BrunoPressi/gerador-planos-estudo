@@ -4,6 +4,7 @@ import br.edu.geradorplanoestudos.model.dto.DisponibilidadeDTO;
 import br.edu.geradorplanoestudos.model.entity.Disponibilidade;
 import br.edu.geradorplanoestudos.model.mapper.DisponibilidadeMapper;
 import br.edu.geradorplanoestudos.repository.DisponibilidadeRepository;
+import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -18,26 +19,22 @@ public class DisponibilidadeService {
     DisponibilidadeRepository repository;
 
     @Inject
+    SecurityIdentity identity;
+
+    @Inject
     DisponibilidadeMapper mapper;
 
     @Transactional
     public DisponibilidadeDTO salvar(DisponibilidadeDTO dto) {
-        // Mock do usuário para o MVP, uma vez que a Fase 2 (Usuario) está pendente/ignorada
-        Long usuarioId = dto.usuarioId() != null ? dto.usuarioId() : 1L;
-        
-        DisponibilidadeDTO dtoValidado = new DisponibilidadeDTO(
-                dto.id(), dto.diaSemana(), dto.horasDisponiveis(), usuarioId
-        );
-
-        List<Disponibilidade> existentes = repository.findByUsuarioId(usuarioId);
+        List<Disponibilidade> existentes = repository.findByUsuarioId(dto.usuario().getId());
         List<DayOfWeek> diasAgendados = existentes.stream()
-                .filter(d -> !d.getId().equals(dtoValidado.id()))
+                .filter(d -> !d.getId().equals(dto.id()))
                 .map(Disponibilidade::getDiaSemana)
                 .collect(Collectors.toList());
                 
-        validarNovoDia(diasAgendados, dtoValidado.diaSemana());
+        validarNovoDia(diasAgendados, dto.diaSemana());
 
-        Disponibilidade entity = mapper.toEntity(dtoValidado);
+        Disponibilidade entity = mapper.toEntity(dto);
         if (entity.getId() == null) {
             repository.persist(entity);
         } else {

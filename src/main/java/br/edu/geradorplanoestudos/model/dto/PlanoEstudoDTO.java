@@ -1,5 +1,7 @@
 package br.edu.geradorplanoestudos.model.dto;
 
+import br.edu.geradorplanoestudos.model.entity.Usuario;
+
 import java.time.LocalDate;
 import java.util.List;
 
@@ -9,7 +11,7 @@ public record PlanoEstudoDTO(
     LocalDate dataInicio,
     Boolean ativo,
     Double porcentagemConclusao,
-    Long usuarioId,
+    Usuario usuario,
     List<SessaoEstudoDTO> sessoes,
     List<DisciplinaDTO> disciplinas
 ) {}

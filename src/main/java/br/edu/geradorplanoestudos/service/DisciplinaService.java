@@ -2,11 +2,14 @@ package br.edu.geradorplanoestudos.service;
 
 import br.edu.geradorplanoestudos.model.dto.DisciplinaDTO;
 import br.edu.geradorplanoestudos.model.entity.Disciplina;
+import br.edu.geradorplanoestudos.model.entity.Usuario;
 import br.edu.geradorplanoestudos.model.mapper.DisciplinaMapper;
 import br.edu.geradorplanoestudos.repository.DisciplinaRepository;
+import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -15,6 +18,12 @@ public class DisciplinaService {
 
     @Inject
     DisciplinaRepository repository;
+
+    @Inject
+    SecurityIdentity identity;
+
+    @Inject
+    UsuarioService usuarioService;
 
     @Inject
     DisciplinaMapper mapper;
@@ -35,8 +44,9 @@ public class DisciplinaService {
         return entity != null ? mapper.toDTO(entity) : null;
     }
 
-    public List<DisciplinaDTO> listarTodas() {
-        return repository.listAll().stream()
+    public List<DisciplinaDTO> listarTodasPorUsuarioId(Long id) {
+        String email = identity.getPrincipal().getName();
+        return repository.listAllByUserId(id).stream()
                 .map(mapper::toDTO)
                 .collect(Collectors.toList());
     }

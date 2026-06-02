@@ -1,7 +1,11 @@
 package br.edu.geradorplanoestudos.presentation;
 
 import br.edu.geradorplanoestudos.model.dto.SessaoEstudoDTO;
+import br.edu.geradorplanoestudos.model.entity.Usuario;
+import br.edu.geradorplanoestudos.service.LoginService;
 import br.edu.geradorplanoestudos.service.SessaoEstudoService;
+import br.edu.geradorplanoestudos.service.UsuarioService;
+import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
@@ -21,18 +25,22 @@ public class VisualizarPlanoBean implements Serializable {
     @Inject
     SessaoEstudoService sessaoEstudoService;
 
+    @Inject
+    LoginService loginService;
+
+    private Usuario usuario;
+
     private ScheduleModel scheduleModel;
 
     @PostConstruct
     public void init() {
+        this.usuario = loginService.getUsuarioLogado();
         scheduleModel = new DefaultScheduleModel();
         carregarSessoes();
     }
 
     public void carregarSessoes() {
-        // Hardcoded usuarioId = 1L (RBAC is deferred to Phase 2)
-        Long usuarioId = 1L;
-        List<SessaoEstudoDTO> sessoes = sessaoEstudoService.buscarTodasSessoesPorUsuario(usuarioId);
+        List<SessaoEstudoDTO> sessoes = sessaoEstudoService.buscarTodasSessoesPorUsuario(usuario.getId());
         
         for (SessaoEstudoDTO sessao : sessoes) {
             String titulo = sessao.topico().nome() + " (" + sessao.tipo() + ")";

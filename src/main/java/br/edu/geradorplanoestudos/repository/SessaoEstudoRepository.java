@@ -19,7 +19,7 @@ public class SessaoEstudoRepository {
                       "JOIN FETCH t.disciplina d " +
                       "JOIN s.plano p " +
                       "WHERE s.dataAgendada = :dataAgendada " +
-                      "AND p.usuarioId = :usuarioId " +
+                      "AND p.usuario.id = :usuarioId " +
                       "ORDER BY t.ordem ASC, s.id ASC";
                       
         return em.createQuery(jpql, SessaoEstudo.class)
@@ -33,7 +33,7 @@ public class SessaoEstudoRepository {
                       "JOIN FETCH s.topico t " +
                       "JOIN FETCH t.disciplina d " +
                       "JOIN s.plano p " +
-                      "WHERE p.usuarioId = :usuarioId " +
+                      "WHERE p.usuario.id = :usuarioId " +
                       "ORDER BY s.dataAgendada ASC, t.ordem ASC, s.id ASC";
                       
         return em.createQuery(jpql, SessaoEstudo.class)

@@ -2,8 +2,12 @@ package br.edu.geradorplanoestudos.presentation;
 
 import br.edu.geradorplanoestudos.model.dto.DisciplinaDTO;
 import br.edu.geradorplanoestudos.model.dto.TopicoDTO;
+import br.edu.geradorplanoestudos.model.entity.Usuario;
 import br.edu.geradorplanoestudos.service.DisciplinaService;
+import br.edu.geradorplanoestudos.service.LoginService;
 import br.edu.geradorplanoestudos.service.TopicoService;
+import br.edu.geradorplanoestudos.service.UsuarioService;
+import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -23,7 +27,12 @@ public class DisciplinaBean implements Serializable {
     DisciplinaService disciplinaService;
 
     @Inject
+    LoginService loginService;
+
+    @Inject
     TopicoService topicoService;
+
+    private Usuario usuario;
 
     private List<DisciplinaDTO> disciplinas = new ArrayList<>();
     private DisciplinaDTO selecionada;
@@ -45,11 +54,12 @@ public class DisciplinaBean implements Serializable {
 
     @PostConstruct
     public void init() {
+        this.usuario = loginService.getUsuarioLogado();
         listar();
     }
 
     public void listar() {
-        disciplinas = disciplinaService.listarTodas();
+        disciplinas = disciplinaService.listarTodasPorUsuarioId(usuario.getId());
     }
 
     public void nova() {
@@ -95,7 +105,8 @@ public class DisciplinaBean implements Serializable {
 
     public void salvar() {
         try {
-            DisciplinaDTO dto = new DisciplinaDTO(id, nome, dataProva, professor, creditos, curso, null, null);
+            DisciplinaDTO dto = new DisciplinaDTO(id, nome, dataProva, professor, creditos, curso, usuario, null);
+            System.out.println(this.usuario.getId());
             disciplinaService.salvar(dto);
             listar();
             FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Disciplina salva com sucesso"));

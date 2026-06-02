@@ -22,7 +22,7 @@ public class DisponibilidadeRepository {
     }
 
     public List<Disponibilidade> findByUsuarioId(Long usuarioId) {
-        return em.createQuery("SELECT d FROM Disponibilidade d WHERE d.usuarioId = :usuarioId OR (d.usuarioId IS NULL AND :usuarioId IS NULL)", Disponibilidade.class)
+        return em.createQuery("SELECT d FROM Disponibilidade d WHERE d.usuario.id = :usuarioId", Disponibilidade.class)
                  .setParameter("usuarioId", usuarioId)
                  .getResultList();
     }

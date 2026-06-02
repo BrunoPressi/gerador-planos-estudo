@@ -36,9 +36,9 @@ public class PlanoEstudo {
     @Column(name = "data_atualizacao")
     private LocalDateTime dataAtualizacao;
 
-    // TODO: Adicionar relacionamento real (@ManyToOne) quando a entidade Usuario for implementada
-    @Column(name = "usuario_id")
-    private Long usuarioId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
 
     @OneToMany(mappedBy = "plano", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<SessaoEstudo> sessoes = new ArrayList<>();
@@ -53,10 +53,10 @@ public class PlanoEstudo {
 
     public PlanoEstudo() {}
 
-    public PlanoEstudo(String nome, LocalDate dataInicio, Long usuarioId) {
+    public PlanoEstudo(String nome, LocalDate dataInicio, Usuario usuario) {
         this.nome = nome;
         this.dataInicio = dataInicio;
-        this.usuarioId = usuarioId;
+        this.usuario = usuario;
     }
 
     @PrePersist
@@ -96,8 +96,8 @@ public class PlanoEstudo {
     public void setDataCriacao(LocalDateTime dataCriacao) { this.dataCriacao = dataCriacao; }
     public LocalDateTime getDataAtualizacao() { return dataAtualizacao; }
     public void setDataAtualizacao(LocalDateTime dataAtualizacao) { this.dataAtualizacao = dataAtualizacao; }
-    public Long getUsuarioId() { return usuarioId; }
-    public void setUsuarioId(Long usuarioId) { this.usuarioId = usuarioId; }
+    public Usuario getUsuarioId() { return usuario; }
+    public void setUsuarioId(Usuario usuario) { this.usuario = usuario; }
     public List<SessaoEstudo> getSessoes() { return sessoes; }
     public void setSessoes(List<SessaoEstudo> sessoes) { this.sessoes = sessoes; }
     public List<Disciplina> getDisciplinas() { return disciplinas; }

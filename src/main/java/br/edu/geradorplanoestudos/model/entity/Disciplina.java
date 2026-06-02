@@ -39,9 +39,9 @@ public class Disciplina {
     @Column(name = "data_atualizacao")
     private LocalDateTime dataAtualizacao;
 
-    // TODO: Adicionar relacionamento com Usuario quando a entidade Usuario for implementada (T006)
-    @Column(name = "usuario_id")
-    private Long usuarioId;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
 
     protected Disciplina() {}
 
@@ -133,12 +133,12 @@ public class Disciplina {
         this.dataAtualizacao = dataAtualizacao;
     }
 
-    public Long getUsuarioId() {
-        return usuarioId;
+    public Usuario getUsuario() {
+        return usuario;
     }
 
-    public void setUsuarioId(Long usuarioId) {
-        this.usuarioId = usuarioId;
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 
     public void addTopico(Topico topico) {
