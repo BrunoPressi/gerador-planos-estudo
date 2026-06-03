@@ -1,0 +1,57 @@
+# DataSource Configuration
+quarkus.datasource.db-kind=postgresql
+quarkus.datasource.username=db_user
+quarkus.datasource.password=db_password
+quarkus.datasource.jdbc.url=jdbc:postgresql://db:5432/my_database
+# quarkus.hibernate-orm.database.generation=update
+quarkus.hibernate-orm.persistence-xml.ignore = true
+quarkus.hibernate-orm.log.sql=true
+
+# Test Profile Configuration (H2)
+%test.quarkus.datasource.db-kind=h2
+%test.quarkus.datasource.jdbc.url=jdbc:h2:mem:testdb
+%test.quarkus.hibernate-orm.database.generation=drop-and-create
+
+# Ativar Autenticação por Formulário
+quarkus.http.auth.form.enabled=true
+quarkus.http.auth.form.login-page=/login.xhtml
+quarkus.http.auth.form.error-page=/login-error.xhtml
+quarkus.http.auth.form.landing-page=/pages/disciplinas/lista.xhtml
+
+# Proteger a pasta de views seguras
+quarkus.http.auth.permission.restrita.paths=/pages/*
+quarkus.http.auth.permission.restrita.policy=authenticated
+
+# Recursos públicos: páginas abertas + recursos estáticos do Jakarta Faces 4.x.
+# ATENÇÃO: o caminho correto para Jakarta Faces 4.x é "jakarta.faces.resource"
+# (não "javax.faces.resource", que era o padrão do JSF 2.x / Jakarta EE 8).
+# Sem essa permissão, o browser não carrega CSS/JS do PrimeFaces em páginas
+# públicas, pois o Quarkus redirecionaria os recursos para /login.xhtml.
+quarkus.http.auth.permission.public.paths=\
+  /public/*,\
+  /login.xhtml,\
+  /login-error.xhtml,\
+  /logout.xhtml,\
+  /logout-success.xhtml,\
+  /jakarta.faces.resource/*
+quarkus.http.auth.permission.public.policy=permit
+
+# Política customizada: restringe acesso somente ao papel "admin"
+quarkus.http.auth.policy.admin-policy.roles-allowed=admin
+
+# Área administrativa: exige papel "admin" (definido por admin-policy acima)
+# quarkus.http.auth.permission.admin.paths=/private/admin/*
+# quarkus.http.auth.permission.admin.policy=admin-policy
+
+# (Opcional) Restringir por Role específica
+# quarkus.http.auth.permission.admin.paths=/admin/*
+# quarkus.http.auth.permission.admin.policy=role-requirement
+# quarkus.http.auth.permission.admin.roles=ADMIN
+
+# Force Hibernate to execute the import script in production mode
+quarkus.hibernate-orm.sql-load-script=import.sql
+
+# Ensure the database schema matches your entities (required for import.sql to run)
+quarkus.hibernate-orm.schema-management.strategy=drop-and-create
+
+quarkus.log.category."org.hibernate.tool.schema".level=TRACE
