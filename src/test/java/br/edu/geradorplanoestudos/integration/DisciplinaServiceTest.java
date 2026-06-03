@@ -29,7 +29,7 @@ public class DisciplinaServiceTest {
     @Test
     public void testCriarEDeletarDisciplinaComTopicos() {
         // 1. Criar Disciplina
-        DisciplinaDTO nova = new DisciplinaDTO(null, "Cálculo I", LocalDate.now().plusMonths(2), "Prof. Gauss", 4, "Engenharia", null, null);
+        DisciplinaDTO nova = new DisciplinaDTO(null, "Cálculo I", LocalDate.now().plusMonths(2), "Prof. Gauss", 4, "Engenharia", USUARIO, null);
         DisciplinaDTO salva = disciplinaService.salvar(nova);
 
         Assertions.assertNotNull(salva.id());
@@ -59,7 +59,7 @@ public class DisciplinaServiceTest {
 
     @Test
     public void testListarDisciplinas() {
-        DisciplinaDTO d1 = new DisciplinaDTO(null, "Física I", LocalDate.now().plusMonths(1), null, null, null, null, null);
+        DisciplinaDTO d1 = new DisciplinaDTO(null, "Física I", LocalDate.now().plusMonths(1), null, null, null, USUARIO, null);
         disciplinaService.salvar(d1);
 
         List<DisciplinaDTO> lista = disciplinaService.listarTodasPorUsuarioId(USUARIO.getId());

@@ -84,6 +84,7 @@ public class GeradorPlanoServiceTest {
 
         // 2. Criar disciplina e tópicos
         Disciplina disciplina = new Disciplina("Cálculo I", DATA_INICIO.plusMonths(2));
+        disciplina.setUsuario(USUARIO);
         
         Topico topico1 = new Topico("Limites", disciplina);
         topico1.setOrdem(1);
