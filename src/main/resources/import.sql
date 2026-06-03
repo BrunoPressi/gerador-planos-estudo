@@ -1,0 +1,2 @@
+insert into usuarios (id, email, nome, roles, senha_hash) values (1, 'user@email.com', 'user', 'user', '$2a$12$lFfDyFA1p/RRHVpXGMbYkOF1YwV/U4.IgfcO0ZIrIzG2mqbXW7.qe');
+insert into usuarios (id, email, nome, roles, senha_hash) values (2, 'admin@email.com', 'admin', 'admin', '$2a$12$A4r79k0I4qXKtsfPdA1l5uawnbsM36WEciTGT9SNwUkoyDsMajggm');
