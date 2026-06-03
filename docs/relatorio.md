@@ -1,7 +1,5 @@
 # Relatório Técnico de Desenvolvimento
 
-> **Instruções:** Este documento é um diário técnico atualizado ao longo de todas as sprints. Registre decisões, dificuldades, ferramentas e uso de IA à medida que o projeto avança — não deixe para preencher tudo no final. O processo importa tanto quanto o resultado.
-
 ---
 
 ## Identificação
@@ -160,9 +158,51 @@ Usuário: postgres
 
 ---
 
+#### Sprint 3
+
+**1. Contexto da tarefa**
+- Objetivo da tarefa: Configuração de Disponibilidade (US2), Algoritmo de Geração de Plano de Estudo via Spaced Repetition (US3) e Geração da Página XHTML referente a visualização do plano de estudo gerado.
+- Arquivos / artefatos impactados: `DisponibilidadeTest.java`, `Disponibilidade.java`, `DisponibilidadeDTO.java`, `DisponibilidadeRepository.java`, `DisponibilidadeService.java`, `DisponibilidadeBean.java`, `disponibilidade.xhtml`, `GeradorPlanoServiceTest.java`, `PlanoEstudo.java`, `SessaoEstudo.java`, `StatusSessao.java`, `TipoSessao.java`, `PlanoEstudoDTO.java`, `SessaoEstudoDTO.java`, `PlanoEstudoMapper.java`, `PlanoEstudoRepository.java`, `GeradorPlanoService.java`, `GerarPlanoBean.java`, `VisualizarPlanoBean.java`, `SessaoEstudoService.java`, `SessaoEstudoRepository.java`, `gerar.xhtml`, `visualizar.xhtml`, `styles.css`.
+
+**2. Evidência de prompt**
+- Ferramenta: Gemini CLI Agent
+- Data: 28/05/2026
+- Prompt utilizado:
+    ```
+  Você é um desenvolvedor sênior operando este repositório através do método spec-kit. Antes de escrever qualquer linha de código, você deve obrigatoriamente seguir esta ordem de leitura para carregar o contexto:
+  1. Leia o `constitution.md` localizado em `.specify/memory/constitution.md` e internalize nossas regras arquiteturais globais
+  2. Leia o `spec.md`, `plan.md` e `data-model.md` da funcionalidade atual localizada em: `specs/001-gerador-plano-estudo/`.
+  3. Leia o arquivo `tasks.md` da mesma pasta para entender o progresso atual.
+  4. OBS: Não estamos implementando a Phase 2 do `tasks.md` no momento, desconsidere essa fase.
+  Não gere nenhum código ainda. Apenas confirme que leu os documentos e internalizou as regras dizendo: "Contexto e regras globais carregados. Aguardando a próxima tarefa."
+  ```
+  ```
+  Execute a próxima tarefa pendente listada no `tasks.md`.
+  Escreva o código necessário garantindo que ele não viole as regras da nossa constituição. Pare a execução assim que terminar esta única tarefa e aguarde minha revisão...
+  ```
+  
+- Trecho da resposta aproveitado:
+  O assistente orquestrou em etapas, iniciando com a implementação de um teste de validação TDD e finalizando com a criação de um algoritmo Guloso (*Greedy Approach*) em `GeradorPlanoService` para agendar os tópicos obedecendo aos dias e limites de horas configurados pelo usuário, juntamente da técnica de repetição espaçada.
+
+**3. Análise crítica da resposta**
+- O que a IA acertou tecnicamente: Compreensão impecável de TDD (escrevendo testes que forçam falhas primeiro e implementando o código para passar) e estrita obediência ao padrão de camadas exigido na Constituição. Na lógica complexa do motor (`GeradorPlanoService`), a IA converteu horas em minutos e implementou adequadamente o fluxo guloso e mapeamento bidirecional JPA.
+- O que estava incorreto ou incompleto: Na classe `DisponibilidadeService`, o filtro na criação da lista para os dias já agendados demandou uma breve explicação do motivo pelo qual uma checagem (para ignorar a si mesmo na atualização) era necessária, mas não havia erro funcional no código.
+- Riscos identificados: A abordagem gulosa tem a desvantagem de que sessões poderiam ser empurradas sistematicamente para a data da prova caso o aluno configure uma disponibilidade incompatível com a carga de conteúdo.
+- Decisão final e justificativa: As soluções fornecidas pela IA para o núcleo de negócio do sistema foram precisas e mantiveram a qualidade.
+
+**4. Correções e adaptações realizadas**
+- Mudanças feitas manualmente: Requisitada uma refatoração no `DisponibilidadeBean.java` para adicionar `validationFailed()` em retornos de exceptions, a fim de impedir que o modal PrimeFaces fechasse indevidamente durante um erro de validação. Além disso, foram guiadas alterações sucessivas na interface de calendário (`p:schedule`) via refinamento de CSS e JPA Repositories (ordenando pela prioridade da tarefa).
+- Por que foram necessárias: Garantir uma boa experiência de usuário na UI, evitar corte de texto nos nomes das sessões agendadas, e garantir que a visualização espelhasse uma agenda diária limpa.
+- Evidência no repositório: Modificações ao longo dos pacotes `.validation`, `.integration`, `.model`, `.repository`, `.service`, e dos recursos `.presentation`, `visualizar.xhtml`, `style.css`.
+- Como validou: Todos os testes `DisponibilidadeTest` e `GeradorPlanoServiceTest` passaram com sucesso, o layout da agenda e navegação validaram as diretrizes estéticas e o Maven foi compilado na totalidade da estrutura.
+
+---
+
 ### 2.3 Reflexão final sobre o uso de IA
 
 > Em um parágrafo, reflita: a IA acelerou o desenvolvimento? Em quais partes ela foi mais útil? Onde ela atrapalhou ou gerou código que precisou ser refeito? O que você aprendeu sobre como usar IA de forma eficiente e responsável?
+
+O uso da IA (Gemini CLI) não apenas acelerou o desenvolvimento vertiginosamente, mas garantiu a aplicação coesa de um padrão arquitetural estrito ao longo de todos os artefatos. A capacidade do agente de internalizar a Constituição do projeto (`constitution.md`) evitou desvios comuns. Ela foi indispensável ao traduzir os requisitos complexos (repetição espaçada e algoritmos de escalonamento) diretamente em código testável de alta qualidade. Houve pouco ou nenhum atrapalho técnico; no entanto, exigiu do desenvolvedor uma revisão criteriosa e um direcionamento atômico (tarefa a tarefa) para evitar over-engineering. Aprendi que orquestrar a IA em passos incrementais com testes validadores resulta em um software extremamente sólido.
 
 ---
 
@@ -260,17 +300,51 @@ Usuário: postgres
 
 - Configuração e geração automática do plano de estudos (US3).
 
-## 4. Arquitetura — decisões e evolução
+---
 
-> Registre aqui as decisões de arquitetura mais importantes do projeto e como a arquitetura evoluiu ao longo das sprints.
+### Sprint 3
+
+**Período:** de 27/05/2026 a 03/06/2026  
+**Objetivo da sprint:** Implementação da Configuração de Disponibilidade (US2), Motor de Geração do Plano (US3) e Criação da Página XHTML para visualização do plano de estudos gerado.
+
+#### 3.3.1 O que foi desenvolvido
+
+- Implementação da entidade, repositório e serviços para `Disponibilidade`.
+- Criação da interface gráfica (JSF/PrimeFaces) para cadastro da disponibilidade de dias e horas da semana do usuário.
+- Escrita de testes de validação via TDD garantindo que cada usuário só pudesse ter um registro por dia da semana.
+- Implementação das entidades principais de agendamento: `PlanoEstudo` e `SessaoEstudo`.
+- Desenvolvimento do algoritmo do motor core `GeradorPlanoService`, que consome os dados de disponibilidade, as datas limites das disciplinas e os tópicos para gerar e persistir sessões de estudo baseadas em técnicas de "Spaced Repetition" utilizando a abordagem gulosa (Greedy Approach).
+- Realização de testes de integração sobre o algoritmo para validação cronológica correta das janelas D+1, D+7, D+15 e D+30.
+- Implementação da visualização e navegação do plano gerado (`visualizar.xhtml`), integrando o componente `p:schedule` do PrimeFaces para prover uma interface rica de calendário. Sessões de estudo foram configuradas como eventos de dia inteiro e ordenadas pela prioridade dos tópicos.
+
+#### 3.3.2 Decisões técnicas tomadas
+
+| Decisão | Alternativas consideradas | Justificativa | Risco ou consequência |
+|---|---|---|---|
+| Algoritmo com abordagem Gulosa (Greedy Approach). | Algoritmos Genéticos ou Constraint Programming. | O projeto visa validar os padrões Jakarta EE. Um solver matemático exigiria bibliotecas de terceiros complexas. A abordagem gulosa é iterativa, atende bem a necessidade e é performática em pequenos volumes de dados. | Se os tópicos ou disciplinas tiverem limites inviáveis de dias ou horas, o agendamento os "comprime" no dia da prova, podendo estourar o limite de tempo ideal. |
+| Uso de Enumeração (`DayOfWeek` do java.time) em Disponibilidade. | Criar Enumeração customizada ou Int. | O Java 8+ já traz nativamente as enumerações de tempo, reduzindo o esforço na conversão em cálculos no algoritmo. | Requer um método Helper adicional no Bean para traduzir o DayOfWeek para exibição na UI. |
+
+#### 3.3.3 Dificuldades encontradas
+
+| Problema | Como foi resolvido |
+|---|---|
+| A checagem de "dias da semana únicos" barrava o usuário ao editar a própria disponibilidade. | Modificação no filtro do algoritmo do Service para não validar a colisão de nomes contra o próprio ID que está sendo modificado na base. |
+| O modal de edição no PrimeFaces fechava mesmo ao ocorrer um erro de validação (IllegalArgumentException). | Refatoração no catch da exception no `DisponibilidadeBean` forçando uma chamada nativa `FacesContext.getCurrentInstance().validationFailed()` ao JSF. |
+| A visualização original em tabela não era intuitiva para um cronograma temporal. A adoção do `p:schedule` expôs conflitos visuais: textos sendo cortados no Grid e exibição irrelevante de horas, confundindo a interface focada em duração. | Modificações no `visualizar.xhtml` (alterando o modo de visualização para "Day Grids" ao invés de grades temporais) associadas à inserção de regras CSS globais estritas no `style.css` garantindo o *word-wrap* dos eventos do calendário. |
+
+#### 3.3.4 O que ficou para a próxima sprint
+
+- Desenvolvimento do dashboard e evolução de progresso de um plano de estudo.
+
+## 4. Arquitetura — decisões e evolução
 
 ### 4.1 Estrutura de pacotes adotada
 
-> Descreva a organização final do projeto e se ela mudou em relação ao planejado no PRD.
+O sistema foi estruturado seguindo um mapeamento restrito em 4 camadas, isolando a regra de negócios (`.service`) dos adaptadores web (`.presentation`) e dados (`.repository`), comunicando-se sempre por meio de DTOs imutáveis via Records, acoplados a MapStruct.
 
 ### 4.2 Decisões que desviaram do padrão de aula
 
-> Se você adotou alguma abordagem diferente da arquitetura em camadas ensinada em aula, descreva aqui e **justifique com argumentos técnicos**.
+Nenhum desvio foi adotado até o momento. A arquitetura exigida através do `constitution.md` mantém conformidade estrita aos princípios discutidos de injeção de dependência via CDI, ciclo de vida de beans com anotações e escopo persistente restrito ao controle do JPA Hibernate.
 
 ---
 
@@ -368,6 +442,6 @@ Usuário: postgres
 | 0.1    | 06/05 | Criação do documento (Sprint 0) |
 | 0.2    | 13/05 | Criação do documento (Sprint 1) |
 | 0.3    | 20/05 | Atualizado após Sprint 2        |
-| 0.4    |       | Atualizado após Sprint 3        |
+| 0.4    | 29/05 | Atualizado após Sprint 3        |
 | 0.5    |       | Atualizado após Sprint 4        |
 | 1.0    |       | Versão final                    |
