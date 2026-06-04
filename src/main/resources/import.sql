@@ -20,3 +20,10 @@ insert into topicos (id, nome, descricao, disciplina_id, ordem) values (8, 'Requ
 insert into topicos (id, nome, descricao, disciplina_id, ordem) values (9, 'Design Patterns', 'Padrões de projeto', 3, 2);
 insert into topicos (id, nome, descricao, disciplina_id, ordem) values (10, 'Testes de Software', 'Testes unitários e de integração', 3, 3);
 ALTER SEQUENCE topicos_id_seq RESTART WITH 11;
+
+insert into disponibilidades (id, horas_disponiveis, dia_semana, usuario_id) values (1, 2.0, 'MONDAY', 1);
+insert into disponibilidades (id, horas_disponiveis, dia_semana, usuario_id) values (2, 2.0, 'TUESDAY', 1);
+insert into disponibilidades (id, horas_disponiveis, dia_semana, usuario_id) values (3, 3.5, 'WEDNESDAY', 1);
+insert into disponibilidades (id, horas_disponiveis, dia_semana, usuario_id) values (4, 2.5, 'THURSDAY', 1);
+insert into disponibilidades (id, horas_disponiveis, dia_semana, usuario_id) values (5, 2.5, 'FRIDAY', 1);
+ALTER SEQUENCE disponibilidades_id_seq RESTART WITH 99;
