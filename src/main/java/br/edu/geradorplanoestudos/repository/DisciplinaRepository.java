@@ -16,8 +16,13 @@ public class DisciplinaRepository {
         em.persist(disciplina);
     }
 
-    public Disciplina findById(Long id) {
-        return em.find(Disciplina.class, id);
+    public Disciplina findById(Long disciplinaId, Long usuarioId) {
+        return (Disciplina) em.createQuery("SELECT d from Disciplina d WHERE d.id = :disciplinaId AND d.usuario.id = :usuarioId")
+                .setParameter("disciplinaId", disciplinaId)
+                .setParameter("usuarioId", usuarioId)
+                .getResultStream()
+                .findFirst()
+                .orElse(null);
     }
 
     public List<Disciplina> listAllByUserId(Long id) {

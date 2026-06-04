@@ -32,8 +32,6 @@ public class DisciplinaBean implements Serializable {
     @Inject
     TopicoService topicoService;
 
-    private Usuario usuario;
-
     private List<DisciplinaDTO> disciplinas = new ArrayList<>();
     private DisciplinaDTO selecionada;
     
@@ -54,12 +52,11 @@ public class DisciplinaBean implements Serializable {
 
     @PostConstruct
     public void init() {
-        this.usuario = loginService.getUsuarioLogado();
         listar();
     }
 
     public void listar() {
-        disciplinas = disciplinaService.listarTodasPorUsuarioId(usuario.getId());
+        disciplinas = disciplinaService.listarTodasPorUsuarioId();
     }
 
     public void nova() {
@@ -105,8 +102,7 @@ public class DisciplinaBean implements Serializable {
 
     public void salvar() {
         try {
-            DisciplinaDTO dto = new DisciplinaDTO(id, nome, dataProva, professor, creditos, curso, usuario, null);
-            System.out.println(this.usuario.getId());
+            DisciplinaDTO dto = new DisciplinaDTO(id, nome, dataProva, professor, creditos, curso, null,null);
             disciplinaService.salvar(dto);
             listar();
             FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Disciplina salva com sucesso"));
