@@ -29,11 +29,11 @@
 
 **Purpose**: Infraestrutura de segurança (RBAC) e persistência base.
 
-- [ ] T006 Criar entidade `Usuario` para RBAC em `src/main/java/br/edu/geradorplanoestudos/model/entity/Usuario.java`
-- [ ] T007 Configurar Quarkus Security JPA (Elytron) para autenticação baseada em banco de dados
-- [ ] T008 [P] Implementar `UsuarioRepository` e `UsuarioService` para carga inicial de usuários (Seed)
-- [ ] T009 [P] Criar tela de login `login.xhtml` e configurar filtros de segurança em `application.properties`
-- [ ] T010 Implementar utilitário de log para conformidade com a Constituição em `src/main/java/br/edu/geradorplanoestudos/util/LoggerProducer.java`
+- [x] T006 Criar entidade `Usuario` para RBAC em `src/main/java/br/edu/geradorplanoestudos/model/entity/Usuario.java`
+- [x] T007 Configurar Quarkus Security JPA (Elytron) para autenticação baseada em banco de dados
+- [x] T008 [P] Implementar `UsuarioRepository` e `UsuarioService` para carga inicial de usuários (Seed)
+- [x] T009 [P] Criar tela de login `login.xhtml` e configurar filtros de segurança em `application.properties`
+- [x] T010 Implementar utilitário de log para conformidade com a Constituição em `src/main/java/br/edu/geradorplanoestudos/util/LoggerProducer.java`
 
 ---
 
@@ -115,8 +115,8 @@
 
 ### Implementation for User Story 5
 
-- [ ] T028 [US5] Implementar método de conclusão no `SessaoEstudoService` (atualizando status para CONCLUIDA)
-- [ ] T029 [US5] Integrar botão de conclusão na visualização do plano (AJAX update)
+- [x] T028 [US5] Implementar método de conclusão no `SessaoEstudoService` (atualizando status para CONCLUIDA)
+- [x] T029 [US5] Integrar botão de conclusão na visualização do plano (AJAX update)
 
 ---
 
@@ -128,8 +128,8 @@
 
 ### Implementation for User Story 6
 
-- [ ] T030 [US6] Implementar lógica de cálculo de progresso e streak no `DashboardService`
-- [ ] T031 [US6] Criar página inicial `index.xhtml` com indicadores PrimeFaces
+- [x] T030 [US6] Implementar lógica de cálculo de progresso e streak no `DashboardService`
+- [x] T031 [US6] Criar página inicial `index.xhtml` com indicadores PrimeFaces
 
 ---
 
