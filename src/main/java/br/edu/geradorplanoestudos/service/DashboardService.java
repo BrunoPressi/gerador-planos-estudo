@@ -86,4 +86,10 @@ public class DashboardService {
         return streak;
     }
 
+    public long getSessoesPendentesHoje(Long usuarioId) {
+        return sessaoEstudoRepository.findByDataAgendadaAndUsuarioId(java.time.LocalDate.now(), usuarioId)
+                .stream()
+                .filter(s -> s.getStatus() == StatusSessao.PENDENTE)
+                .count();
+    }
 }

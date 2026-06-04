@@ -15,6 +15,7 @@
     <title><ui:insert name="title">Gerador de Planos de Estudo</ui:insert></title>
     <h:outputStylesheet name="css/style.css" />
     <ui:insert name="head"/>
+    <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css"/>
 </h:head>
 
 <h:body>
@@ -26,7 +27,7 @@
         <div class="layout-topbar" style="margin-bottom: 20px;">
             <h:form id="menuForm">
                 <p:menubar>
-                    <p:menuitem value="Dashboard" icon="pi pi-home" url="/index.xhtml" />
+                    <p:menuitem value="Dashboard" icon="pi pi-home" url="/pages/dashboard/index.xhtml" />
                     <p:submenu label="Cadastros" icon="pi pi-plus">
                         <p:menuitem value="Disciplinas" icon="pi pi-book" url="/pages/disciplinas/lista.xhtml" />
                         <p:menuitem value="Disponibilidade" icon="pi pi-calendar" url="/pages/configuracao/disponibilidade.xhtml" />

@@ -1,5 +1,6 @@
 package br.edu.geradorplanoestudos.presentation;
 
+import br.edu.geradorplanoestudos.model.dto.DiaAtividadeDTO;
 import br.edu.geradorplanoestudos.model.dto.PorcentagemDTO;
 import br.edu.geradorplanoestudos.model.entity.Usuario;
 import br.edu.geradorplanoestudos.service.DashboardService;
@@ -27,20 +28,18 @@ public class DashboardBean {
 
     private List<PorcentagemDTO> porcentagemDTOS = new ArrayList<>();
     private Integer streak = 0;
+    private Long sessoesPendentesHoje = 0L;
 
     @PostConstruct()
     public void init() {
         usuario = loginService.getUsuarioLogado();
-        exibirPorcentagem();
-        exibirStreak();
+        carregarDados();
     }
 
-    public void exibirPorcentagem() {
+    public void carregarDados() {
         porcentagemDTOS = dashboardService.calcularPorcentagem(usuario.getId());
-    }
-
-    public void exibirStreak() {
         streak = dashboardService.calcularStreak(usuario.getId());
+        sessoesPendentesHoje = dashboardService.getSessoesPendentesHoje(usuario.getId());
     }
 
     public Usuario getUsuario() {
@@ -66,4 +65,13 @@ public class DashboardBean {
     public void setStreak(Integer streak) {
         this.streak = streak;
     }
+
+    public Long getSessoesPendentesHoje() {
+        return sessoesPendentesHoje;
+    }
+
+    public void setSessoesPendentesHoje(Long sessoesPendentesHoje) {
+        this.sessoesPendentesHoje = sessoesPendentesHoje;
+    }
+
 }

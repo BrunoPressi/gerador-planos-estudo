@@ -37,7 +37,7 @@
 
     <!-- Define a página inicial -->
     <welcome-file-list>
-        <welcome-file>lista.xhtml</welcome-file>
+        <welcome-file>login.xhtml</welcome-file>
     </welcome-file-list>
 
     <!-- Configuração de timeout de sessão -->
