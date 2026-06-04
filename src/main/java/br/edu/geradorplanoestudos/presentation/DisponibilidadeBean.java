@@ -29,8 +29,6 @@ public class DisponibilidadeBean implements Serializable {
     @Inject
     LoginService loginService;
 
-    private Usuario usuario;
-
     private List<DisponibilidadeDTO> disponibilidades = new ArrayList<>();
     private DisponibilidadeDTO selecionada;
     
@@ -42,12 +40,11 @@ public class DisponibilidadeBean implements Serializable {
 
     @PostConstruct
     public void init() {
-        this.usuario = loginService.getUsuarioLogado();
         listar();
     }
 
     public void listar() {
-        disponibilidades = disponibilidadeService.buscarPorUsuarioId(usuario.getId());
+        disponibilidades = disponibilidadeService.buscarPorUsuarioId();
     }
 
     public void nova() {
@@ -62,12 +59,11 @@ public class DisponibilidadeBean implements Serializable {
         this.id = dto.id();
         this.diaSemana = dto.diaSemana();
         this.horasDisponiveis = dto.horasDisponiveis();
-        this.usuario = dto.usuario();
     }
 
     public void salvar() {
         try {
-            DisponibilidadeDTO dto = new DisponibilidadeDTO(id, diaSemana, horasDisponiveis, usuario);
+            DisponibilidadeDTO dto = new DisponibilidadeDTO(id, diaSemana, horasDisponiveis);
             disponibilidadeService.salvar(dto);
             listar();
             FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Disponibilidade salva com sucesso"));

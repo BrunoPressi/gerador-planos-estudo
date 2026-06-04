@@ -7,6 +7,5 @@ import java.time.DayOfWeek;
 public record DisponibilidadeDTO(
     Long id,
     DayOfWeek diaSemana,
-    Double horasDisponiveis,
-    Usuario usuario
+    Double horasDisponiveis
 ) {}

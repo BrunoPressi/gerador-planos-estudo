@@ -17,8 +17,13 @@ public class DisponibilidadeRepository {
         em.persist(disponibilidade);
     }
 
-    public Disponibilidade findById(Long id) {
-        return em.find(Disponibilidade.class, id);
+    public Disponibilidade findById(Long disponibilidadeId, Long usuarioId) {
+        return (Disponibilidade) em.createQuery("SELECT d FROM Disponibilidade d WHERE d.id = :disponibilidadeId AND d.usuario.id = :usuarioId")
+                .setParameter("disponibilidadeId", disponibilidadeId)
+                .setParameter("usuarioId", usuarioId)
+                .getResultStream()
+                .findFirst()
+                .orElse(null);
     }
 
     public List<Disponibilidade> findByUsuarioId(Long usuarioId) {
@@ -27,8 +32,10 @@ public class DisponibilidadeRepository {
                  .getResultList();
     }
     
-    public List<Disponibilidade> listAll() {
-        return em.createQuery("SELECT d FROM Disponibilidade d", Disponibilidade.class).getResultList();
+    public List<Disponibilidade> listAll(Long usuarioId) {
+        return em.createQuery("SELECT d FROM Disponibilidade d WHERE d.usuario.id = :usuarioId", Disponibilidade.class)
+                .setParameter("usuarioId", usuarioId)
+                .getResultList();
     }
 
     public void delete(Disponibilidade disponibilidade) {
