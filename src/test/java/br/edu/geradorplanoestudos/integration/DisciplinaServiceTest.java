@@ -62,7 +62,7 @@ public class DisciplinaServiceTest {
         DisciplinaDTO d1 = new DisciplinaDTO(null, "Física I", LocalDate.now().plusMonths(1), null, null, null, USUARIO, null);
         disciplinaService.salvar(d1);
 
-        List<DisciplinaDTO> lista = disciplinaService.listarTodasPorUsuarioId(USUARIO.getId());
+        List<DisciplinaDTO> lista = disciplinaService.listarTodasPorUsuarioId();
         Assertions.assertFalse(lista.isEmpty());
         Assertions.assertTrue(lista.stream().anyMatch(d -> d.nome().equals("Física I")));
     }

@@ -100,10 +100,10 @@ public class GeradorPlanoServiceTest {
         // Act
 
         // 3. Gerar o primeiro plano
-        geradorPlanoService.gerarPlano("Plano de Estudos A", DATA_INICIO, disciplinaIds, USUARIO);
+        geradorPlanoService.gerarPlano("Plano de Estudos A", DATA_INICIO, disciplinaIds);
 
         // 4. Gerar o segundo plano
-        geradorPlanoService.gerarPlano("Plano de Estudos B", DATA_INICIO, disciplinaIds, USUARIO);
+        geradorPlanoService.gerarPlano("Plano de Estudos B", DATA_INICIO, disciplinaIds);
 
         // Assert
 
