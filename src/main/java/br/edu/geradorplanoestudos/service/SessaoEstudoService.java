@@ -7,6 +7,7 @@ import br.edu.geradorplanoestudos.model.mapper.PlanoEstudoMapper;
 import br.edu.geradorplanoestudos.repository.SessaoEstudoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 
 import java.time.LocalDate;
@@ -20,29 +21,36 @@ public class SessaoEstudoService {
     SessaoEstudoRepository repository;
 
     @Inject
+    LoginService loginService;
+
+    @Inject
     PlanoEstudoMapper mapper;
 
-    public List<SessaoEstudoDTO> buscarSessoesPorDataEUsuario(LocalDate data, Long usuarioId) {
-        return repository.findByDataAgendadaAndUsuarioId(data, usuarioId).stream()
+    public List<SessaoEstudoDTO> buscarSessoesPorDataEUsuario(LocalDate data) {
+        return repository.findByDataAgendadaAndUsuarioId(data, getUsuarioLogadoId()).stream()
                 .map(mapper::toDTO)
                 .collect(Collectors.toList());
     }
 
-    public List<SessaoEstudoDTO> buscarTodasSessoesPorUsuario(Long usuarioId) {
-        return repository.findAllByUsuarioId(usuarioId).stream()
+    public List<SessaoEstudoDTO> buscarTodasSessoesPorUsuario() {
+        return repository.findAllByUsuarioId(getUsuarioLogadoId()).stream()
                 .map(mapper::toDTO)
                 .collect(Collectors.toList());
     }
 
     @Transactional
     public void marcarSessaoComoConcluida(Long sessaoId) {
-        SessaoEstudo sessaoEstudo = repository.findById(sessaoId);
+        SessaoEstudo sessaoEstudo = repository.findById(sessaoId, getUsuarioLogadoId());
 
         if (sessaoEstudo == null) {
-            throw new IllegalArgumentException("Sessão de estudo não encontrada.");
+            throw new EntityNotFoundException("Sessão de estudo não encontrada.");
         }
 
         sessaoEstudo.setStatus(StatusSessao.CONCLUIDA);
         repository.update(sessaoEstudo);
+    }
+
+    private Long getUsuarioLogadoId() {
+        return loginService.getUsuarioLogado().getId();
     }
 }

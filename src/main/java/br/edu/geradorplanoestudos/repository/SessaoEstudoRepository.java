@@ -43,36 +43,41 @@ public class SessaoEstudoRepository {
                  .getResultList();
     }
 
-    public SessaoEstudo findById(Long sessaoId) {
-        return em.find(SessaoEstudo.class, sessaoId);
+    public SessaoEstudo findById(Long sessaoId, Long usuarioId) {
+        return (SessaoEstudo) em.createQuery("SELECT s FROM SessaoEstudo s WHERE s.id = :sessaoId AND s.plano.usuario.id = :usuarioId")
+                .setParameter("sessaoId", sessaoId)
+                .setParameter("usuarioId", usuarioId)
+                .getResultStream()
+                .findFirst()
+                .orElse(null);
     }
 
     public SessaoEstudo update(SessaoEstudo sessaoEstudo) {
         return em.merge(sessaoEstudo);
     }
 
-public long countByDisciplina(Disciplina disciplina) {
-    String jpql = "SELECT COUNT(s) FROM SessaoEstudo s WHERE s.topico.disciplina = :disciplina";
-    return em.createQuery(jpql, Long.class)
-            .setParameter("disciplina", disciplina)
-            .getSingleResult();
-}
-
-public long countByDisciplinaAndStatus(Disciplina disciplina, StatusSessao status) {
-    String jpql = "SELECT COUNT(s) FROM SessaoEstudo s WHERE s.topico.disciplina = :disciplina AND s.status = :status";
-    return em.createQuery(jpql, Long.class)
-            .setParameter("disciplina", disciplina)
-            .setParameter("status", status)
-            .getSingleResult();
-}
-
-public List<LocalDate> findDistinctConcludedDatesByUsuario(Long usuarioId) {
-    String jpql = "SELECT DISTINCT s.dataAgendada FROM SessaoEstudo s " +
-            "WHERE s.plano.usuario.id = :usuarioId AND s.status = :status " +
-            "ORDER BY s.dataAgendada DESC";
-    return em.createQuery(jpql, LocalDate.class)
-            .setParameter("usuarioId", usuarioId)
-            .setParameter("status", StatusSessao.CONCLUIDA)
-            .getResultList();
+    public long countByDisciplina(Disciplina disciplina) {
+        String jpql = "SELECT COUNT(s) FROM SessaoEstudo s WHERE s.topico.disciplina = :disciplina";
+        return em.createQuery(jpql, Long.class)
+                .setParameter("disciplina", disciplina)
+                .getSingleResult();
     }
+
+    public long countByDisciplinaAndStatus(Disciplina disciplina, StatusSessao status) {
+        String jpql = "SELECT COUNT(s) FROM SessaoEstudo s WHERE s.topico.disciplina = :disciplina AND s.status = :status";
+        return em.createQuery(jpql, Long.class)
+                .setParameter("disciplina", disciplina)
+                .setParameter("status", status)
+                .getSingleResult();
+    }
+
+    public List<LocalDate> findDistinctConcludedDatesByUsuario(Long usuarioId) {
+        String jpql = "SELECT DISTINCT s.dataAgendada FROM SessaoEstudo s " +
+                "WHERE s.plano.usuario.id = :usuarioId AND s.status = :status " +
+                "ORDER BY s.dataAgendada DESC";
+        return em.createQuery(jpql, LocalDate.class)
+                .setParameter("usuarioId", usuarioId)
+                .setParameter("status", StatusSessao.CONCLUIDA)
+                .getResultList();
+        }
 }

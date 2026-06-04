@@ -31,8 +31,6 @@ public class GerarPlanoBean {
     @Inject
     LoginService loginService;
 
-    private Usuario usuario;
-
     private String nomePlano;
     private LocalDate dataInicio;
     private List<DisciplinaDTO> disciplinasDisponiveis;
@@ -40,9 +38,8 @@ public class GerarPlanoBean {
 
     @PostConstruct
     public void init() {
-        this.usuario = loginService.getUsuarioLogado();
         this.dataInicio = LocalDate.now();
-        this.disciplinasDisponiveis = disciplinaService.listarTodasPorUsuarioId(usuario.getId());
+        this.disciplinasDisponiveis = disciplinaService.listarTodasPorUsuarioId();
         this.disciplinasSelecionadas = new ArrayList<>();
         // Pre-select all by default
         if (this.disciplinasDisponiveis != null) {
@@ -63,7 +60,7 @@ public class GerarPlanoBean {
             List<Long> disciplinasIds = disciplinasSelecionadas.stream()
                 .map(DisciplinaDTO::id)
                 .collect(Collectors.toList());
-            geradorPlanoService.gerarPlano(nomePlano, dataInicio, disciplinasIds, usuario);
+            geradorPlanoService.gerarPlano(nomePlano, dataInicio, disciplinasIds);
             
             FacesContext.getCurrentInstance().addMessage(null, 
                 new FacesMessage(FacesMessage.SEVERITY_INFO, "Sucesso", "Plano de estudo gerado com sucesso!"));

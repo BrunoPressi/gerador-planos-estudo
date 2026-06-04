@@ -31,19 +31,16 @@ public class VisualizarPlanoBean implements Serializable {
     @Inject
     LoginService loginService;
 
-    private Usuario usuario;
-
     private ScheduleModel scheduleModel;
 
     @PostConstruct
     public void init() {
-        this.usuario = loginService.getUsuarioLogado();
         scheduleModel = new DefaultScheduleModel();
         carregarSessoes();
     }
 
     public void carregarSessoes() {
-        List<SessaoEstudoDTO> sessoes = sessaoEstudoService.buscarTodasSessoesPorUsuario(usuario.getId());
+        List<SessaoEstudoDTO> sessoes = sessaoEstudoService.buscarTodasSessoesPorUsuario();
         
         for (SessaoEstudoDTO sessao : sessoes) {
             String titulo = sessao.topico().nome() + " (" + sessao.tipo() + ")";

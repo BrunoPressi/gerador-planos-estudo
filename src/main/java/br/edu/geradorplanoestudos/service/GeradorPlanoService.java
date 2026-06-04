@@ -32,6 +32,9 @@ public class GeradorPlanoService {
     SessaoEstudoRepository sessaoEstudoRepository;
 
     @Inject
+    LoginService loginService;
+
+    @Inject
     PlanoEstudoMapper mapper;
 
     /**
@@ -57,9 +60,9 @@ public class GeradorPlanoService {
      * Spaced Repetition nas janelas livres.
      */
     @Transactional
-    public PlanoEstudoDTO gerarPlano(String nome, LocalDate dataInicio, List<Long> disciplinasIds, Usuario usuario) {
+    public PlanoEstudoDTO gerarPlano(String nome, LocalDate dataInicio, List<Long> disciplinasIds) {
         List<Disciplina> disciplinas = disciplinasIds.stream()
-                .map(disciplinaRepository::findById)
+                .map((id -> disciplinaRepository.findById(id, getUsuarioLogadoId())))
                 .filter(Objects::nonNull)
                 .collect(Collectors.toList());
 
@@ -67,7 +70,7 @@ public class GeradorPlanoService {
             throw new IllegalArgumentException("Nenhuma disciplina selecionada para o plano.");
         }
 
-        List<Disponibilidade> disponibilidades = disponibilidadeRepository.findByUsuarioId(usuario.getId());
+        List<Disponibilidade> disponibilidades = disponibilidadeRepository.findByUsuarioId(getUsuarioLogadoId());
         if (disponibilidades.isEmpty()) {
             throw new IllegalArgumentException("A disponibilidade de horários não foi configurada para o usuário.");
         }
@@ -76,11 +79,11 @@ public class GeradorPlanoService {
         Map<DayOfWeek, Integer> capacidadePorDia = disponibilidades.stream()
                 .collect(Collectors.toMap(Disponibilidade::getDiaSemana, d -> (int) (d.getHorasDisponiveis() * 60)));
 
-        PlanoEstudo plano = new PlanoEstudo(nome, dataInicio, usuario);
+        PlanoEstudo plano = new PlanoEstudo(nome, dataInicio, getUsuarioLogado());
         plano.setDisciplinas(new ArrayList<>(disciplinas));
 
         Map<LocalDate, Integer> minutosOcupados = new HashMap<>();
-        preencherHorariosComSessoesExistentes(minutosOcupados, usuario.getId());
+        preencherHorariosComSessoesExistentes(minutosOcupados, getUsuarioLogadoId());
 
         // 1. Order disciplinas por Data de Prova (as provas mais próximas ganham prioridade)
         disciplinas.sort(Comparator.comparing(Disciplina::getDataProva));
@@ -188,5 +191,13 @@ public class GeradorPlanoService {
         for (SessaoEstudo sessao : sessoesExistentes) {
             alocarTempo(sessao.getDataAgendada(), sessao.getDuracaoMinutos(), minutosOcupados);
         }
+    }
+
+    private Usuario getUsuarioLogado() {
+        return loginService.getUsuarioLogado();
+    }
+
+    private Long getUsuarioLogadoId() {
+        return loginService.getUsuarioLogado().getId();
     }
 }
