@@ -16,13 +16,19 @@ public class TopicoRepository {
         em.persist(topico);
     }
 
-    public Topico findById(Long id) {
-        return em.find(Topico.class, id);
+    public Topico findById(Long topicoId, Long usuarioId) {
+        return (Topico) em.createQuery("SELECT t from Topico t JOIN FETCH t.disciplina WHERE t.id = :topicoId AND t.disciplina.usuario.id = :usuarioId")
+                .setParameter("topicoId", topicoId)
+                .setParameter("usuarioId", usuarioId)
+                .getResultStream()
+                .findFirst()
+                .orElse(null);
     }
 
-    public List<Topico> findByDisciplina(Long disciplinaId) {
-        return em.createQuery("SELECT t FROM Topico t JOIN FETCH t.disciplina WHERE t.disciplina.id = :disciplinaId ORDER BY t.ordem", Topico.class)
+    public List<Topico> findByDisciplina(Long disciplinaId, Long usuarioId) {
+        return em.createQuery("SELECT t FROM Topico t JOIN FETCH t.disciplina WHERE t.disciplina.id = :disciplinaId AND t.disciplina.usuario.id = :usuarioId ORDER BY t.ordem", Topico.class)
                 .setParameter("disciplinaId", disciplinaId)
+                .setParameter("usuarioId", usuarioId)
                 .getResultList();
     }
 
