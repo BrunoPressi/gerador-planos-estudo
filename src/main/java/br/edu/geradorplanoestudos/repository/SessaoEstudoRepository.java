@@ -1,6 +1,8 @@
 package br.edu.geradorplanoestudos.repository;
 
+import br.edu.geradorplanoestudos.model.entity.Disciplina;
 import br.edu.geradorplanoestudos.model.entity.SessaoEstudo;
+import br.edu.geradorplanoestudos.model.enums.StatusSessao;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -43,5 +45,34 @@ public class SessaoEstudoRepository {
 
     public SessaoEstudo findById(Long sessaoId) {
         return em.find(SessaoEstudo.class, sessaoId);
+    }
+
+    public SessaoEstudo update(SessaoEstudo sessaoEstudo) {
+        return em.merge(sessaoEstudo);
+    }
+
+public long countByDisciplina(Disciplina disciplina) {
+    String jpql = "SELECT COUNT(s) FROM SessaoEstudo s WHERE s.topico.disciplina = :disciplina";
+    return em.createQuery(jpql, Long.class)
+            .setParameter("disciplina", disciplina)
+            .getSingleResult();
+}
+
+public long countByDisciplinaAndStatus(Disciplina disciplina, StatusSessao status) {
+    String jpql = "SELECT COUNT(s) FROM SessaoEstudo s WHERE s.topico.disciplina = :disciplina AND s.status = :status";
+    return em.createQuery(jpql, Long.class)
+            .setParameter("disciplina", disciplina)
+            .setParameter("status", status)
+            .getSingleResult();
+}
+
+public List<LocalDate> findDistinctConcludedDatesByUsuario(Long usuarioId) {
+    String jpql = "SELECT DISTINCT s.dataAgendada FROM SessaoEstudo s " +
+            "WHERE s.plano.usuario.id = :usuarioId AND s.status = :status " +
+            "ORDER BY s.dataAgendada DESC";
+    return em.createQuery(jpql, LocalDate.class)
+            .setParameter("usuarioId", usuarioId)
+            .setParameter("status", StatusSessao.CONCLUIDA)
+            .getResultList();
     }
 }
