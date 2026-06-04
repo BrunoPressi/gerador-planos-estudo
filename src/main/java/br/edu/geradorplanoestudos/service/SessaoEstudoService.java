@@ -43,6 +43,6 @@ public class SessaoEstudoService {
         }
 
         sessaoEstudo.setStatus(StatusSessao.CONCLUIDA);
-        System.out.println(sessaoEstudo.getStatus());
+        repository.update(sessaoEstudo);
     }
 }
