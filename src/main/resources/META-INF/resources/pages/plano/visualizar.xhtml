@@ -18,6 +18,9 @@
                             widgetVar="myschedule" timeZone="America/Sao_Paulo" clientTimeZone="local"
                             tooltip="true" displayEventTime="false"
                             rightHeaderTemplate="dayGridMonth,dayGridWeek,dayGridDay">
+                    <p:ajax event="eventSelect"
+                            listener="#{visualizarPlanoBean.onEventSelect}"
+                            update="schedule"/>
                 </p:schedule>
 
             </h:form>

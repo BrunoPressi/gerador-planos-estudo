@@ -40,4 +40,8 @@ public class SessaoEstudoRepository {
                  .setParameter("usuarioId", usuarioId)
                  .getResultList();
     }
+
+    public SessaoEstudo findById(Long sessaoId) {
+        return em.find(SessaoEstudo.class, sessaoId);
+    }
 }

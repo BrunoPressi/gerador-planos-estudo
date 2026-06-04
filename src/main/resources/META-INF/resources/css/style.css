@@ -79,3 +79,18 @@ body {
 .login-form .btn:hover {
     background-color: #0056b3;
 }
+
+.fc-event.pendente {
+    background-color: orange !important;
+    border-color: orange !important;
+}
+
+.fc-event.concluida {
+    background-color: green !important;
+    border-color: green !important;
+}
+
+.fc-event.cancelada {
+    background-color: red !important;
+    border-color: red !important;
+}

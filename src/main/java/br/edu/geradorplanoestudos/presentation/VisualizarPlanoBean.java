@@ -1,6 +1,7 @@
 package br.edu.geradorplanoestudos.presentation;
 
 import br.edu.geradorplanoestudos.model.dto.SessaoEstudoDTO;
+import br.edu.geradorplanoestudos.model.entity.SessaoEstudo;
 import br.edu.geradorplanoestudos.model.entity.Usuario;
 import br.edu.geradorplanoestudos.service.LoginService;
 import br.edu.geradorplanoestudos.service.SessaoEstudoService;
@@ -10,8 +11,10 @@ import jakarta.annotation.PostConstruct;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import org.primefaces.event.SelectEvent;
 import org.primefaces.model.DefaultScheduleEvent;
 import org.primefaces.model.DefaultScheduleModel;
+import org.primefaces.model.ScheduleEvent;
 import org.primefaces.model.ScheduleModel;
 
 import java.io.Serializable;
@@ -61,6 +64,13 @@ public class VisualizarPlanoBean implements Serializable {
             
             scheduleModel.addEvent(event);
         }
+    }
+
+    public void onEventSelect(SelectEvent<DefaultScheduleEvent<SessaoEstudoDTO>> event) {
+        DefaultScheduleEvent<SessaoEstudoDTO> scheduleEvent = event.getObject();
+        sessaoEstudoService.marcarSessaoComoConcluida(scheduleEvent.getData().id());
+        scheduleModel = new DefaultScheduleModel();
+        carregarSessoes();
     }
 
     public ScheduleModel getScheduleModel() {
