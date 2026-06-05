@@ -182,6 +182,14 @@ public class GeradorPlanoService {
         return null; // Não encontrou espaço antes do limite
     }
 
+    @Transactional
+    public void excluirPlano(Long planoId) {
+        PlanoEstudo planoEstudo = planoRepository.findById(planoId, getUsuarioLogadoId());
+        if (planoEstudo != null) {
+            planoRepository.delete(planoEstudo);
+        }
+    }
+
     private void alocarTempo(LocalDate data, int duracao, Map<LocalDate, Integer> minutosOcupados) {
         minutosOcupados.put(data, minutosOcupados.getOrDefault(data, 0) + duracao);
     }

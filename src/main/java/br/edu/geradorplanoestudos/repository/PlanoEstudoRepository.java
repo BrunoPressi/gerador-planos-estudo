@@ -16,8 +16,13 @@ public class PlanoEstudoRepository {
         em.persist(plano);
     }
 
-    public PlanoEstudo findById(Long id) {
-        return em.find(PlanoEstudo.class, id);
+    public PlanoEstudo findById(Long planoId, Long usuarioId) {
+        return (PlanoEstudo) em.createQuery("SELECT p from PlanoEstudo p WHERE p.id = :planoId AND p.usuario.id = :usuarioId")
+                .setParameter("planoId", planoId)
+                .setParameter("usuarioId", usuarioId)
+                .getResultStream()
+                .findFirst()
+                .orElse(null);
     }
 
     public List<PlanoEstudo> findByUsuarioId(Long usuarioId) {

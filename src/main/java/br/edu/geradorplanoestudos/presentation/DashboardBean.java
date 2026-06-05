@@ -2,13 +2,14 @@ package br.edu.geradorplanoestudos.presentation;
 
 import br.edu.geradorplanoestudos.model.dto.DiaAtividadeDTO;
 import br.edu.geradorplanoestudos.model.dto.DisciplinaDTO;
+import br.edu.geradorplanoestudos.model.dto.PlanoEstudoDTO;
 import br.edu.geradorplanoestudos.model.dto.PorcentagemDTO;
+import br.edu.geradorplanoestudos.model.entity.PlanoEstudo;
 import br.edu.geradorplanoestudos.model.entity.Usuario;
-import br.edu.geradorplanoestudos.service.DashboardService;
-import br.edu.geradorplanoestudos.service.DisciplinaService;
-import br.edu.geradorplanoestudos.service.LoginService;
-import br.edu.geradorplanoestudos.service.UsuarioService;
+import br.edu.geradorplanoestudos.service.*;
 import jakarta.annotation.PostConstruct;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -30,7 +31,12 @@ public class DashboardBean {
     @Inject
     DisciplinaService disciplinaService;
 
+    @Inject
+    GeradorPlanoService geradorPlanoService;
+
     private Usuario usuario;
+
+    private PlanoEstudoDTO planoEstudoSelecionado;
 
     private List<PorcentagemDTO> porcentagemDTOS = new ArrayList<>();
     private Integer streak = 0;
@@ -59,6 +65,16 @@ public class DashboardBean {
         }
 
         quantidadeProvas = provas.size();
+    }
+
+    public void excluirPlanoEstudo() {
+        try {
+            geradorPlanoService.excluirPlano(planoEstudoSelecionado.id());
+            carregarDados();
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Plano de estudo excluído com sucesso"));
+        } catch (Exception e) {
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Erro ao excluir", e.getMessage()));
+        }
     }
 
     public Usuario getUsuario() {
@@ -101,4 +117,11 @@ public class DashboardBean {
         this.quantidadeProvas += provas;
     }
 
+    public PlanoEstudoDTO getPlanoEstudoSelecionado() {
+        return this.planoEstudoSelecionado;
+    }
+
+    public void setPlanoEstudoSelecionado(PlanoEstudoDTO planoEstudoSelecionado) {
+        this.planoEstudoSelecionado = planoEstudoSelecionado;
+    }
 }

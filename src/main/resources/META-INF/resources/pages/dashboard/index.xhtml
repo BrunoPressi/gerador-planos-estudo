@@ -78,33 +78,54 @@
 
         <!-- Seção de Planos de Estudo -->
         <div class="card mt-4 shadow-1">
-            
-            <p:dataTable id="dt-porcentagens" var="porcentagem" value="#{dashboardBean.porcentagemDTOS}"
-                         reflow="true" styleClass="p-datatable-sm" rowKey="#{porcentagem.planoEstudo.id}" 
-                         emptyMessage="Nenhum plano de estudo encontrado.">
+            <h:form id="form-porcentagens">
 
-                <p:column headerText="Plano de Estudo" sortable="true" sortBy="#{porcentagem.planoEstudo.nome}">
-                    <div class="flex flex-column">
-                        <span class="font-bold">#{porcentagem.planoEstudo.nome}</span>
-                        <span class="text-500 text-sm">Iniciado em <h:outputText value="#{porcentagem.planoEstudo.dataInicio}"><f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/></h:outputText></span>
-                    </div>
-                </p:column>
-                
-                <p:column headerText="Progresso">
-                    <div class="flex align-items-center gap-3">
-                        <p:progressBar value="#{porcentagem.porcentagem.intValue()}" labelTemplate="{value}%" displayOnly="true" 
-                                       style="height: 22px; flex-grow: 1; border-radius: 11px; font-size: 12px; font-weight: bold" 
-                                       styleClass="#{porcentagem.porcentagem >= 100 ? 'bg-green-100' : ''}"/>
-                    </div>
-                </p:column>
+                <p:dataTable id="dt-porcentagens" var="porcentagem" value="#{dashboardBean.porcentagemDTOS}"
+                             reflow="true" styleClass="p-datatable-sm" rowKey="#{porcentagem.planoEstudo.id}"
+                             emptyMessage="Nenhum plano de estudo encontrado.">
 
-                <p:column style="width: 4rem; text-align: center">
-                    <p:link outcome="/pages/plano/visualizar.xhtml" style="text-decoration: none">
-                        <f:param name="planoId" value="#{porcentagem.planoEstudo.id}" />
-                        <i class="pi pi-chevron-right text-700"></i>
-                    </p:link>
-                </p:column>
-            </p:dataTable>
+                    <p:column headerText="Plano de Estudo" sortable="true" sortBy="#{porcentagem.planoEstudo.nome}">
+                        <div class="flex flex-column">
+                            <span class="font-bold">#{porcentagem.planoEstudo.nome}</span>
+                            <span class="text-500 text-sm">Iniciado em <h:outputText value="#{porcentagem.planoEstudo.dataInicio}"><f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/></h:outputText></span>
+                        </div>
+                    </p:column>
+
+                    <p:column headerText="Progresso">
+                        <div class="flex align-items-center gap-3">
+                            <p:progressBar value="#{porcentagem.porcentagem.intValue()}" labelTemplate="{value}%" displayOnly="true"
+                                           style="height: 25px; flex-grow: 1; border-radius: 11px; font-size: 17px; font-weight: bold"
+                                           styleClass="#{porcentagem.porcentagem >= 100 ? 'bg-green-100' : ''}"/>
+                        </div>
+                    </p:column>
+
+                    <p:column style="width: 4rem; text-align: center">
+                        <p:link outcome="/pages/plano/visualizar.xhtml" style="text-decoration: none">
+                            <f:param name="planoId" value="#{porcentagem.planoEstudo.id}" />
+                            <i class="pi pi-chevron-right text-700"></i>
+                        </p:link>
+                    </p:column>
+                    <p:column style="width: 4rem; text-align: center">
+                        <p:commandButton class="ui-button-warning rounded-button" icon="pi pi-trash"
+                                         process="@this" oncomplete="PF('deletePlanoEstudoDialog').show()">
+                            <f:setPropertyActionListener value="#{porcentagem.planoEstudo}" target="#{dashboardBean.planoEstudoSelecionado}" />
+                        </p:commandButton>
+                    </p:column>
+
+                </p:dataTable>
+
+            </h:form>
+
+            <h:form id="dialogs">
+                <p:confirmDialog widgetVar="deletePlanoEstudoDialog" showEffect="fade" width="300"
+                                 message="Excluir este plano de estudo?" header="Confirmação" severity="warn">
+                    <p:commandButton value="Sim" icon="pi pi-check" actionListener="#{dashboardBean.excluirPlanoEstudo}"
+                                     process="@this" update="form-porcentagens" oncomplete="PF('deletePlanoEstudoDialog').hide()" />
+                    <p:commandButton value="Não" type="button" styleClass="ui-button-secondary" icon="pi pi-times"
+                                     onclick="PF('deletePlanoEstudoDialog').hide()" />
+                </p:confirmDialog>
+            </h:form>
+
         </div>
     </ui:define>
 

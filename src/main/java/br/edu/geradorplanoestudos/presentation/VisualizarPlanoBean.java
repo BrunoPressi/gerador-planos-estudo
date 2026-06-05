@@ -97,6 +97,7 @@ public class VisualizarPlanoBean implements Serializable {
         sessaoEstudoService.marcarSessaoComoConcluida(scheduleEvent.getData().id());
         scheduleModel = new DefaultScheduleModel();
         carregarSessoes();
+        carregarProvas();
     }
 
     public ScheduleModel getScheduleModel() {
