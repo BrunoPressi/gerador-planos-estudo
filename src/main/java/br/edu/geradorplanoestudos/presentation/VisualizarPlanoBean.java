@@ -36,6 +36,7 @@ public class VisualizarPlanoBean implements Serializable {
     @PostConstruct
     public void init() {
         scheduleModel = new DefaultScheduleModel();
+        sessaoEstudoService.marcarSessoesComoAtrasada();
         carregarSessoes();
     }
 

@@ -90,7 +90,7 @@ body {
     border-color: green !important;
 }
 
-.fc-event.cancelada {
+.fc-event.atrasada {
     background-color: red !important;
     border-color: red !important;
 }

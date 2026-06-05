@@ -50,6 +50,18 @@ public class SessaoEstudoService {
         repository.update(sessaoEstudo);
     }
 
+    @Transactional
+    public void marcarSessoesComoAtrasada() {
+        List<SessaoEstudo> sessaoEstudos = repository.findAllByUsuarioId(getUsuarioLogadoId());
+
+        for(SessaoEstudo sessao : sessaoEstudos) {
+            if (sessao.getDataAgendada().isBefore(LocalDate.now())) {
+                sessao.setStatus(StatusSessao.ATRASADA);
+                repository.update(sessao);
+            }
+        }
+    }
+
     private Long getUsuarioLogadoId() {
         return loginService.getUsuarioLogado().getId();
     }
