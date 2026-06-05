@@ -1,8 +1,10 @@
 package br.edu.geradorplanoestudos.presentation;
 
+import br.edu.geradorplanoestudos.model.dto.DisciplinaDTO;
 import br.edu.geradorplanoestudos.model.dto.SessaoEstudoDTO;
 import br.edu.geradorplanoestudos.model.entity.SessaoEstudo;
 import br.edu.geradorplanoestudos.model.entity.Usuario;
+import br.edu.geradorplanoestudos.service.DisciplinaService;
 import br.edu.geradorplanoestudos.service.LoginService;
 import br.edu.geradorplanoestudos.service.SessaoEstudoService;
 import br.edu.geradorplanoestudos.service.UsuarioService;
@@ -18,6 +20,7 @@ import org.primefaces.model.ScheduleEvent;
 import org.primefaces.model.ScheduleModel;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -29,6 +32,9 @@ public class VisualizarPlanoBean implements Serializable {
     SessaoEstudoService sessaoEstudoService;
 
     @Inject
+    DisciplinaService disciplinaService;
+
+    @Inject
     LoginService loginService;
 
     private ScheduleModel scheduleModel;
@@ -38,6 +44,7 @@ public class VisualizarPlanoBean implements Serializable {
         scheduleModel = new DefaultScheduleModel();
         sessaoEstudoService.marcarSessoesComoAtrasada();
         carregarSessoes();
+        carregarProvas();
     }
 
     public void carregarSessoes() {
@@ -62,6 +69,27 @@ public class VisualizarPlanoBean implements Serializable {
             
             scheduleModel.addEvent(event);
         }
+
+    }
+
+    public void carregarProvas() {
+        List<DisciplinaDTO> disciplinasList = disciplinaService.listarTodasPorUsuarioId();
+
+        for(DisciplinaDTO disciplinaDTO : disciplinasList) {
+            LocalDateTime dataProva = disciplinaDTO.dataProva().atStartOfDay();
+            String titulo = "Prova de " + disciplinaDTO.nome();
+
+            DefaultScheduleEvent<?> event = DefaultScheduleEvent.builder()
+                    .title(titulo)
+                    .startDate(dataProva)
+                    .endDate(dataProva)
+                    .allDay(true)
+                    .data(disciplinaDTO)
+                    .build();
+
+            scheduleModel.addEvent(event);
+        }
+
     }
 
     public void onEventSelect(SelectEvent<DefaultScheduleEvent<SessaoEstudoDTO>> event) {
