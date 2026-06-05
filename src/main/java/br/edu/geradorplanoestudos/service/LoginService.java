@@ -14,8 +14,19 @@ public class LoginService {
     @Inject
     UsuarioService service;
 
+    private Usuario usuario;
+
     public Usuario getUsuarioLogado(){
-        return service.findByEmail(identity.getPrincipal().getName());
+
+        if (identity.isAnonymous()) {
+            return null;
+        }
+
+        if (usuario == null) {
+            usuario = service.findByEmail(identity.getPrincipal().getName());
+        }
+
+        return usuario;
     }
 
 }
