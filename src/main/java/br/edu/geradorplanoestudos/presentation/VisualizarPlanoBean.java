@@ -34,9 +34,6 @@ public class VisualizarPlanoBean implements Serializable {
     @Inject
     DisciplinaService disciplinaService;
 
-    @Inject
-    LoginService loginService;
-
     private ScheduleModel scheduleModel;
 
     @PostConstruct

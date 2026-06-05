@@ -23,9 +23,6 @@ import java.util.List;
 public class DashboardBean {
 
     @Inject
-    LoginService loginService;
-
-    @Inject
     DashboardService dashboardService;
 
     @Inject
@@ -45,7 +42,6 @@ public class DashboardBean {
 
     @PostConstruct()
     public void init() {
-        usuario = loginService.getUsuarioLogado();
         carregarDados();
         carregarProvas();
     }

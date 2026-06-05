@@ -27,9 +27,6 @@ public class DisciplinaBean implements Serializable {
     DisciplinaService disciplinaService;
 
     @Inject
-    LoginService loginService;
-
-    @Inject
     TopicoService topicoService;
 
     private List<DisciplinaDTO> disciplinas = new ArrayList<>();

@@ -26,9 +26,6 @@ public class DisponibilidadeBean implements Serializable {
     @Inject
     DisponibilidadeService disponibilidadeService;
 
-    @Inject
-    LoginService loginService;
-
     private List<DisponibilidadeDTO> disponibilidades = new ArrayList<>();
     private DisponibilidadeDTO selecionada;
     
