@@ -198,11 +198,43 @@ Usuário: postgres
 
 ---
 
+#### Sprint 4
+
+**1. Contexto da tarefa**
+- Objetivo da tarefa: Implementação da lógica de conclusão de sessões (US5) e Dashboard de progresso (US6)
+- Arquivos / artefatos impactados: `SessaoEstudoService.java`, `VisualizarPlanoBean.java`, `DashboardService.java`, `DashboardBean.java`, `GeradorPlanoService.java`, `index.xhtml`, `visualizar.xhtml`.
+
+**2. Evidência de prompt**
+- Ferramenta: Gemini CLI Agent
+- Data: 04/06/2026
+- Prompt utilizado:
+  ```
+  Execute a próxima tarefa pendente listada no tasks.md. Escreva o código necessário garantindo que ele não viole as regras da nossa constituição. Pare a execução assim que terminar esta única tarefa e aguarde minha revisão.
+  ```
+
+- Trecho da resposta aproveitado:
+  Lógica de cálculo de *streak* em `DashboardService`, estrutura do `index.xhtml` do dashboard e estilização da página por meio de CSS.
+
+**3. Análise crítica da resposta**
+- O que a IA acertou tecnicamente: A IA manteve a separação de responsabilidades exigida na Constituição, utilizando DTOs para comunicação entre camadas.
+- O que estava incorreto ou incompleto: Foram omitidos imports cruciais como `StatusSessao` e `GeradorPlanoService` em alguns arquivos.
+- Riscos identificados: Nenhum
+- Decisão final e justificativa: Aceitar a implementação e corrigir a falta dos imports nos arquivos.
+
+**4. Correções e adaptações realizadas**
+- Mudanças feitas manualmente: Adição manual dos pacotes de importação faltantes e ajuste fino no CSS da página de dashboard para garantir a responsividade dos cartões de indicadores.
+- Porque foram necessárias: Para corrigir erros de compilação imediata e garantir a qualidade visual da interface em diferentes resoluções.
+- Evidência no repositório (commit ou arquivo): `GeradorPlanoService.java`, `VisualizarPlanoBean.java`, `DashboardBean.java`, `visualizar.xhtml`, `index.xhtml`.
+- Como validou (teste, execução, revisão de código): Execução e revisão de código.
+
+
 ### 2.3 Reflexão final sobre o uso de IA
 
-> Em um parágrafo, reflita: a IA acelerou o desenvolvimento? Em quais partes ela foi mais útil? Onde ela atrapalhou ou gerou código que precisou ser refeito? O que você aprendeu sobre como usar IA de forma eficiente e responsável?
-
-O uso da IA (Gemini CLI) não apenas acelerou o desenvolvimento vertiginosamente, mas garantiu a aplicação coesa de um padrão arquitetural estrito ao longo de todos os artefatos. A capacidade do agente de internalizar a Constituição do projeto (`constitution.md`) evitou desvios comuns. Ela foi indispensável ao traduzir os requisitos complexos (repetição espaçada e algoritmos de escalonamento) diretamente em código testável de alta qualidade. Houve pouco ou nenhum atrapalho técnico; no entanto, exigiu do desenvolvedor uma revisão criteriosa e um direcionamento atômico (tarefa a tarefa) para evitar over-engineering. Aprendi que orquestrar a IA em passos incrementais com testes validadores resulta em um software extremamente sólido.
+O uso da IA (Gemini CLI) não apenas acelerou o desenvolvimento vertiginosamente, mas garantiu a aplicação coesa de um padrão arquitetural estrito ao longo de todos os artefatos. 
+A capacidade do agente de internalizar a Constituição do projeto (`constitution.md`) evitou desvios comuns. Ela foi indispensável ao traduzir os requisitos complexos 
+(repetição espaçada e algoritmos de escalonamento) diretamente em código testável de alta qualidade. Houve pouco ou nenhum atrapalho técnico; no entanto, 
+exigiu do desenvolvedor uma revisão criteriosa e um direcionamento atômico (tarefa a tarefa) para evitar over-engineering. Aprendi que orquestrar a IA em 
+passos incrementais com testes validadores resulta em um software extremamente sólido.
 
 ---
 
@@ -336,6 +368,36 @@ O uso da IA (Gemini CLI) não apenas acelerou o desenvolvimento vertiginosamente
 
 - Desenvolvimento do dashboard e evolução de progresso de um plano de estudo.
 
+---
+
+### Sprint 4
+
+**Período:** de 03/06/2026 a 10/06/2026  
+**Objetivo da sprint:** Conclusão de sessões de estudo (US5) e Dashboard de progresso (US6).
+
+#### 3.4.1 O que foi desenvolvido
+
+- Implementação da lógica de conclusão de sessões de estudo com persistência de status e integração AJAX no calendário.
+- Desenvolvimento do `DashboardService` para cálculo de progresso por plano e sistema de *streak* baseado em frequência de estudos.
+- Criação da página inicial (`index.xhtml`) com indicadores de desempenho e lista de tarefas pendentes para o dia atual.
+
+#### 3.4.2 Decisões técnicas tomadas
+
+| Decisão | Alternativas consideradas | Justificativa | Risco ou consequência |
+|---|---|---|---|
+| Cálculo dinâmico de *streak* via SQL. | Incrementar contador no perfil do usuário. | Garante integridade e auditabilidade dos dados, refletindo sempre o estado real do banco de dados em vez de depender de uma variável volátil. | Exige índices eficientes na coluna de data para manter a performance do dashboard. |
+
+#### 3.4.3 Dificuldades encontradas
+
+| Problema | Como foi resolvido |
+|----------|--------------------|
+| Falta de imports automáticos em trechos de código gerados por IA. | Inserção manual dos pacotes necessários após análise das mensagens de erro do compilador. |
+
+#### 3.4.4 O que ficou para a próxima sprint
+
+- Polimento final de interface, revisão de conformidade arquitetural estrita e gravação do vídeo.
+
+
 ## 4. Arquitetura — decisões e evolução
 
 ### 4.1 Estrutura de pacotes adotada
@@ -443,5 +505,5 @@ Nenhum desvio foi adotado até o momento. A arquitetura exigida através do `con
 | 0.2    | 13/05 | Criação do documento (Sprint 1) |
 | 0.3    | 20/05 | Atualizado após Sprint 2        |
 | 0.4    | 29/05 | Atualizado após Sprint 3        |
-| 0.5    |       | Atualizado após Sprint 4        |
+| 0.5    | 08/06 | Atualizado após Sprint 4        |
 | 1.0    |       | Versão final                    |
