@@ -36,6 +36,8 @@ public class GerarPlanoBean {
     private List<DisciplinaDTO> disciplinasDisponiveis;
     private List<DisciplinaDTO> disciplinasSelecionadas;
 
+    private LocalDate hoje = LocalDate.now();
+
     @PostConstruct
     public void init() {
         this.dataInicio = LocalDate.now();
@@ -103,5 +105,9 @@ public class GerarPlanoBean {
 
     public void setDisciplinasSelecionadas(List<DisciplinaDTO> disciplinasSelecionadas) {
         this.disciplinasSelecionadas = disciplinasSelecionadas;
+    }
+
+    public LocalDate getHoje() {
+        return this.hoje;
     }
 }

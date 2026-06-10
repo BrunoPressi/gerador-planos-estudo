@@ -1,7 +1,11 @@
 package br.edu.geradorplanoestudos.model.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 import java.time.DayOfWeek;
 
 @Entity
@@ -18,6 +22,8 @@ public class Disponibilidade {
     private DayOfWeek diaSemana;
 
     @NotNull
+    @DecimalMin(value = "1.0", message = "O valor mínimo de horas é 1.0")
+    @DecimalMax(value = "24.0", message = "O valor máximo de horas é 24.0")
     @Column(name = "horas_disponiveis", nullable = false)
     private Double horasDisponiveis;
 

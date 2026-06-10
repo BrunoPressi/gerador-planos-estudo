@@ -86,7 +86,10 @@
                         <div class="field">
                             <p:outputLabel for="dataProva">Data da Prova</p:outputLabel>
                             <p:datePicker id="dataProva" value="#{disciplinaBean.dataProva}" showIcon="true" required="true"
-                                          requiredMessage="O campo Data da Prova é obrigatório." widgetVar="dataProvaWidget" onchange="PF('dataProvaWidget').hide()" />
+                                          requiredMessage="O campo Data da Prova é obrigatório."
+                                          mindate="#{disciplinaBean.hoje}"
+                                          widgetVar="dataProvaWidget"
+                                          onchange="PF('dataProvaWidget').hide()" />
                             <h:message for="dataProva" style="color: red;" />
                         </div>
                         <div class="field">

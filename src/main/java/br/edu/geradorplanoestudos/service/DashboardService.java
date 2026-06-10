@@ -26,9 +26,12 @@ public class DashboardService {
     @Inject
     PlanoEstudoMapper planoEstudoMapper;
 
+    @Inject
+    LoginService loginService;
+
     @Transactional()
-    public List<PorcentagemDTO> calcularPorcentagem(Long usuarioId) {
-        List<PlanoEstudo> planoEstudoList = planoEstudoRepository.findByUsuarioId(usuarioId);
+    public List<PorcentagemDTO> calcularPorcentagem() {
+        List<PlanoEstudo> planoEstudoList = planoEstudoRepository.findByUsuarioId(getUsuarioLogadoId());
         List<PorcentagemDTO> porcentagemDTOS = new ArrayList<>();
 
         for (PlanoEstudo planoEstudo : planoEstudoList) {
@@ -56,8 +59,8 @@ public class DashboardService {
         return porcentagemDTOS;
     }
 
-    public Integer calcularStreak(Long usuarioId) {
-        List<java.time.LocalDate> datasConcluidas = sessaoEstudoRepository.findDistinctConcludedDatesByUsuario(usuarioId);
+    public Integer calcularStreak() {
+        List<java.time.LocalDate> datasConcluidas = sessaoEstudoRepository.findDistinctConcludedDatesByUsuario(getUsuarioLogadoId());
 
         if (datasConcluidas.isEmpty()) {
             return 0;
@@ -86,10 +89,14 @@ public class DashboardService {
         return streak;
     }
 
-    public long getSessoesPendentesHoje(Long usuarioId) {
-        return sessaoEstudoRepository.findByDataAgendadaAndUsuarioId(java.time.LocalDate.now(), usuarioId)
+    public long getSessoesPendentesHoje() {
+        return sessaoEstudoRepository.findByDataAgendadaAndUsuarioId(java.time.LocalDate.now(), getUsuarioLogadoId())
                 .stream()
                 .filter(s -> s.getStatus() == StatusSessao.PENDENTE)
                 .count();
+    }
+
+    private Long getUsuarioLogadoId() {
+        return loginService.getUsuarioLogado().getId();
     }
 }

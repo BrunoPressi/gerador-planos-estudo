@@ -1,6 +1,7 @@
 package br.edu.geradorplanoestudos.model.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
@@ -22,6 +23,7 @@ public class PlanoEstudo {
 
     @NotNull
     @Column(name = "data_inicio", nullable = false)
+    @FutureOrPresent(message = "A data de início deve estar no presente ou no futuro")
     private LocalDate dataInicio;
 
     @Column(nullable = false)

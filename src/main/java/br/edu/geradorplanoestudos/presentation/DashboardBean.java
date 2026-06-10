@@ -47,9 +47,9 @@ public class DashboardBean {
     }
 
     public void carregarDados() {
-        porcentagemDTOS = dashboardService.calcularPorcentagem(usuario.getId());
-        streak = dashboardService.calcularStreak(usuario.getId());
-        sessoesPendentesHoje = dashboardService.getSessoesPendentesHoje(usuario.getId());
+        porcentagemDTOS = dashboardService.calcularPorcentagem();
+        streak = dashboardService.calcularStreak();
+        sessoesPendentesHoje = dashboardService.getSessoesPendentesHoje();
     }
 
     public void carregarProvas() {

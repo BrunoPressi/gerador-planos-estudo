@@ -9,6 +9,7 @@ import br.edu.geradorplanoestudos.service.TopicoService;
 import br.edu.geradorplanoestudos.service.UsuarioService;
 import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.annotation.PostConstruct;
+import jakarta.ejb.Local;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
@@ -46,6 +47,8 @@ public class DisciplinaBean implements Serializable {
     private String descricaoTopico;
     private Integer ordemTopico;
     private List<TopicoDTO> topicosSelecionados = new ArrayList<>();
+
+    private LocalDate hoje = LocalDate.now();
 
     @PostConstruct
     public void init() {
@@ -180,4 +183,7 @@ public class DisciplinaBean implements Serializable {
     public void setTopicoId(Long topicoId) { this.topicoId = topicoId; }
     public Integer getOrdemTopico() { return ordemTopico; }
     public void setOrdemTopico(Integer ordemTopico) { this.ordemTopico = ordemTopico; }
+    public LocalDate getHoje() {
+        return this.hoje.plusDays(1);
+    }
 }

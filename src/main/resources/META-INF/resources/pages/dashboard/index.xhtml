@@ -7,7 +7,7 @@
 
     <ui:define name="content">
         <!-- Resumo do Dashboard Estilo BI -->
-        <div class="grid">
+        <div class="grid" id="div-kpi">
             <!-- KPI Streak -->
             <div class="col-12 md:col-4">
                 <div class="card mb-0 shadow-1 p-4 border-round border-left-3 border-orange-500">
@@ -120,7 +120,7 @@
                 <p:confirmDialog widgetVar="deletePlanoEstudoDialog" showEffect="fade" width="300"
                                  message="Excluir este plano de estudo?" header="Confirmação" severity="warn">
                     <p:commandButton value="Sim" icon="pi pi-check" actionListener="#{dashboardBean.excluirPlanoEstudo}"
-                                     process="@this" update="form-porcentagens" oncomplete="PF('deletePlanoEstudoDialog').hide()" />
+                                     process="@this" update="@all" oncomplete="PF('deletePlanoEstudoDialog').hide()" />
                     <p:commandButton value="Não" type="button" styleClass="ui-button-secondary" icon="pi pi-times"
                                      onclick="PF('deletePlanoEstudoDialog').hide()" />
                 </p:confirmDialog>

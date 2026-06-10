@@ -65,8 +65,11 @@
                         <div class="field">
                             <p:outputLabel for="horasDisponiveis">Horas Disponíveis</p:outputLabel>
                             <p:inputNumber id="horasDisponiveis" value="#{disponibilidadeBean.horasDisponiveis}" 
-                                           required="true" requiredMessage="Informe a quantidade de horas." 
-                                           minValue="0.5" maxValue="24.0" decimalPlaces="1" />
+                                           required="true" requiredMessage="Informe a quantidade de horas."
+                                           validatorMessage="O valor das horas deve estar entre 1.0 e 24.0"
+                                           decimalPlaces="1">
+                                <f:validateDoubleRange minimum="1.0" maximum="24.0"/>
+                            </p:inputNumber>
                             <h:message for="horasDisponiveis" style="color: red;" />
                         </div>
                     </p:outputPanel>

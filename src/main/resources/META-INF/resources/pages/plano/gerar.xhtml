@@ -21,7 +21,10 @@
                         <p:inputText id="nomePlano" value="#{gerarPlanoBean.nomePlano}" required="true" requiredMessage="O nome do plano é obrigatório." />
                         
                         <p:outputLabel for="dataInicio" value="Data de Início:" />
-                        <p:datePicker id="dataInicio" value="#{gerarPlanoBean.dataInicio}" required="true" requiredMessage="A data de início é obrigatória." />
+                        <p:datePicker id="dataInicio" value="#{gerarPlanoBean.dataInicio}"
+                                      required="true"
+                                      mindate="#{gerarPlanoBean.hoje}"
+                                      requiredMessage="A data de início é obrigatória." />
                         
                     </h:panelGrid>
                 </p:panel>
