@@ -1,9 +1,7 @@
 package br.edu.geradorplanoestudos.presentation;
 
 import br.edu.geradorplanoestudos.model.dto.DisciplinaDTO;
-import br.edu.geradorplanoestudos.model.dto.RecalculoResultadoDTO;
 import br.edu.geradorplanoestudos.model.dto.SessaoEstudoDTO;
-import br.edu.geradorplanoestudos.model.dto.SessaoSemAlocacaoDTO;
 import br.edu.geradorplanoestudos.model.enums.StatusSessao;
 import br.edu.geradorplanoestudos.service.DisciplinaService;
 import br.edu.geradorplanoestudos.service.GeradorPlanoService;
@@ -38,35 +36,54 @@ public class VisualizarPlanoBean implements Serializable {
     GeradorPlanoService geradorPlanoService;
 
     private ScheduleModel scheduleModel;
-
     private List<SessaoEstudoDTO> sessaoEstudoDTOS = new ArrayList<>();
-
-    private RecalculoResultadoDTO recalculoResultado;
-
-    private List<SessaoSemAlocacaoDTO> sessoesSemAlocacao = new ArrayList<>();
+    private List<SessaoEstudoDTO> sessoesSemAlocacao = new ArrayList<>();
+    private List<DisciplinaDTO> provas = new ArrayList<>();
 
     @PostConstruct
     public void init() {
         scheduleModel = new DefaultScheduleModel();
         sessaoEstudoService.marcarSessoesComoAtrasada();
-        this.sessaoEstudoDTOS = carregarSessoes();
+        carregarSessoes();
         carregarProvas();
     }
 
     public void recalcularPlano() {
         try {
             Long planoId = sessaoEstudoDTOS.getFirst().planoId();
-            this.recalculoResultado = geradorPlanoService.recalcularPlano(planoId);
-            //this.sessoesSemAlocacao = recalculoResultado.sessaoSemAlocacaoList();
+            geradorPlanoService.recalcularPlano(planoId);
+            scheduleModel = new DefaultScheduleModel();
+            carregarSessoes();
+            carregarProvas();
+            carregarSessoesNaoAlocadas();
+            if (sessoesSemAlocacao.size() > 0) {
+                FacesMessage message = new FacesMessage(
+                        FacesMessage.SEVERITY_ERROR,
+                        "Atenção!!",
+                        "Há sessões sem alocação no plano devido a falta de disponibilidade!!"
+                );
+
+                FacesContext.getCurrentInstance().addMessage(null, message);
+            }
         } catch (Exception e) {
             FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Erro ao recalcular plano", e.getMessage()));
         }
     }
 
+    public void carregarSessoesNaoAlocadas(){
+        this.sessoesSemAlocacao = sessaoEstudoDTOS.stream().filter((s) -> s.status().equals(StatusSessao.SEM_LOCACAO)).toList();
+    }
+
     public List<SessaoEstudoDTO> carregarSessoes() {
         List<SessaoEstudoDTO> sessoes = sessaoEstudoService.buscarTodasSessoesPorUsuario();
+        this.sessaoEstudoDTOS = sessoes;
         
         for (SessaoEstudoDTO sessao : sessoes) {
+
+            if (sessao.status().equals(StatusSessao.SEM_LOCACAO)) {
+                break;
+            }
+
             String titulo = sessao.topico().nome() + " (" + sessao.tipo() + ")";
             LocalDateTime dataInicio = sessao.dataAgendada().atStartOfDay(); 
             LocalDateTime dataFim = dataInicio.plusMinutes(sessao.duracaoMinutos());
@@ -78,7 +95,7 @@ public class VisualizarPlanoBean implements Serializable {
                     .startDate(dataInicio)
                     .endDate(dataFim)
                     .allDay(true)
-                    .description("Tópico: " + sessao.topico().nome() + " - Duração: " + sessao.duracaoMinutos() + " min")
+                    .description("Tópico: " + sessao.topico().nome() + ", Disciplina: " + sessao.topico().disciplinaNome() + " - Duração: " + sessao.duracaoMinutos() + " min")
                     .styleClass(cssClass)
                     .data(sessao)
                     .build();
@@ -89,8 +106,9 @@ public class VisualizarPlanoBean implements Serializable {
         return sessoes;
     }
 
-    public void carregarProvas() {
+    public List<DisciplinaDTO> carregarProvas() {
         List<DisciplinaDTO> disciplinasList = disciplinaService.listarTodasPorUsuarioId();
+        this.provas = disciplinasList;
 
         for(DisciplinaDTO disciplinaDTO : disciplinasList) {
             LocalDateTime dataProva = disciplinaDTO.dataProva().atStartOfDay();
@@ -106,7 +124,7 @@ public class VisualizarPlanoBean implements Serializable {
 
             scheduleModel.addEvent(event);
         }
-
+        return disciplinasList;
     }
 
     public void onEventSelect(SelectEvent<DefaultScheduleEvent<SessaoEstudoDTO>> event) {
@@ -129,19 +147,15 @@ public class VisualizarPlanoBean implements Serializable {
         return sessaoEstudoDTOS;
     }
 
-    public RecalculoResultadoDTO getRecalculoResultado() {
-        return recalculoResultado;
+    public List<DisciplinaDTO> getProvas() {
+        return provas;
     }
 
-    public void setRecalculoResultado(RecalculoResultadoDTO recalculoResultado) {
-        this.recalculoResultado = recalculoResultado;
+    public void setProvas(List<DisciplinaDTO> provas) {
+        this.provas = provas;
     }
 
-    public List<SessaoSemAlocacaoDTO> getSessoesSemAlocacao() {
+    public List<SessaoEstudoDTO> getSessoesSemAlocacao() {
         return sessoesSemAlocacao;
-    }
-
-    public void setSessoesSemAlocacao(List<SessaoSemAlocacaoDTO> sessoesSemAlocacao) {
-        this.sessoesSemAlocacao = sessoesSemAlocacao;
     }
 }

@@ -8,6 +8,7 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "jakarta")
 public interface TopicoMapper {
 
+    @Mapping(target = "disciplinaNome", source = "disciplina.nome")
     TopicoDTO toDTO(Topico topico);
 
     @Mapping(target = "disciplina", ignore = true)

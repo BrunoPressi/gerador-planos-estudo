@@ -4,5 +4,6 @@ public record TopicoDTO(
     Long id,
     String nome,
     String descricao,
-    Integer ordem
+    Integer ordem,
+    String disciplinaNome
 ) {}

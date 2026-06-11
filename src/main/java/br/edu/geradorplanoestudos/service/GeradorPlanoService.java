@@ -1,8 +1,6 @@
 package br.edu.geradorplanoestudos.service;
 
 import br.edu.geradorplanoestudos.model.dto.PlanoEstudoDTO;
-import br.edu.geradorplanoestudos.model.dto.RecalculoResultadoDTO;
-import br.edu.geradorplanoestudos.model.dto.SessaoSemAlocacaoDTO;
 import br.edu.geradorplanoestudos.model.entity.*;
 import br.edu.geradorplanoestudos.model.enums.StatusSessao;
 import br.edu.geradorplanoestudos.model.enums.TipoSessao;
@@ -154,7 +152,7 @@ public class GeradorPlanoService {
      * daquele tópico, utilizando a abordagem de Duas Etapas para evitar Starvation.
      */
     @Transactional
-    public RecalculoResultadoDTO recalcularPlano(Long planoId) {
+    public void recalcularPlano(Long planoId) {
         Long usuarioId = getUsuarioLogadoId();
         PlanoEstudo plano = planoRepository.findById(planoId, usuarioId);
         if (plano == null) {
@@ -207,7 +205,6 @@ public class GeradorPlanoService {
         liberarTempoSessoes(todasParaReagendar, minutosOcupados);
 
         LocalDate hoje = LocalDate.now();
-        List<SessaoSemAlocacaoDTO> semAlocacao = new ArrayList<>();
 
         // Armazena a data real da última sessão alocada para basear as revisões
         Map<Long, LocalDate> dataBaseParaRevisao = new HashMap<>();
@@ -226,7 +223,6 @@ public class GeradorPlanoService {
                 dataBaseParaRevisao.put(sessao.getTopico().getId(), diaAlocado);
             } else {
                 sessao.setStatus(StatusSessao.SEM_LOCACAO);
-                semAlocacao.add(buildSemAlocacaoDTO(sessao));
             }
         }
 
@@ -256,7 +252,6 @@ public class GeradorPlanoService {
 
                 if (dataInicioBusca.isAfter(limite)) {
                     sessao.setStatus(StatusSessao.SEM_LOCACAO);
-                    semAlocacao.add(buildSemAlocacaoDTO(sessao));
                     continue;
                 }
 
@@ -269,13 +264,11 @@ public class GeradorPlanoService {
                     dataBase = diaAlocado;
                 } else {
                     sessao.setStatus(StatusSessao.SEM_LOCACAO);
-                    semAlocacao.add(buildSemAlocacaoDTO(sessao));
                 }
             }
         }
 
         planoRepository.persist(plano);
-        return new RecalculoResultadoDTO(mapper.toDTO(plano), semAlocacao.size(), semAlocacao);
     }
 
     /**
@@ -306,14 +299,6 @@ public class GeradorPlanoService {
                     sessao.getDuracaoMinutos(),
                     (atual, liberado) -> Math.max(0, atual - liberado));
         }
-    }
-
-    private SessaoSemAlocacaoDTO buildSemAlocacaoDTO(SessaoEstudo sessao) {
-        return new SessaoSemAlocacaoDTO(
-                sessao.getTopico().getDisciplina().getNome(),
-                sessao.getTopico().getNome(),
-                sessao.getTipo(),
-                sessao.getDuracaoMinutos());
     }
 
     @Transactional

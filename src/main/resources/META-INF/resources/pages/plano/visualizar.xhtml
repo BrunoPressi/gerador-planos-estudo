@@ -14,7 +14,7 @@
                 <p:toolbar style="margin-bottom: .9rem">
                     <p:toolbarGroup>
                         <p:commandButton value="Recalcular Plano" icon="pi pi-undo" actionListener="#{visualizarPlanoBean.recalcularPlano}"
-                                         update="@all"
+                                         update="formVisualizarPlano"
                                          rendered="#{visualizarPlanoBean.sessaoEstudoIsEmpty()}"
                                          styleClass="ui-button-warning" style="margin-right: .5rem">
                         </p:commandButton>
@@ -22,8 +22,8 @@
                     <p:toolbarGroup>
                         <p:commandButton value="Ver sessões não alocadas" icon="pi pi-eye" oncomplete="PF('sessoesNaoAlocadasDialog').show()"
                                          rendered="#{visualizarPlanoBean.sessaoEstudoIsEmpty()}"
-                                         update="@this"
-                                         styleClass="ui-button-success" style="margin-right: .5rem">
+                                         update="dialogs:dt-sessoesNaoAlocadas"
+                                         styleClass="ui-button-danger" style="margin-right: .5rem">
                         </p:commandButton>
                     </p:toolbarGroup>
                 </p:toolbar>
@@ -44,13 +44,16 @@
             </h:form>
         </div>
 
-        <!--<h:form id="dialogs">
+        <h:form id="dialogs">
             <p:dialog header="Sessões sem datas alocadas" showEffect="fade" modal="true" widgetVar="sessoesNaoAlocadasDialog" responsive="true" width="450">
 
                 <p:dataTable id="dt-sessoesNaoAlocadas" widgetVar="dtSessoesNaoAlocadas" var="sessao" value="#{visualizarPlanoBean.sessoesSemAlocacao}"
-                             reflow="true" styleClass="products-table" rowKey="#{sessao.id}" paginator="true" rows="7" paginatorPosition="bottom"
+                             reflow="true" styleClass="products-table" paginator="true" rows="5" paginatorPosition="bottom"
                              emptyMessage="Nenhuma sessão sem locação.">
 
+                    <p:column headerText="Disciplina">
+                        <h:outputText value="#{sessao.topico.disciplinaNome}" />
+                    </p:column>
                     <p:column headerText="Tópico">
                         <h:outputText value="#{sessao.topico.nome}" style="text-transform: capitalize;" />
                     </p:column>
@@ -63,7 +66,7 @@
                 </p:dataTable>
 
             </p:dialog>
-        </h:form>-->
+        </h:form>
     </ui:define>
 
 </ui:composition>
