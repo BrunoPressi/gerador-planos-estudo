@@ -23,7 +23,7 @@ public class PlanoEstudo {
 
     @NotNull
     @Column(name = "data_inicio", nullable = false)
-    @FutureOrPresent(message = "A data de início deve estar no presente ou no futuro")
+    //@FutureOrPresent(message = "A data de início deve estar no presente ou no futuro")
     private LocalDate dataInicio;
 
     @Column(nullable = false)
