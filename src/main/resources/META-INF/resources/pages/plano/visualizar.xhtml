@@ -10,6 +10,24 @@
             <h2>Cronograma de Estudos</h2>
 
             <h:form id="formVisualizarPlano">
+
+                <p:toolbar style="margin-bottom: .9rem">
+                    <p:toolbarGroup>
+                        <p:commandButton value="Recalcular Plano" icon="pi pi-undo" actionListener="#{visualizarPlanoBean.recalcularPlano}"
+                                         update="@all"
+                                         rendered="#{visualizarPlanoBean.sessaoEstudoIsEmpty()}"
+                                         styleClass="ui-button-warning" style="margin-right: .5rem">
+                        </p:commandButton>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup>
+                        <p:commandButton value="Ver sessões não alocadas" icon="pi pi-eye" oncomplete="PF('sessoesNaoAlocadasDialog').show()"
+                                         rendered="#{visualizarPlanoBean.sessaoEstudoIsEmpty()}"
+                                         update="@this"
+                                         styleClass="ui-button-success" style="margin-right: .5rem">
+                        </p:commandButton>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
                 <p:messages id="messages" showDetail="true" closable="true">
                     <p:autoUpdate/>
                 </p:messages>
@@ -25,6 +43,27 @@
 
             </h:form>
         </div>
+
+        <!--<h:form id="dialogs">
+            <p:dialog header="Sessões sem datas alocadas" showEffect="fade" modal="true" widgetVar="sessoesNaoAlocadasDialog" responsive="true" width="450">
+
+                <p:dataTable id="dt-sessoesNaoAlocadas" widgetVar="dtSessoesNaoAlocadas" var="sessao" value="#{visualizarPlanoBean.sessoesSemAlocacao}"
+                             reflow="true" styleClass="products-table" rowKey="#{sessao.id}" paginator="true" rows="7" paginatorPosition="bottom"
+                             emptyMessage="Nenhuma sessão sem locação.">
+
+                    <p:column headerText="Tópico">
+                        <h:outputText value="#{sessao.topico.nome}" style="text-transform: capitalize;" />
+                    </p:column>
+                    <p:column headerText="Duração">
+                        <h:outputText value="#{sessao.duracaoMinutos} minutos" />
+                    </p:column>
+                    <p:column headerText="Tipo da sessão">
+                        <h:outputText value="#{sessao.tipo}" />
+                    </p:column>
+                </p:dataTable>
+
+            </p:dialog>
+        </h:form>-->
     </ui:define>
 
 </ui:composition>

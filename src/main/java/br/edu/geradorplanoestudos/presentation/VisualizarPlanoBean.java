@@ -1,27 +1,27 @@
 package br.edu.geradorplanoestudos.presentation;
 
 import br.edu.geradorplanoestudos.model.dto.DisciplinaDTO;
+import br.edu.geradorplanoestudos.model.dto.RecalculoResultadoDTO;
 import br.edu.geradorplanoestudos.model.dto.SessaoEstudoDTO;
-import br.edu.geradorplanoestudos.model.entity.SessaoEstudo;
-import br.edu.geradorplanoestudos.model.entity.Usuario;
+import br.edu.geradorplanoestudos.model.dto.SessaoSemAlocacaoDTO;
+import br.edu.geradorplanoestudos.model.enums.StatusSessao;
 import br.edu.geradorplanoestudos.service.DisciplinaService;
-import br.edu.geradorplanoestudos.service.LoginService;
+import br.edu.geradorplanoestudos.service.GeradorPlanoService;
 import br.edu.geradorplanoestudos.service.SessaoEstudoService;
-import br.edu.geradorplanoestudos.service.UsuarioService;
-import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.annotation.PostConstruct;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.model.DefaultScheduleEvent;
 import org.primefaces.model.DefaultScheduleModel;
-import org.primefaces.model.ScheduleEvent;
 import org.primefaces.model.ScheduleModel;
 
 import java.io.Serializable;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Named
@@ -34,17 +34,36 @@ public class VisualizarPlanoBean implements Serializable {
     @Inject
     DisciplinaService disciplinaService;
 
+    @Inject
+    GeradorPlanoService geradorPlanoService;
+
     private ScheduleModel scheduleModel;
+
+    private List<SessaoEstudoDTO> sessaoEstudoDTOS = new ArrayList<>();
+
+    private RecalculoResultadoDTO recalculoResultado;
+
+    private List<SessaoSemAlocacaoDTO> sessoesSemAlocacao = new ArrayList<>();
 
     @PostConstruct
     public void init() {
         scheduleModel = new DefaultScheduleModel();
         sessaoEstudoService.marcarSessoesComoAtrasada();
-        carregarSessoes();
+        this.sessaoEstudoDTOS = carregarSessoes();
         carregarProvas();
     }
 
-    public void carregarSessoes() {
+    public void recalcularPlano() {
+        try {
+            Long planoId = sessaoEstudoDTOS.getFirst().planoId();
+            this.recalculoResultado = geradorPlanoService.recalcularPlano(planoId);
+            //this.sessoesSemAlocacao = recalculoResultado.sessaoSemAlocacaoList();
+        } catch (Exception e) {
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Erro ao recalcular plano", e.getMessage()));
+        }
+    }
+
+    public List<SessaoEstudoDTO> carregarSessoes() {
         List<SessaoEstudoDTO> sessoes = sessaoEstudoService.buscarTodasSessoesPorUsuario();
         
         for (SessaoEstudoDTO sessao : sessoes) {
@@ -67,6 +86,7 @@ public class VisualizarPlanoBean implements Serializable {
             scheduleModel.addEvent(event);
         }
 
+        return sessoes;
     }
 
     public void carregarProvas() {
@@ -99,5 +119,29 @@ public class VisualizarPlanoBean implements Serializable {
 
     public ScheduleModel getScheduleModel() {
         return scheduleModel;
+    }
+
+    public boolean sessaoEstudoIsEmpty() {
+        return !sessaoEstudoDTOS.isEmpty();
+    }
+
+    public List<SessaoEstudoDTO> getSessaoEstudoDTOS() {
+        return sessaoEstudoDTOS;
+    }
+
+    public RecalculoResultadoDTO getRecalculoResultado() {
+        return recalculoResultado;
+    }
+
+    public void setRecalculoResultado(RecalculoResultadoDTO recalculoResultado) {
+        this.recalculoResultado = recalculoResultado;
+    }
+
+    public List<SessaoSemAlocacaoDTO> getSessoesSemAlocacao() {
+        return sessoesSemAlocacao;
+    }
+
+    public void setSessoesSemAlocacao(List<SessaoSemAlocacaoDTO> sessoesSemAlocacao) {
+        this.sessoesSemAlocacao = sessoesSemAlocacao;
     }
 }
