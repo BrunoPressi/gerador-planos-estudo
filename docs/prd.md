@@ -8,9 +8,9 @@
 |---|-----------------------------|
 | **Nome do projeto** | Gerador de Planos de Estudo |
 | **Aluno** | Bruno Pressi                |
-| **Versão do documento** | 1.2                         |
+| **Versão do documento** | 1.5                         |
 | **Data de criação** | 14/05/2026                  |
-| **Última atualização** | 22/05/2026                  |
+| **Última atualização** | 11/06/2026                  |
 | **Documento de Visão (ref.)** | `docs/visao.md`             |
 
 ---
@@ -84,13 +84,13 @@ eliminar o alto tempo gasto criando e organizando manualmente planos de estudos.
 
 ### 3.4 Acompanhamento de Progresso e Dashboard
 
-| ID     | Descrição                                                                                     | Prioridade | Personas      |
-|--------|-------------------------------------------------------------------------------------------------|------------|---------------|
-| RF-011 | O usuário deve poder marcar uma sessão de estudo como "concluída".                              | Alta       | Todas         |
-| RF-012 | O sistema deve recalcular o plano dinamicamente caso o usuário atrase uma ou mais sessões.      | Alta       | Todas         |
-| RF-013 | O sistema deve apresentar um dashboard com as sessões de estudo agendadas para o dia.           | Alta       | Todas         |
-| RF-014 | O dashboard deve exibir o percentual de conclusão para cada disciplina.                         | Média      | Todas         |
-| RF-015 | O dashboard deve exibir a contagem de dias de estudo consecutivos (streak).                     | Média      | Todas         |
+| ID     | Descrição                                                                                                                                                                                             | Prioridade | Personas      |
+|--------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|---------------|
+| RF-011 | O usuário deve poder marcar uma sessão de estudo como "concluída".                                                                                                                                    | Alta       | Todas         |
+| RF-012 | O sistema deve recalcular o plano dinamicamente caso o usuário atrase uma ou mais sessões, classificando sessões que não foram possíveis alocar defido a falta de disponibilidade como 'SEM_ALOCACAO' | Alta       | Todas         |
+| RF-013 | O sistema deve apresentar um dashboard com as sessões de estudo agendadas para o dia.                                                                                                                 | Alta       | Todas         |
+| RF-014 | O dashboard deve exibir o percentual de conclusão para cada disciplina.                                                                                                                               | Média      | Todas         |
+| RF-015 | O dashboard deve exibir a contagem de dias de estudo consecutivos (streak).                                                                                                                           | Média      | Todas         |
 
 ---
 
@@ -265,16 +265,16 @@ src/test/
 | Sprint 2 | Gerenciamento Acadêmico                                            | RF-005 e RF-006                        | Checkpoint - código commitado    |
 | Sprint 3 | Configuração, Geração e Visualização do Plano                      | RF-007, RF-008, RF-009 e RF-010        | Checkpoint - código commitado    |
 | Sprint 4 | Acompanhamento de Progresso e Dashboard                            | RF-011, RF-012, RF-013, RF-014, RF-015 | Checkpoint - código commitado    |
-| Sprint 5 | Finalizar o sistema, completar o relatório, gravar o vídeo         | Nenhum                                 | Entrega final completa           |
+| Sprint 5 | Finalizar o sistema, completar o relatório, gravar o vídeo         | RFC-001                                | Entrega final completa           |
 
 ---
 
 ## 9. Critérios de aceite (MVP)
 
-- [ ] O usuário deve ser capaz de criar um plano de estudos para uma ou mais disciplinas com pelo menos 3 tópicos e uma data de prova definida, e visualizar o cronograma gerado.
-- [ ] O usuário deve ser capaz de atualizar o status de conclusão de uma sessão de estudo.
-- [ ] O usuário deve ser capaz de visualizar o progresso de um plano de estudos.
-- [ ] O usuário deve ser capaz de acessar o dashboard para acompanhar seu progresso e visualizar seus demais planos de estudos.
+- [X] O usuário deve ser capaz de criar um plano de estudos para uma ou mais disciplinas com pelo menos 3 tópicos e uma data de prova definida, e visualizar o cronograma gerado.
+- [X] O usuário deve ser capaz de atualizar o status de conclusão de uma sessão de estudo.
+- [X] O usuário deve ser capaz de visualizar o progresso de um plano de estudos.
+- [X] O usuário deve ser capaz de acessar o dashboard para acompanhar seu progresso e visualizar seus demais planos de estudos.
 
 ---
 
@@ -286,12 +286,13 @@ src/test/
 
 ## 11. Histórico de revisões
 
-| Versão | Data       | Descrição                              |
-|--------|------------|----------------------------------------|
-| 1.0    | 18/05/2026 | Versão inicial                         |
-| 1.1    | 20/05/2026 | Atualização da estrutura de pacotes    |
-| 1.2    | 20/05/2026 | Atualização do planejamento de sprints |
-| 1.3    | 21/05/2026 | Atualização do diagrama ER             |
-| 1.4    | 22/05/2026 | Atualização da estrutura de pacotes    |
+| Versão | Data       | Descrição                                          |
+|--------|------------|----------------------------------------------------|
+| 1.0    | 18/05/2026 | Versão inicial                                     |
+| 1.1    | 20/05/2026 | Atualização da estrutura de pacotes                |
+| 1.2    | 20/05/2026 | Atualização do planejamento de sprints             |
+| 1.3    | 21/05/2026 | Atualização do diagrama ER                         |
+| 1.4    | 22/05/2026 | Atualização da estrutura de pacotes                |
+| 1.5    | 11/06/2026 | Atualização do planejamento de sprints e do RF-012 |
 
 
