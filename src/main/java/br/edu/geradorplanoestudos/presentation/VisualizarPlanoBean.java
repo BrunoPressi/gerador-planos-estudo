@@ -45,7 +45,17 @@ public class VisualizarPlanoBean implements Serializable {
         scheduleModel = new DefaultScheduleModel();
         sessaoEstudoService.marcarSessoesComoAtrasada();
         carregarSessoes();
+        carregarSessoesNaoAlocadas();
         carregarProvas();
+        if (sessoesSemAlocacao.size() > 0) {
+            FacesMessage message = new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Atenção!!",
+                    "Há sessões sem alocação no plano devido a falta de disponibilidade!!"
+            );
+
+            FacesContext.getCurrentInstance().addMessage(null, message);
+        }
     }
 
     public void recalcularPlano() {
