@@ -39,6 +39,8 @@ public class GeradorPlanoService {
     @Inject
     PlanoEstudoMapper mapper;
 
+    private static final LocalDate DATA_SEM_LOCACAO = LocalDate.of(9999, 12, 31);
+
     /**
      * Gera um novo Plano de Estudos através do Algoritmo Guloso (Greedy Approach) em Duas Etapas.
      * * O algoritmo organiza os tópicos sequencialmente através dos dias disponíveis.
@@ -147,128 +149,146 @@ public class GeradorPlanoService {
     }
 
     /**
-     * Recalcula o cronograma aplicando o Efeito Dominó.
-     * Encontra a primeira sessão atrasada de cada tópico e reagenda ela e todas as subsequentes
-     * daquele tópico, utilizando a abordagem de Duas Etapas para evitar Starvation.
+     * Recalcula todos os planos de estudo do usuário que possuem sessões de estudo pendentes e atrasadas.
+     * As sessões atrasadas e as futuras sessões pendentes do plano são reorganizadas a partir da data atual,
+     * tentando encontrar novos horários disponíveis.
      */
     @Transactional
-    public void recalcularPlano(Long planoId) {
+    public void recalcularPlanosComSessoesAtrasadas() {
         Long usuarioId = getUsuarioLogadoId();
-        PlanoEstudo plano = planoRepository.findById(planoId, usuarioId);
-        if (plano == null) {
-            throw new IllegalArgumentException("Plano não encontrado ou não pertence ao usuário.");
+        List<PlanoEstudo> planosDoUsuario = planoRepository.findByUsuarioId(usuarioId);
+
+        if (planosDoUsuario.isEmpty()) {
+            throw new IllegalStateException("O usuário não possui planos de estudo para recalcular.");
         }
 
+        // Mapear capacidade por dia (Convertendo horas para minutos)
         List<Disponibilidade> disponibilidades = disponibilidadeRepository.findByUsuarioId(usuarioId);
         if (disponibilidades.isEmpty()) {
-            throw new IllegalArgumentException("A disponibilidade de horários não foi configurada para o usuário.");
+            throw new IllegalStateException("A disponibilidade de horários não foi configurada para o usuário.");
         }
-
         Map<DayOfWeek, Integer> capacidadePorDia = disponibilidades.stream()
                 .collect(Collectors.toMap(Disponibilidade::getDiaSemana, d -> (int) (d.getHorasDisponiveis() * 60)));
 
-        boolean possuiAtrasadas = plano.getSessoes().stream().anyMatch(s -> s.getStatus() == StatusSessao.ATRASADA);
-        if (!possuiAtrasadas) {
-            throw new RuntimeException("Não há sessões atrasadas para recalcular o plano!");
-        }
-
-        // 1. Identificar o nível do atraso por tópico (Qual foi a 1ª sessão que atrasou?)
-        Map<Long, Integer> menorOrdinalAtrasadoPorTopico = new HashMap<>();
-        for (SessaoEstudo s : plano.getSessoes()) {
-            if (s.getStatus() == StatusSessao.ATRASADA) {
-                menorOrdinalAtrasadoPorTopico.merge(s.getTopico().getId(), s.getTipo().ordinal(), Math::min);
-            }
-        }
-
-        // 2. Aplicar o Efeito Dominó: Coletar a sessão atrasada E TODAS as subsequentes do mesmo tópico
-        List<SessaoEstudo> iniciaisParaReagendar = new ArrayList<>();
-        Map<Long, List<SessaoEstudo>> revisoesParaReagendarPorTopico = new HashMap<>();
-        List<SessaoEstudo> todasParaReagendar = new ArrayList<>();
-
-        for (SessaoEstudo s : plano.getSessoes()) {
-            Long topicoId = s.getTopico().getId();
-            if (menorOrdinalAtrasadoPorTopico.containsKey(topicoId)) {
-                if (s.getTipo().ordinal() >= menorOrdinalAtrasadoPorTopico.get(topicoId)) {
-                    todasParaReagendar.add(s);
-                    if (s.getTipo() == TipoSessao.INICIAL) {
-                        iniciaisParaReagendar.add(s);
-                    } else {
-                        revisoesParaReagendarPorTopico.computeIfAbsent(topicoId, k -> new ArrayList<>()).add(s);
-                    }
-                }
-            }
-        }
-
-        // 3. Liberar o tempo ocupado
+        // Mapa global de ocupação do usuário
         Map<LocalDate, Integer> minutosOcupados = new HashMap<>();
         preencherHorariosComSessoesExistentes(minutosOcupados, usuarioId);
-        liberarTempoSessoes(todasParaReagendar, minutosOcupados);
 
         LocalDate hoje = LocalDate.now();
 
-        // Armazena a data real da última sessão alocada para basear as revisões
-        Map<Long, LocalDate> dataBaseParaRevisao = new HashMap<>();
+        for (PlanoEstudo plano : planosDoUsuario) {
+            Set<Topico> topicosParaRecalcular = plano.getSessoes().stream()
+                    .filter(s -> s.getStatus() == StatusSessao.ATRASADA && s.getDataAgendada().isBefore(hoje))
+                    .map(SessaoEstudo::getTopico)
+                    .collect(Collectors.toSet());
 
-        // --- ETAPA 1: Reagendar INICIAIS Atrasados ---
-        iniciaisParaReagendar.sort(Comparator.comparing(s -> s.getTopico().getDisciplina().getDataProva()));
-
-        for (SessaoEstudo sessao : iniciaisParaReagendar) {
-            LocalDate limite = sessao.getTopico().getDisciplina().getDataProva();
-            LocalDate diaAlocado = encontrarProximoDiaDisponivel(hoje, limite, sessao.getDuracaoMinutos(), capacidadePorDia, minutosOcupados);
-
-            if (diaAlocado != null) {
-                sessao.setDataAgendada(diaAlocado);
-                sessao.setStatus(StatusSessao.PENDENTE);
-                alocarTempo(diaAlocado, sessao.getDuracaoMinutos(), minutosOcupados);
-                dataBaseParaRevisao.put(sessao.getTopico().getId(), diaAlocado);
-            } else {
-                sessao.setStatus(StatusSessao.SEM_LOCACAO);
+            if (topicosParaRecalcular.isEmpty()) {
+                throw new IllegalArgumentException("Não há sessões atrasadas para recalcular");
             }
-        }
 
-        // --- ETAPA 2: Reagendar Revisões Afetadas (Spaced Repetition Dinâmico) ---
-        int[] intervalosRevisao = {1, 6, 8, 15}; // R1, R2, R3, R4
+            List<SessaoEstudo> sessoesIniciaisParaReagendar = new ArrayList<>();
+            List<SessaoEstudo> sessoesRevisaoParaReagendar = new ArrayList<>();
+            Map<Topico, LocalDate> novasDatasBase = new HashMap<>();
 
-        for (Map.Entry<Long, List<SessaoEstudo>> entry : revisoesParaReagendarPorTopico.entrySet()) {
-            Long topicoId = entry.getKey();
-            List<SessaoEstudo> revisoes = entry.getValue();
-            revisoes.sort(Comparator.comparingInt(s -> s.getTipo().ordinal()));
+            for (Topico topico : topicosParaRecalcular) {
+                List<SessaoEstudo> sessoesDoTopico = plano.getSessoes().stream()
+                        .filter(s -> s.getTopico().equals(topico))
+                        .collect(Collectors.toList());
 
-            LocalDate dataBase = dataBaseParaRevisao.get(topicoId);
-            if (dataBase == null) {
-                int menorOrdinal = menorOrdinalAtrasadoPorTopico.get(topicoId);
-                dataBase = plano.getSessoes().stream()
-                        .filter(s -> s.getTopico().getId().equals(topicoId) && s.getTipo().ordinal() == (menorOrdinal - 1))
+                List<SessaoEstudo> sessoesConcluidas = sessoesDoTopico.stream()
+                        .filter(s -> s.getStatus() == StatusSessao.CONCLUIDA)
+                        .collect(Collectors.toList());
+
+                List<SessaoEstudo> sessoesAtrasadas = sessoesDoTopico.stream()
+                        .filter(s -> s.getStatus() == StatusSessao.ATRASADA || s.getDataAgendada().equals(LocalDate.now()))
+                        .collect(Collectors.toList());
+
+                List<SessaoEstudo> sessoesRevisao = sessoesDoTopico.stream()
+                        .filter(this::isRevisao)
+                        .collect(Collectors.toList());
+
+                List<SessaoEstudo> sessoesParaApagar = sessoesDoTopico.stream()
+                        .filter(s -> s.getStatus() != StatusSessao.CONCLUIDA)
+                        .collect(Collectors.toList());
+
+                liberarTempoSessoes(sessoesParaApagar, minutosOcupados);
+                plano.getSessoes().removeAll(sessoesParaApagar);
+                if (!sessoesAtrasadas.isEmpty()) {
+                    sessaoEstudoRepository.deleteBySessoes(sessoesAtrasadas);
+                }
+
+                LocalDate dataBase = sessoesConcluidas.stream()
                         .map(SessaoEstudo::getDataAgendada)
-                        .findFirst()
-                        .orElse(hoje);
+                        .max(LocalDate::compareTo)
+                        .orElse(null);
+                novasDatasBase.put(topico, dataBase);
+
+                boolean inicialConcluida = sessoesConcluidas.stream().anyMatch(s -> s.getTipo() == TipoSessao.INICIAL);
+                if (!inicialConcluida) {
+                    sessoesIniciaisParaReagendar.add(new SessaoEstudo(null, TipoSessao.INICIAL, 60, topico, plano));
+                }
+
+                TipoSessao[] tiposRevisao = {TipoSessao.REVISAO_1, TipoSessao.REVISAO_2, TipoSessao.REVISAO_3, TipoSessao.REVISAO_4};
+                for (TipoSessao tipo : tiposRevisao) {
+                    boolean revisaoConcluida = sessoesConcluidas.stream().anyMatch(s -> s.getTipo() == tipo);
+                    if (!revisaoConcluida) {
+                        sessoesRevisaoParaReagendar.add(new SessaoEstudo(null, tipo, 30, topico, plano));
+                    }
+                }
             }
 
-            for (SessaoEstudo sessao : revisoes) {
-                LocalDate limite = sessao.getTopico().getDisciplina().getDataProva();
-                int indexIntervalo = sessao.getTipo().ordinal() - 1;
+            // Etapa 1: Agendar todas as sessões iniciais primeiro
+            for (SessaoEstudo sessaoInicial : sessoesIniciaisParaReagendar) {
+                LocalDate dataLimite = sessaoInicial.getTopico().getDisciplina().getDataProva();
+                LocalDate novaData = encontrarProximoDiaDisponivel(hoje, dataLimite, sessaoInicial.getDuracaoMinutos(), capacidadePorDia, minutosOcupados);
 
-                LocalDate dataInicioBusca = dataBase.plusDays(intervalosRevisao[indexIntervalo]);
-
-                if (dataInicioBusca.isAfter(limite)) {
-                    sessao.setStatus(StatusSessao.SEM_LOCACAO);
-                    continue;
-                }
-
-                LocalDate diaAlocado = encontrarProximoDiaDisponivel(dataInicioBusca, limite, sessao.getDuracaoMinutos(), capacidadePorDia, minutosOcupados);
-
-                if (diaAlocado != null) {
-                    sessao.setDataAgendada(diaAlocado);
-                    sessao.setStatus(StatusSessao.PENDENTE);
-                    alocarTempo(diaAlocado, sessao.getDuracaoMinutos(), minutosOcupados);
-                    dataBase = diaAlocado;
+                if (novaData != null) {
+                    sessaoInicial.setDataAgendada(novaData);
+                    sessaoInicial.setStatus(StatusSessao.PENDENTE);
+                    alocarTempo(novaData, sessaoInicial.getDuracaoMinutos(), minutosOcupados);
+                    novasDatasBase.put(sessaoInicial.getTopico(), novaData);
                 } else {
-                    sessao.setStatus(StatusSessao.SEM_LOCACAO);
+                    sessaoInicial.setStatus(StatusSessao.SEM_LOCACAO);
+                    sessaoInicial.setDataAgendada(DATA_SEM_LOCACAO);
                 }
+                plano.addSessao(sessaoInicial);
+            }
+
+            // Etapa 2: Agendar as sessões de revisão
+            int[] intervalosRevisao = {1, 6, 8, 15};
+            sessoesRevisaoParaReagendar.sort(Comparator.comparing(SessaoEstudo::getTipo));
+
+            for (SessaoEstudo sessaoRevisao : sessoesRevisaoParaReagendar) {
+                LocalDate dataBase = novasDatasBase.get(sessaoRevisao.getTopico());
+                if (dataBase != null) {
+                    int idx = sessaoRevisao.getTipo().ordinal() - 1;
+                    LocalDate target = dataBase.plusDays(intervalosRevisao[idx]);
+                    LocalDate dataLimite = sessaoRevisao.getTopico().getDisciplina().getDataProva();
+
+                    if (target.isAfter(dataLimite)) {
+                        sessaoRevisao.setStatus(StatusSessao.SEM_LOCACAO);
+                        sessaoRevisao.setDataAgendada(DATA_SEM_LOCACAO);
+                        novasDatasBase.remove(sessaoRevisao.getTopico()); 
+                    } else {
+                        LocalDate novaData = encontrarProximoDiaDisponivel(target, dataLimite, sessaoRevisao.getDuracaoMinutos(), capacidadePorDia, minutosOcupados);
+                        if (novaData != null) {
+                            sessaoRevisao.setDataAgendada(novaData);
+                            sessaoRevisao.setStatus(StatusSessao.PENDENTE);
+                            alocarTempo(novaData, sessaoRevisao.getDuracaoMinutos(), minutosOcupados);
+                            novasDatasBase.put(sessaoRevisao.getTopico(), novaData);
+                        } else {
+                            sessaoRevisao.setStatus(StatusSessao.SEM_LOCACAO);
+                            sessaoRevisao.setDataAgendada(DATA_SEM_LOCACAO);
+                            novasDatasBase.remove(sessaoRevisao.getTopico());
+                        }
+                    }
+                } else {
+                    sessaoRevisao.setStatus(StatusSessao.SEM_LOCACAO);
+                    sessaoRevisao.setDataAgendada(DATA_SEM_LOCACAO);
+                }
+                plano.addSessao(sessaoRevisao);
             }
         }
-
-        planoRepository.persist(plano);
     }
 
     /**
@@ -294,10 +314,12 @@ public class GeradorPlanoService {
      */
     private void liberarTempoSessoes(List<SessaoEstudo> sessoes, Map<LocalDate, Integer> minutosOcupados) {
         for (SessaoEstudo sessao : sessoes) {
-            minutosOcupados.merge(
-                    sessao.getDataAgendada(),
-                    sessao.getDuracaoMinutos(),
-                    (atual, liberado) -> Math.max(0, atual - liberado));
+            if (sessao.getDataAgendada() != null) {
+                minutosOcupados.merge(
+                        sessao.getDataAgendada(),
+                        sessao.getDuracaoMinutos(),
+                        (atual, liberado) -> Math.max(0, atual - liberado));
+            }
         }
     }
 
@@ -318,6 +340,10 @@ public class GeradorPlanoService {
         for (SessaoEstudo sessao : sessoesExistentes) {
             alocarTempo(sessao.getDataAgendada(), sessao.getDuracaoMinutos(), minutosOcupados);
         }
+    }
+
+    private boolean isRevisao(SessaoEstudo sessao) {
+        return sessao.getTipo().equals(TipoSessao.REVISAO_1) || sessao.getTipo().equals(TipoSessao.REVISAO_2) || sessao.getTipo().equals(TipoSessao.REVISAO_3) || sessao.getTipo().equals(TipoSessao.REVISAO_4);
     }
 
     private Usuario getUsuarioLogado() {

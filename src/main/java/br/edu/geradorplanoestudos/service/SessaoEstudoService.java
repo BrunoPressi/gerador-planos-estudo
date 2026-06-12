@@ -55,7 +55,7 @@ public class SessaoEstudoService {
         List<SessaoEstudo> sessaoEstudos = repository.findAllByUsuarioId(getUsuarioLogadoId());
 
         for(SessaoEstudo sessao : sessaoEstudos) {
-            if (sessao.getDataAgendada().isBefore(LocalDate.now())) {
+            if (sessao.getDataAgendada().isBefore(LocalDate.now()) && sessao.getStatus() != StatusSessao.CONCLUIDA) {
                 sessao.setStatus(StatusSessao.ATRASADA);
                 repository.update(sessao);
             }

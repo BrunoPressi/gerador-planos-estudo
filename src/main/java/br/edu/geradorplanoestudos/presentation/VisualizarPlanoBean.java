@@ -61,7 +61,7 @@ public class VisualizarPlanoBean implements Serializable {
     public void recalcularPlano() {
         try {
             Long planoId = sessaoEstudoDTOS.getFirst().planoId();
-            geradorPlanoService.recalcularPlano(planoId);
+            geradorPlanoService.recalcularPlanosComSessoesAtrasadas();
             scheduleModel = new DefaultScheduleModel();
             carregarSessoes();
             carregarProvas();
@@ -90,7 +90,7 @@ public class VisualizarPlanoBean implements Serializable {
         
         for (SessaoEstudoDTO sessao : sessoes) {
 
-            if (sessao.status().equals(StatusSessao.SEM_LOCACAO)) {
+            if (sessao.status().equals(StatusSessao.SEM_LOCACAO) || sessao.dataAgendada() == null) {
                 break;
             }
 

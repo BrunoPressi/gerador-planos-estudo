@@ -128,7 +128,7 @@ public class DisciplinaBean implements Serializable {
         }
         try {
             Integer ordem = (topicoId == null) ? topicosSelecionados.size() + 1 : ordemTopico;
-            TopicoDTO novoTopico = new TopicoDTO(topicoId, nomeTopico, descricaoTopico, ordem);
+            TopicoDTO novoTopico = new TopicoDTO(topicoId, nomeTopico, descricaoTopico, ordem, null);
             topicoService.salvar(id, novoTopico);
             topicosSelecionados = topicoService.listarPorDisciplina(id);
             topicoId = null;

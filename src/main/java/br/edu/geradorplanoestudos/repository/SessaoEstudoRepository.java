@@ -79,5 +79,14 @@ public class SessaoEstudoRepository {
                 .setParameter("usuarioId", usuarioId)
                 .setParameter("status", StatusSessao.CONCLUIDA)
                 .getResultList();
+    }
+
+    public void deleteBySessoes(List<SessaoEstudo> sessoes) {
+        if (sessoes == null || sessoes.isEmpty()) {
+            return;
         }
+        em.createQuery("DELETE FROM SessaoEstudo s WHERE s IN :sessoes")
+          .setParameter("sessoes", sessoes)
+          .executeUpdate();
+    }
 }
