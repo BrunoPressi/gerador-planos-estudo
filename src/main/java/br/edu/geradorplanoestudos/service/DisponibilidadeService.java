@@ -56,16 +56,6 @@ public class DisponibilidadeService {
         return mapper.toDTO(disponibilidade);
     }
 
-    public DisponibilidadeDTO buscarPorId(Long id) {
-        Disponibilidade entity = repository.findById(id, getUsuarioLogadoId());
-
-        if (entity== null) {
-            throw new EntityNotFoundException("Diponibilidade não encontrada");
-        }
-
-        return mapper.toDTO(entity);
-    }
-
     public List<DisponibilidadeDTO> buscarPorUsuarioId() {
         return repository.findByUsuarioId(getUsuarioLogadoId()).stream()
                 .map(mapper::toDTO)

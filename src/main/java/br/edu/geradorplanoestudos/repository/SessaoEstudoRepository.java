@@ -56,21 +56,6 @@ public class SessaoEstudoRepository {
         return em.merge(sessaoEstudo);
     }
 
-    public long countByDisciplina(Disciplina disciplina) {
-        String jpql = "SELECT COUNT(s) FROM SessaoEstudo s WHERE s.topico.disciplina = :disciplina";
-        return em.createQuery(jpql, Long.class)
-                .setParameter("disciplina", disciplina)
-                .getSingleResult();
-    }
-
-    public long countByDisciplinaAndStatus(Disciplina disciplina, StatusSessao status) {
-        String jpql = "SELECT COUNT(s) FROM SessaoEstudo s WHERE s.topico.disciplina = :disciplina AND s.status = :status";
-        return em.createQuery(jpql, Long.class)
-                .setParameter("disciplina", disciplina)
-                .setParameter("status", status)
-                .getSingleResult();
-    }
-
     public List<LocalDate> findDistinctConcludedDatesByUsuario(Long usuarioId) {
         String jpql = "SELECT DISTINCT s.dataAgendada FROM SessaoEstudo s " +
                 "WHERE s.plano.usuario.id = :usuarioId AND s.status = :status " +

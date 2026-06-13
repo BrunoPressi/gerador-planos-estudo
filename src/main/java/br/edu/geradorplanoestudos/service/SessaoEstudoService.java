@@ -26,12 +26,6 @@ public class SessaoEstudoService {
     @Inject
     PlanoEstudoMapper mapper;
 
-    public List<SessaoEstudoDTO> buscarSessoesPorDataEUsuario(LocalDate data) {
-        return repository.findByDataAgendadaAndUsuarioId(data, getUsuarioLogadoId()).stream()
-                .map(mapper::toDTO)
-                .collect(Collectors.toList());
-    }
-
     public List<SessaoEstudoDTO> buscarTodasSessoesPorUsuario() {
         return repository.findAllByUsuarioId(getUsuarioLogadoId()).stream()
                 .map(mapper::toDTO)

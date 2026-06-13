@@ -31,12 +31,6 @@ public class DisponibilidadeRepository {
                  .setParameter("usuarioId", usuarioId)
                  .getResultList();
     }
-    
-    public List<Disponibilidade> listAll(Long usuarioId) {
-        return em.createQuery("SELECT d FROM Disponibilidade d WHERE d.usuario.id = :usuarioId", Disponibilidade.class)
-                .setParameter("usuarioId", usuarioId)
-                .getResultList();
-    }
 
     public void delete(Disponibilidade disponibilidade) {
         em.remove(em.contains(disponibilidade) ? disponibilidade : em.merge(disponibilidade));

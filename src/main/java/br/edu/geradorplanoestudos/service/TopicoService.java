@@ -64,16 +64,6 @@ public class TopicoService {
                 .collect(Collectors.toList());
     }
 
-    public TopicoDTO buscarPorId(Long id) {
-        Topico entity = topicoRepository.findById(id, getUsuarioLogado().getId());
-
-        if (entity == null) {
-            throw new EntityNotFoundException("Tópico não encontrado");
-        }
-
-        return mapper.toDTO(entity);
-    }
-
     @Transactional
     public void excluir(Long id) {
         Topico entity = topicoRepository.findById(id, getUsuarioLogado().getId());

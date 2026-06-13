@@ -255,7 +255,7 @@ public class GeradorPlanoService {
             }
 
             // Etapa 2: Agendar as sessões de revisão
-            int[] intervalosRevisao = {1, 6, 8, 15};
+            int[] intervalosRevisao = {2, 5, 7, 9};
             sessoesRevisaoParaReagendar.sort(Comparator.comparing(SessaoEstudo::getTipo));
 
             for (SessaoEstudo sessaoRevisao : sessoesRevisaoParaReagendar) {
