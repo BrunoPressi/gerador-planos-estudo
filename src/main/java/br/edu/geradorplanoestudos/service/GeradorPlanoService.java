@@ -98,7 +98,9 @@ public class GeradorPlanoService {
         for (Disciplina disciplina : disciplinas) {
             List<Topico> topicos = new ArrayList<>(disciplina.getTopicos());
 
-            if (topicos.isEmpty()) continue;
+            if (topicos.isEmpty()) {
+                throw new IllegalArgumentException("A disciplina selecionada " + "`" +disciplina.getNome() + "`" + " não possui tópicos cadastrados.");
+            }
 
             // Ordenar tópicos por sua ordem lógica de aprendizado
             topicos.sort(Comparator.comparing(Topico::getOrdem));
