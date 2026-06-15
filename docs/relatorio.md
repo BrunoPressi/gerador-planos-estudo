@@ -4,13 +4,13 @@
 
 ## Identificação
 
-| Campo | Valor                                                                        |
-|---|------------------------------------------------------------------------------|
-| **Nome do projeto** | Gerador de Planos de Estudo                                                  |
-| **Aluno** | Bruno Pressi                                                                 |
-| **Repositório** | `https://github.com/profdiegoinacio/ads175-26pl1-trabalho-final-BrunoPressi` |
-| **Período** | Maio/2026 - Julho/2026                                                       |
-| **Vídeo de apresentação** | _(link após entrega)_                                                        |
+| Campo | Valor                                                                      |
+|---|----------------------------------------------------------------------------|
+| **Nome do projeto** | Gerador de Planos de Estudo                                                |
+| **Aluno** | Bruno Pressi                                                               |
+| **Repositório** | https://github.com/profdiegoinacio/ads175-26pl1-trabalho-final-BrunoPressi |
+| **Período** | Maio/2026 - Julho/2026                                                     |
+| **Vídeo de apresentação** | https://www.youtube.com/watch?v=DnefThaAXrI                                                      |
 
 ---
 
@@ -38,7 +38,7 @@
 
 - Gemini Code Assist
 - GitHub Copilot
-- Spec-Kit 
+- Spec-Kit
 - Maven
 
 ### 1.4 Configuração do banco de dados
@@ -180,7 +180,7 @@ Usuário: postgres
   Execute a próxima tarefa pendente listada no `tasks.md`.
   Escreva o código necessário garantindo que ele não viole as regras da nossa constituição. Pare a execução assim que terminar esta única tarefa e aguarde minha revisão...
   ```
-  
+
 - Trecho da resposta aproveitado:
   O assistente orquestrou em etapas, iniciando com a implementação de um teste de validação TDD e finalizando com a criação de um algoritmo Guloso (*Greedy Approach*) em `GeradorPlanoService` para agendar os tópicos obedecendo aos dias e limites de horas configurados pelo usuário, juntamente da técnica de repetição espaçada.
 
@@ -227,13 +227,21 @@ Usuário: postgres
 - Evidência no repositório (commit ou arquivo): `GeradorPlanoService.java`, `VisualizarPlanoBean.java`, `DashboardBean.java`, `visualizar.xhtml`, `index.xhtml`.
 - Como validou (teste, execução, revisão de código): Execução e revisão de código.
 
+---
+
+#### Sprint 5
+
+> Não foi utilizado IA.
+
+---
+
 
 ### 2.3 Reflexão final sobre o uso de IA
 
-O uso da IA (Gemini CLI) não apenas acelerou o desenvolvimento vertiginosamente, mas garantiu a aplicação coesa de um padrão arquitetural estrito ao longo de todos os artefatos. 
-A capacidade do agente de internalizar a Constituição do projeto (`constitution.md`) evitou desvios comuns. Ela foi indispensável ao traduzir os requisitos complexos 
-(repetição espaçada e algoritmos de escalonamento) diretamente em código testável de alta qualidade. Houve pouco ou nenhum atrapalho técnico; no entanto, 
-exigiu do desenvolvedor uma revisão criteriosa e um direcionamento atômico (tarefa a tarefa) para evitar over-engineering. Aprendi que orquestrar a IA em 
+O uso da IA (Gemini CLI) não apenas acelerou o desenvolvimento vertiginosamente, mas garantiu a aplicação coesa de um padrão arquitetural estrito ao longo de todos os artefatos.
+A capacidade do agente de internalizar a Constituição do projeto (`constitution.md`) evitou desvios comuns. Ela foi indispensável ao traduzir os requisitos complexos
+(repetição espaçada e algoritmos de escalonamento) diretamente em código testável de alta qualidade. Houve pouco ou nenhum atrapalho técnico; no entanto,
+exigiu do desenvolvedor uma revisão criteriosa e um direcionamento atômico (tarefa a tarefa) para evitar over-engineering. Aprendi que orquestrar a IA em
 passos incrementais com testes validadores resulta em um software extremamente sólido.
 
 ---
@@ -249,9 +257,9 @@ passos incrementais com testes validadores resulta em um software extremamente s
 
 #### 3.1.1 O que foi desenvolvido
 
-- Elaboração do Documento de Visão e entendimento do domínio do projeto escolhido. 
+- Elaboração do Documento de Visão e entendimento do domínio do projeto escolhido.
 - Análise do documento projetos-sugeridos.md e escolha do tema "Gerador de Planos de Estudo".
-- Elaboração da primeira versão do docs/visao.md, definindo o problema, escopo, stakeholders, perfis de usuário e restrições. 
+- Elaboração da primeira versão do docs/visao.md, definindo o problema, escopo, stakeholders, perfis de usuário e restrições.
 - Utilização do assistente de IA para refinar as seções do Documento de Visão, especialmente na criação de personas detalhadas e na definição de um escopo negativo claro.
 
 #### 3.1.2 Decisões técnicas tomadas
@@ -397,6 +405,33 @@ passos incrementais com testes validadores resulta em um software extremamente s
 
 - Polimento final de interface, revisão de conformidade arquitetural estrita e gravação do vídeo.
 
+---
+
+### Sprint 5
+
+**Período:** de 10/06/2026 a 17/06/2026  
+**Objetivo da sprint:** Implementação do RFC-001, finalização do projeto e gravação do vídeo
+
+#### 3.3.1 O que foi desenvolvido
+
+- Adaptação da lógica de recalcular o plano de estudo em `GeradorPlanoService` para não alocar no cronograma sessões que ultrapassem o plano de disponibilidade
+  diária configurada pelo usuário.
+- Adaptação da lógica de recalcular o plano de estudo em `GeradorPlanoService` para definir o status de sessões não alocadas como `SEM_ALOCACAO`.
+- Criação de um botão na view `visualizar.xhtml` que ao ser acionada exibe um `dialog` com todas as sessões não alocadas, contendo: nome da disciplina,
+  nome do tópico, duração e tipo da sessão.
+- Criação de um alerta que é exibido na view `visualizar.xhtml` ao detectar uma ou mais sessões não alocadas no plano de estudos.
+
+#### 3.3.2 Decisões técnicas tomadas
+
+| Decisão                                                                            | Alternativas consideradas            | Justificativa                                                                                                                                                  | Risco ou consequência                                                                                                                                                                        |
+|------------------------------------------------------------------------------------|--------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Classificar sessões que não foram alocadas no plano recalculado como 'SEM_ALOCACAO' | Empilhar/ignorar essas sessões       | Ser realista e transparente com o plano de estudo gerado para o usuário, sinalizando sessões que não foram marcadas no cronograma por falta de disponibilidade | Caso o usuário atrase muitas sessões ou o prazo até a prova seja curto, o plano de estudo gerado não conseguirá cobrir todos os tópicos definidos e nem gerar as datas de revisões espaçadas |
+
+#### 3.3.3 Dificuldades encontradas
+
+> Sem dificuldades encontradas.
+
+---
 
 ## 4. Arquitetura — decisões e evolução
 
@@ -412,33 +447,34 @@ Nenhum desvio foi adotado até o momento. A arquitetura exigida através do `con
 
 ## 5. Resposta ao RFC
 
-> **Preencha esta seção quando o professor publicar o arquivo `docs/rfc-001.md`.** Registre aqui sua experiência com a mudança de requisito antes de commitar qualquer código novo.
-
 ### 5.1 Análise de impacto (antes do código)
 
-| Aspecto | Descrição |
-|---|---|
-| **O que o RFC pede** | |
-| **Camadas afetadas** | |
-| **Entidades / tabelas impactadas** | |
-| **Esforço estimado** | |
-| **Decisão** | _(aceitar integralmente / aceitar parcialmente / recusar — com justificativa)_ |
+| Aspecto | Descrição                                                                                                                                                                                                                                                                                                                           |
+|---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **O que o RFC pede** | Garantir que ao recalcular um plano de estudo, o novo cronograma respeite a disponibilidade diária configurada pelo usuário sem que as sessões atrasadas excedam as horas diárias disponíveis e que sessões que não forem marcadas no cronograma fiquem com o status de 'SEM_ALOCACAO' sendo exibidas fora do cronograma de estudos |
+| **Camadas afetadas** | Model (Entidade), Service, Presentation                                                                                                                                                                                                                                                                                                 |
+| **Entidades / tabelas impactadas** | `SessaoEstudo` (adição do novo valor `SEM_ALOCACAO` ao enum `StatusSessao`)                                                                                                                                                                                                                                                        |
+| **Esforço estimado** | Médio                                                                                                                                                                                                                                                                                                                               |
+| **Decisão** | Aceitar integralmente                                                                                                                                                                                                                                                                                                               |
 
 ### 5.2 Estratégia de implementação
 
-> Como você vai absorver a mudança sem comprometer o que já funciona?
+- Eu vou apenas adaptar o algoritmo de recálculo para verificar se determinada sessão de estudo atrasada cabe em determinado dia sem exceder a
+  disponibilidade configurada pelo usuário, caso não, a sessão é marcada e se ela exceder a disponibilidade e não for possível encaixar
+  em algum dia do cronograma até a data da prova, então ela ficará marcada como 'SEM_ALOCACAO' e não será exibida no cronograma. O usuário
+  será notificado de quantas sessões estão sem alocação e poderá visualizar as mesmas.
 
-- 
-- 
 
 ### 5.3 Reflexão após a implementação
 
-> O que o PRD ou a arquitetura original facilitou ou dificultou a absorção da mudança?
-
--
--
-
-
+- A arquitetura em camadas facilitou a implementação da mudança, pois, foram feitas mudanças
+  apenas na camada referente a lógica de negócio central da aplicação `GeradorPlanoService` sem
+  comprometer as demais camadas da aplicação, essa definição de responsabilidades claras para cada
+  camada do projeto, com certeza, facilita aplicar mudanças solicitadas referente aos requisitos
+  definidos no PRD.
+- A implementação também reforçou a importância de pensar na experiência do usuário em cenários de falha.
+  Em vez de simplesmente gerar um plano irrealista, o sistema agora comunica o problema de forma transparente,
+  dando ao usuário o controle e a informação necessária para ajustar suas expectativas ou sua disponibilidade.
 
 ---
 
@@ -446,47 +482,50 @@ Nenhum desvio foi adotado até o momento. A arquitetura exigida através do `con
 
 ### 6.1 O que funcionou bem
 
-> O que você faria da mesma forma se recomeçasse o projeto?
+> Arquitetura em Camadas (Service, Repository, Presentation): A decisão de seguir estritamente a arquitetura em camadas, comunicando-se via DTOs, foi fundamental para o sucesso do projeto. Isso ficou evidente durante a implementação do RFC-001, onde uma mudança complexa na regra de negócio (GeradorPlanoService) foi aplicada com impacto mínimo nas outras camadas, facilitando a manutenção e a evolução do código.
+> Stack Tecnológica (Quarkus, Jakarta EE, PrimeFaces): O Quarkus provou ser uma excelente escolha, com seu modo de desenvolvimento ao vivo (live coding) agilizando drasticamente o ciclo de feedback. O uso de padrões Jakarta EE (CDI, JPA, JSF) forneceu uma base sólida e bem documentada, enquanto o PrimeFaces permitiu a criação de uma interface de usuário rica e interativa, como o calendário de estudos, com um esforço relativamente baixo.
+> Desenvolvimento Guiado por Especificação (SDD com Spec-Kit): A metodologia SDD, orquestrada pelo Spec-Kit e pelo agente de IA, foi crucial para manter o foco. Ter a "Constituição" e os planos de cada sprint como uma fonte da verdade evitou desvios arquiteturais e garantiu que o código desenvolvido estivesse sempre alinhado aos requisitos e às boas práticas definidas no início do projeto.
 
 - 
 - 
 
 ### 6.2 O que faria diferente
 
-> Quais decisões técnicas ou de processo você mudaria?
+> Abordagem do Algoritmo de Agendamento: A abordagem Greedy (gulosa) foi eficaz para uma primeira versão, mas ela busca uma solução localmente ótima, o que pode levar a um "empilhamento" de sessões próximo à data da prova se a disponibilidade do usuário for muito restrita. Se fosse refazer o projeto, exploraria algoritmos de Constraint Programming (Programação por Restrição) ou mesmo um sistema de pontuação heurística, que poderiam distribuir as sessões de forma mais equilibrada, considerando "custos" como estudar o mesmo tópico em dias seguidos ou exceder um limite de horas ideal.
+> Feedback da UI em Falhas de Agendamento: Em vez de apenas listar as sessões SEM_LOCACAO no final, a interface poderia ser mais proativa. Uma melhoria seria, durante a geração do plano, destacar visualmente no calendário os dias em que o agendamento falhou e sugerir ao usuário aumentar sua disponibilidade nesses dias específicos, tornando a ferramenta mais um assistente do que apenas um gerador.
 
-- 
-- 
+-
+-
 
 ### 6.3 Principais aprendizados
 
-> Quais conceitos, ferramentas ou práticas você não dominava antes e agora se sente confortável usando?
+> Domínio Técnico Aprofundado: Além de aprender a usar as tecnologias, o projeto me forçou a entender seus detalhes. Tive que lidar com o gerenciamento de cache de primeiro nível (L1) do Hibernate para garantir a integridade dos testes, modelar relacionamentos complexos com JPA (@ManyToMany) e entender o ciclo de vida do JSF para controlar o comportamento de componentes PrimeFaces, como os modais.
+> A Realidade da Manutenção de Software: A implementação do RFC-001 foi a simulação mais realista de como o software evolui. Requisitos mudam, e uma arquitetura bem definida não é um luxo, mas uma necessidade para que o sistema possa se adaptar sem quebrar.
+> Orquestração de IA como Ferramenta de Produtividade: Aprendi que usar uma IA como o Gemini não é sobre "pedir código", mas sobre "guiar um desenvolvedor júnior extremamente rápido". É preciso fornecer contexto claro (Spec-Kit), revisar criticamente as sugestões e dividir problemas complexos em etapas menores. A IA acelera, mas a responsabilidade pela qualidade e pela direção técnica continua sendo do desenvolvedor.
 
-- 
-- 
+-
+-
 
 ### 6.4 Avaliação do próprio projeto
 
-> De 1 a 10, como você avalia o resultado final do seu projeto? Justifique.
 
-**Nota:** ___/10
+**Nota:** 8,5/10
 
-**Justificativa:**
-
----
+**Justificativa: O projeto cumpriu com sucesso todos os requisitos funcionais definidos, entregando uma solução completa e funcional para o problema proposto.
+A arquitetura em camadas se provou robusta, facilitando a implementação de novas funcionalidades e a manutenção do código. A nota não é 10/10 devido à 
+limitação reconhecida no algoritmo de agendamento (abordagem Greedy), que, embora funcional, poderia ser aprimorado em futuras versões para lidar com 
+cenários de disponibilidade muito restrita de forma mais inteligente, conforme refletido na seção "O que faria diferente".**
 
 ## 7. Vídeo de apresentação
 
-| Campo | Valor |
-|---|---|
-| **Link do vídeo** | |
-| **Duração** | _(deve ser entre 8 e 10 minutos)_ |
-| **Plataforma** | _(YouTube, Google Drive, etc.)_ |
-| **Data de publicação** | |
+| Campo | Valor                                       |
+|---|---------------------------------------------|
+| **Link do vídeo** | https://www.youtube.com/watch?v=DnefThaAXrI |
+| **Duração** | 11:16                                       |
+| **Plataforma** | Youtube                                     |
+| **Data de publicação** | 15/06/2026                                  |
 
 ### 7.1 Roteiro do vídeo
-
-> Descreva brevemente o que foi coberto no vídeo, seguindo a estrutura recomendada.
 
 | Parte | Conteúdo | Tempo aproximado |
 |---|---|---|
@@ -506,4 +545,4 @@ Nenhum desvio foi adotado até o momento. A arquitetura exigida através do `con
 | 0.3    | 20/05 | Atualizado após Sprint 2        |
 | 0.4    | 29/05 | Atualizado após Sprint 3        |
 | 0.5    | 08/06 | Atualizado após Sprint 4        |
-| 1.0    |       | Versão final                    |
+| 1.0    | 15/06 | Versão final                    |
