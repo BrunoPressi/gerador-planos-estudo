@@ -29,6 +29,15 @@ services:
       # Força o Quarkus a executar o script mesmo no perfil de Produção
       # QUARKUS_HIBERNATE_ORM_SQL_LOAD_SCRIPT: import.sql
       QUARKUS_PROFILE: dev
+
+      # --- CONFIGURAÇÕES DE REGIÃO E DATA ---
+      # 1. Ajusta o fuso horário para o Brasil
+      TZ: America/Sao_Paulo
+      # 2. Configura a localização do SO do contêiner
+      LANG: pt_BR.UTF-8
+      LC_ALL: pt_BR.UTF-8
+      # 3. Força a JVM a usar o padrão brasileiro de datas e moeda
+      JAVA_OPTS_APPEND: -Duser.language=pt -Duser.country=BR -Duser.timezone=America/Sao_Paulo
     depends_on:
       - db
 
