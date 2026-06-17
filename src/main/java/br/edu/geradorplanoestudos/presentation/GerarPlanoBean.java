@@ -57,8 +57,6 @@ public class GerarPlanoBean {
         }
 
         try {
-            // Hardcoded usuarioId = 1L since RBAC is deferred/mocked in Phase 2
-            Long usuarioId = 1L;
             List<Long> disciplinasIds = disciplinasSelecionadas.stream()
                 .map(DisciplinaDTO::id)
                 .collect(Collectors.toList());

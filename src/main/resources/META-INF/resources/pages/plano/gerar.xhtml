@@ -5,12 +5,14 @@
                 xmlns:ui="jakarta.faces.facelets"
                 template="/templates/layout.xhtml">
 
+    <ui:param name="hideGlobalMessages" value="true"/>
+
     <ui:define name="content">
         <div class="card">
             <h2>Gerar Novo Plano de Estudos</h2>
             
             <h:form id="formGerarPlano">
-                <p:messages id="messages" showDetail="true" closable="true">
+                <p:messages id="messages" showDetail="true" showSummary="false" closable="true">
                     <p:autoUpdate/>
                 </p:messages>
                 
@@ -19,10 +21,10 @@
                         
                         <p:outputLabel for="nomePlano" value="Nome do Plano:" />
                         <p:inputText id="nomePlano" value="#{gerarPlanoBean.nomePlano}" required="true" requiredMessage="O nome do plano é obrigatório." />
-                        
                         <p:outputLabel for="dataInicio" value="Data de Início:" />
                         <p:datePicker id="dataInicio" value="#{gerarPlanoBean.dataInicio}"
                                       required="true"
+                                      onchange="PF('dataProvaWidget').hide()"
                                       requiredMessage="A data de início é obrigatória." />
                         <!--mindate="#{gerarPlanoBean.hoje}"-->
 

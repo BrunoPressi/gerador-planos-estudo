@@ -1,6 +1,5 @@
 package br.edu.geradorplanoestudos.service;
 
-import br.edu.geradorplanoestudos.model.dto.PlanoEstudoDTO;
 import br.edu.geradorplanoestudos.model.entity.*;
 import br.edu.geradorplanoestudos.model.enums.StatusSessao;
 import br.edu.geradorplanoestudos.model.enums.TipoSessao;
@@ -48,7 +47,7 @@ public class GeradorPlanoService {
      * Etapa 2: Agenda sessões de revisão via Spaced Repetition dinâmico nas janelas livres.
      */
     @Transactional
-    public PlanoEstudoDTO gerarPlano(String nome, LocalDate dataInicio, List<Long> disciplinasIds) {
+    public void gerarPlano(String nome, LocalDate dataInicio, List<Long> disciplinasIds) {
         List<Disciplina> disciplinas = disciplinasIds.stream()
                 .map(id -> disciplinaRepository.findById(id, getUsuarioLogadoId()))
                 .filter(Objects::nonNull)
@@ -80,17 +79,7 @@ public class GeradorPlanoService {
         final int DURACAO_REVISAO_MINUTOS = 30;
 
         // Classe auxiliar para o processamento em duas etapas
-        class AgendamentoInicial {
-            final Topico topico;
-            final Disciplina disciplina;
-            final LocalDate dataEstudo;
-
-            AgendamentoInicial(Topico topico, Disciplina disciplina, LocalDate dataEstudo) {
-                this.topico = topico;
-                this.disciplina = disciplina;
-                this.dataEstudo = dataEstudo;
-            }
-        }
+        record AgendamentoInicial(Topico topico, Disciplina disciplina, LocalDate dataEstudo) {}
 
         List<AgendamentoInicial> sessoesIniciaisAgendadas = new ArrayList<>();
 
@@ -147,7 +136,7 @@ public class GeradorPlanoService {
         }
 
         planoRepository.persist(plano);
-        return mapper.toDTO(plano);
+        mapper.toDTO(plano);
     }
 
     /**
@@ -180,12 +169,12 @@ public class GeradorPlanoService {
 
         for (PlanoEstudo plano : planosDoUsuario) {
             Set<Topico> topicosParaRecalcular = plano.getSessoes().stream()
-                    .filter(s -> s.getStatus() == StatusSessao.ATRASADA && s.getDataAgendada().isBefore(hoje))
+                    .filter(s -> s.getStatus() != StatusSessao.CONCLUIDA)
                     .map(SessaoEstudo::getTopico)
                     .collect(Collectors.toSet());
 
             if (topicosParaRecalcular.isEmpty()) {
-                throw new IllegalArgumentException("Não há sessões atrasadas para recalcular");
+                continue;
             }
 
             List<SessaoEstudo> sessoesIniciaisParaReagendar = new ArrayList<>();
@@ -195,18 +184,14 @@ public class GeradorPlanoService {
             for (Topico topico : topicosParaRecalcular) {
                 List<SessaoEstudo> sessoesDoTopico = plano.getSessoes().stream()
                         .filter(s -> s.getTopico().equals(topico))
-                        .collect(Collectors.toList());
+                        .toList();
 
                 List<SessaoEstudo> sessoesConcluidas = sessoesDoTopico.stream()
                         .filter(s -> s.getStatus() == StatusSessao.CONCLUIDA)
-                        .collect(Collectors.toList());
+                        .toList();
 
                 List<SessaoEstudo> sessoesAtrasadas = sessoesDoTopico.stream()
                         .filter(s -> s.getStatus() == StatusSessao.ATRASADA || s.getDataAgendada().equals(LocalDate.now()))
-                        .collect(Collectors.toList());
-
-                List<SessaoEstudo> sessoesRevisao = sessoesDoTopico.stream()
-                        .filter(this::isRevisao)
                         .collect(Collectors.toList());
 
                 List<SessaoEstudo> sessoesParaApagar = sessoesDoTopico.stream()
@@ -239,6 +224,15 @@ public class GeradorPlanoService {
                 }
             }
 
+            // Ordenar as sessões iniciais pela data da prova da disciplina
+            sessoesIniciaisParaReagendar.sort(
+                    Comparator.comparing(
+                            sessao -> sessao.getTopico()
+                                    .getDisciplina()
+                                    .getDataProva()
+                    )
+            );
+
             // Etapa 1: Agendar todas as sessões iniciais primeiro
             for (SessaoEstudo sessaoInicial : sessoesIniciaisParaReagendar) {
                 LocalDate dataLimite = sessaoInicial.getTopico().getDisciplina().getDataProva();
@@ -255,6 +249,15 @@ public class GeradorPlanoService {
                 }
                 plano.addSessao(sessaoInicial);
             }
+
+            sessoesRevisaoParaReagendar.sort(
+                    Comparator
+                            .comparing(
+                                    (SessaoEstudo s) ->
+                                            s.getTopico().getDisciplina().getDataProva()
+                            )
+                            .thenComparing(SessaoEstudo::getTipo)
+            );
 
             // Etapa 2: Agendar as sessões de revisão
             int[] intervalosRevisao = {2, 5, 7, 9};
@@ -342,10 +345,6 @@ public class GeradorPlanoService {
         for (SessaoEstudo sessao : sessoesExistentes) {
             alocarTempo(sessao.getDataAgendada(), sessao.getDuracaoMinutos(), minutosOcupados);
         }
-    }
-
-    private boolean isRevisao(SessaoEstudo sessao) {
-        return sessao.getTipo().equals(TipoSessao.REVISAO_1) || sessao.getTipo().equals(TipoSessao.REVISAO_2) || sessao.getTipo().equals(TipoSessao.REVISAO_3) || sessao.getTipo().equals(TipoSessao.REVISAO_4);
     }
 
     private Usuario getUsuarioLogado() {
